@@ -359,7 +359,7 @@ inline float compute_screen_px_range(float2 glyph_uv)
 inline MTSDFSample sample_mtsdf(float2 glyph_uv, half screen_px_range)
 {
     MTSDFSample result;
-    half4 mtsdf = tex2D(_FontTexture, glyph_uv);
+    half4 mtsdf = _FontTexture.Sample(sampler_LinearClamp, glyph_uv);
     half med = median(mtsdf.rgb);
     result.sd = mad((half)2.0, med, (half)-1.0);
     result.sd_rounded = mad((half)2.0, mtsdf.a, (half)-1.0);

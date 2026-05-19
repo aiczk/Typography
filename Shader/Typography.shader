@@ -1,3 +1,4 @@
+// UNITY_SHADER_NO_UPGRADE
 Shader "GekikaraStore/dev/Typography"
 {
     Properties
@@ -4314,10 +4315,14 @@ Shader "GekikaraStore/dev/Typography"
             #pragma target 4.5
             #pragma multi_compile_instancing
             #pragma fragmentoption ARB_precision_hint_fastest
+            #pragma skip_variants DYNAMICLIGHTMAP_ON LIGHTMAP_ON LIGHTMAP_SHADOW_MIXING DIRLIGHTMAP_COMBINED SHADOWS_SHADOWMASK
 
             #include "UnityCG.cginc"
 
-            sampler2D _FontTexture;
+            // Inline sampler naming: Unity binds based on substrings (Linear/Clamp), so font sampling
+            // stays correct regardless of how the end user's atlas texture import is configured.
+            Texture2D _FontTexture;
+            SamplerState sampler_LinearClamp;
             // One variable per line — Thry's Lock In Optimizer rewrites comma-separated decls into invalid HLSL.
             float _PxRange;
             float _FontTextureSize;

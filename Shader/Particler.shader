@@ -1,3 +1,4 @@
+// UNITY_SHADER_NO_UPGRADE
 Shader "GekikaraStore/dev/Particler"
 {
     Properties
@@ -192,6 +193,7 @@ Shader "GekikaraStore/dev/Particler"
             #pragma target   4.5
             #pragma multi_compile_instancing
             #pragma fragmentoption ARB_precision_hint_fastest
+            #pragma skip_variants DYNAMICLIGHTMAP_ON LIGHTMAP_ON LIGHTMAP_SHADOW_MIXING DIRLIGHTMAP_COMBINED SHADOWS_SHADOWMASK
 
             #include "UnityCG.cginc"
 
