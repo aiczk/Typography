@@ -1,0 +1,945 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GekikaraStore_Imagery
+  m_Shader: {fileID: 4800000, guid: ccfc1c4c6d85bad4897148d1756e4a0b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _IMAGEUSE0_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap:
+    AllLockedGUIDS: 78e384e350f77914197dc45b1439f739
+    OriginalKeywords: _IMAGEUSE0_ON
+    OriginalShader: GekikaraStore/3.0.0-beta/Imagery
+    OriginalShaderGUID: ccfc1c4c6d85bad4897148d1756e4a0b
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ImageTexture0:
+        m_Texture: {fileID: 2800000, guid: a22324fb9d022624aa7ad70c11c85c0d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture1:
+        m_Texture: {fileID: 2800000, guid: e15a31140187536419c89574c138b776, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture10:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture11:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture12:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture13:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture14:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture15:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture16:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture17:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture18:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture19:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture20:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture21:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture22:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture23:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture24:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture25:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture26:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture27:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture28:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture29:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture3:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture30:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture31:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture4:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture5:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture6:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture7:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture8:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ImageTexture9:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCutoff: 0.0001
+    - _CameraFOV: 60
+    - _Cull: 2
+    - _DFC: 0
+    - _DestinationBlend: 10
+    - _FadeDistance: 200
+    - _FadeMax: 200
+    - _FadeMin: 100
+    - _ImageChromaFeathering0: 0
+    - _ImageChromaFeathering1: 0
+    - _ImageChromaFeathering10: 0
+    - _ImageChromaFeathering11: 0
+    - _ImageChromaFeathering12: 0
+    - _ImageChromaFeathering13: 0
+    - _ImageChromaFeathering14: 0
+    - _ImageChromaFeathering15: 0
+    - _ImageChromaFeathering16: 0
+    - _ImageChromaFeathering17: 0
+    - _ImageChromaFeathering18: 0
+    - _ImageChromaFeathering19: 0
+    - _ImageChromaFeathering2: 0
+    - _ImageChromaFeathering20: 0
+    - _ImageChromaFeathering21: 0
+    - _ImageChromaFeathering22: 0
+    - _ImageChromaFeathering23: 0
+    - _ImageChromaFeathering24: 0
+    - _ImageChromaFeathering25: 0
+    - _ImageChromaFeathering26: 0
+    - _ImageChromaFeathering27: 0
+    - _ImageChromaFeathering28: 0
+    - _ImageChromaFeathering29: 0
+    - _ImageChromaFeathering3: 0
+    - _ImageChromaFeathering30: 0
+    - _ImageChromaFeathering31: 0
+    - _ImageChromaFeathering4: 0
+    - _ImageChromaFeathering5: 0
+    - _ImageChromaFeathering6: 0
+    - _ImageChromaFeathering7: 0
+    - _ImageChromaFeathering8: 0
+    - _ImageChromaFeathering9: 0
+    - _ImageChromaThreshold0: 0
+    - _ImageChromaThreshold1: 0
+    - _ImageChromaThreshold10: 0
+    - _ImageChromaThreshold11: 0
+    - _ImageChromaThreshold12: 0
+    - _ImageChromaThreshold13: 0
+    - _ImageChromaThreshold14: 0
+    - _ImageChromaThreshold15: 0
+    - _ImageChromaThreshold16: 0
+    - _ImageChromaThreshold17: 0
+    - _ImageChromaThreshold18: 0
+    - _ImageChromaThreshold19: 0
+    - _ImageChromaThreshold2: 0
+    - _ImageChromaThreshold20: 0
+    - _ImageChromaThreshold21: 0
+    - _ImageChromaThreshold22: 0
+    - _ImageChromaThreshold23: 0
+    - _ImageChromaThreshold24: 0
+    - _ImageChromaThreshold25: 0
+    - _ImageChromaThreshold26: 0
+    - _ImageChromaThreshold27: 0
+    - _ImageChromaThreshold28: 0
+    - _ImageChromaThreshold29: 0
+    - _ImageChromaThreshold3: 0
+    - _ImageChromaThreshold30: 0
+    - _ImageChromaThreshold31: 0
+    - _ImageChromaThreshold4: 0
+    - _ImageChromaThreshold5: 0
+    - _ImageChromaThreshold6: 0
+    - _ImageChromaThreshold7: 0
+    - _ImageChromaThreshold8: 0
+    - _ImageChromaThreshold9: 0
+    - _ImageFlipbookCols0: 1
+    - _ImageFlipbookCols1: 1
+    - _ImageFlipbookCols10: 1
+    - _ImageFlipbookCols11: 1
+    - _ImageFlipbookCols12: 1
+    - _ImageFlipbookCols13: 1
+    - _ImageFlipbookCols14: 1
+    - _ImageFlipbookCols15: 1
+    - _ImageFlipbookCols16: 1
+    - _ImageFlipbookCols17: 1
+    - _ImageFlipbookCols18: 1
+    - _ImageFlipbookCols19: 1
+    - _ImageFlipbookCols2: 1
+    - _ImageFlipbookCols20: 1
+    - _ImageFlipbookCols21: 1
+    - _ImageFlipbookCols22: 1
+    - _ImageFlipbookCols23: 1
+    - _ImageFlipbookCols24: 1
+    - _ImageFlipbookCols25: 1
+    - _ImageFlipbookCols26: 1
+    - _ImageFlipbookCols27: 1
+    - _ImageFlipbookCols28: 1
+    - _ImageFlipbookCols29: 1
+    - _ImageFlipbookCols3: 1
+    - _ImageFlipbookCols30: 1
+    - _ImageFlipbookCols31: 1
+    - _ImageFlipbookCols4: 1
+    - _ImageFlipbookCols5: 1
+    - _ImageFlipbookCols6: 1
+    - _ImageFlipbookCols7: 1
+    - _ImageFlipbookCols8: 1
+    - _ImageFlipbookCols9: 1
+    - _ImageFlipbookRows0: 1
+    - _ImageFlipbookRows1: 1
+    - _ImageFlipbookRows10: 1
+    - _ImageFlipbookRows11: 1
+    - _ImageFlipbookRows12: 1
+    - _ImageFlipbookRows13: 1
+    - _ImageFlipbookRows14: 1
+    - _ImageFlipbookRows15: 1
+    - _ImageFlipbookRows16: 1
+    - _ImageFlipbookRows17: 1
+    - _ImageFlipbookRows18: 1
+    - _ImageFlipbookRows19: 1
+    - _ImageFlipbookRows2: 1
+    - _ImageFlipbookRows20: 1
+    - _ImageFlipbookRows21: 1
+    - _ImageFlipbookRows22: 1
+    - _ImageFlipbookRows23: 1
+    - _ImageFlipbookRows24: 1
+    - _ImageFlipbookRows25: 1
+    - _ImageFlipbookRows26: 1
+    - _ImageFlipbookRows27: 1
+    - _ImageFlipbookRows28: 1
+    - _ImageFlipbookRows29: 1
+    - _ImageFlipbookRows3: 1
+    - _ImageFlipbookRows30: 1
+    - _ImageFlipbookRows31: 1
+    - _ImageFlipbookRows4: 1
+    - _ImageFlipbookRows5: 1
+    - _ImageFlipbookRows6: 1
+    - _ImageFlipbookRows7: 1
+    - _ImageFlipbookRows8: 1
+    - _ImageFlipbookRows9: 1
+    - _ImageFlipbookSpeed0: 0
+    - _ImageFlipbookSpeed1: 0
+    - _ImageFlipbookSpeed10: 0
+    - _ImageFlipbookSpeed11: 0
+    - _ImageFlipbookSpeed12: 0
+    - _ImageFlipbookSpeed13: 0
+    - _ImageFlipbookSpeed14: 0
+    - _ImageFlipbookSpeed15: 0
+    - _ImageFlipbookSpeed16: 0
+    - _ImageFlipbookSpeed17: 0
+    - _ImageFlipbookSpeed18: 0
+    - _ImageFlipbookSpeed19: 0
+    - _ImageFlipbookSpeed2: 0
+    - _ImageFlipbookSpeed20: 0
+    - _ImageFlipbookSpeed21: 0
+    - _ImageFlipbookSpeed22: 0
+    - _ImageFlipbookSpeed23: 0
+    - _ImageFlipbookSpeed24: 0
+    - _ImageFlipbookSpeed25: 0
+    - _ImageFlipbookSpeed26: 0
+    - _ImageFlipbookSpeed27: 0
+    - _ImageFlipbookSpeed28: 0
+    - _ImageFlipbookSpeed29: 0
+    - _ImageFlipbookSpeed3: 0
+    - _ImageFlipbookSpeed30: 0
+    - _ImageFlipbookSpeed31: 0
+    - _ImageFlipbookSpeed4: 0
+    - _ImageFlipbookSpeed5: 0
+    - _ImageFlipbookSpeed6: 0
+    - _ImageFlipbookSpeed7: 0
+    - _ImageFlipbookSpeed8: 0
+    - _ImageFlipbookSpeed9: 0
+    - _ImageLabel0: 0
+    - _ImageLabel1: 0
+    - _ImageLabel10: 0
+    - _ImageLabel11: 0
+    - _ImageLabel12: 0
+    - _ImageLabel13: 0
+    - _ImageLabel14: 0
+    - _ImageLabel15: 0
+    - _ImageLabel16: 0
+    - _ImageLabel17: 0
+    - _ImageLabel18: 0
+    - _ImageLabel19: 0
+    - _ImageLabel2: 0
+    - _ImageLabel20: 0
+    - _ImageLabel21: 0
+    - _ImageLabel22: 0
+    - _ImageLabel23: 0
+    - _ImageLabel24: 0
+    - _ImageLabel25: 0
+    - _ImageLabel26: 0
+    - _ImageLabel27: 0
+    - _ImageLabel28: 0
+    - _ImageLabel29: 0
+    - _ImageLabel3: 0
+    - _ImageLabel30: 0
+    - _ImageLabel31: 0
+    - _ImageLabel4: 0
+    - _ImageLabel5: 0
+    - _ImageLabel6: 0
+    - _ImageLabel7: 0
+    - _ImageLabel8: 0
+    - _ImageLabel9: 0
+    - _ImageLayer0: 0
+    - _ImageLayer1: 0
+    - _ImageLayer10: 0
+    - _ImageLayer11: 0
+    - _ImageLayer12: 0
+    - _ImageLayer13: 0
+    - _ImageLayer14: 0
+    - _ImageLayer15: 0
+    - _ImageLayer16: 0
+    - _ImageLayer17: 0
+    - _ImageLayer18: 0
+    - _ImageLayer19: 0
+    - _ImageLayer2: 0
+    - _ImageLayer20: 0
+    - _ImageLayer21: 0
+    - _ImageLayer22: 0
+    - _ImageLayer23: 0
+    - _ImageLayer24: 0
+    - _ImageLayer25: 0
+    - _ImageLayer26: 0
+    - _ImageLayer27: 0
+    - _ImageLayer28: 0
+    - _ImageLayer29: 0
+    - _ImageLayer3: 0
+    - _ImageLayer30: 0
+    - _ImageLayer31: 0
+    - _ImageLayer4: 0
+    - _ImageLayer5: 0
+    - _ImageLayer6: 0
+    - _ImageLayer7: 0
+    - _ImageLayer8: 0
+    - _ImageLayer9: 0
+    - _ImageRootIndex0: 0
+    - _ImageRootIndex1: 0
+    - _ImageRootIndex10: 0
+    - _ImageRootIndex11: 0
+    - _ImageRootIndex12: 0
+    - _ImageRootIndex13: 0
+    - _ImageRootIndex14: 0
+    - _ImageRootIndex15: 0
+    - _ImageRootIndex16: 0
+    - _ImageRootIndex17: 0
+    - _ImageRootIndex18: 0
+    - _ImageRootIndex19: 0
+    - _ImageRootIndex2: 0
+    - _ImageRootIndex20: 0
+    - _ImageRootIndex21: 0
+    - _ImageRootIndex22: 0
+    - _ImageRootIndex23: 0
+    - _ImageRootIndex24: 0
+    - _ImageRootIndex25: 0
+    - _ImageRootIndex26: 0
+    - _ImageRootIndex27: 0
+    - _ImageRootIndex28: 0
+    - _ImageRootIndex29: 0
+    - _ImageRootIndex3: 0
+    - _ImageRootIndex30: 0
+    - _ImageRootIndex31: 0
+    - _ImageRootIndex4: 0
+    - _ImageRootIndex5: 0
+    - _ImageRootIndex6: 0
+    - _ImageRootIndex7: 0
+    - _ImageRootIndex8: 0
+    - _ImageRootIndex9: 0
+    - _ImageStencilComp: 8
+    - _ImageStencilFail: 0
+    - _ImageStencilPass: 0
+    - _ImageStencilReadMask: 255
+    - _ImageStencilRef: 0
+    - _ImageStencilWriteMask: 255
+    - _ImageStencilZFail: 0
+    - _ImageUse0: 1
+    - _ImageUse1: 0
+    - _ImageUse10: 0
+    - _ImageUse11: 0
+    - _ImageUse12: 0
+    - _ImageUse13: 0
+    - _ImageUse14: 0
+    - _ImageUse15: 0
+    - _ImageUse16: 0
+    - _ImageUse17: 0
+    - _ImageUse18: 0
+    - _ImageUse19: 0
+    - _ImageUse2: 0
+    - _ImageUse20: 0
+    - _ImageUse21: 0
+    - _ImageUse22: 0
+    - _ImageUse23: 0
+    - _ImageUse24: 0
+    - _ImageUse25: 0
+    - _ImageUse26: 0
+    - _ImageUse27: 0
+    - _ImageUse28: 0
+    - _ImageUse29: 0
+    - _ImageUse3: 0
+    - _ImageUse30: 0
+    - _ImageUse31: 0
+    - _ImageUse4: 0
+    - _ImageUse5: 0
+    - _ImageUse6: 0
+    - _ImageUse7: 0
+    - _ImageUse8: 0
+    - _ImageUse9: 0
+    - _ImageWorldSpace0: 0
+    - _ImageWorldSpace1: 0
+    - _ImageWorldSpace10: 0
+    - _ImageWorldSpace11: 0
+    - _ImageWorldSpace12: 0
+    - _ImageWorldSpace13: 0
+    - _ImageWorldSpace14: 0
+    - _ImageWorldSpace15: 0
+    - _ImageWorldSpace16: 0
+    - _ImageWorldSpace17: 0
+    - _ImageWorldSpace18: 0
+    - _ImageWorldSpace19: 0
+    - _ImageWorldSpace2: 0
+    - _ImageWorldSpace20: 0
+    - _ImageWorldSpace21: 0
+    - _ImageWorldSpace22: 0
+    - _ImageWorldSpace23: 0
+    - _ImageWorldSpace24: 0
+    - _ImageWorldSpace25: 0
+    - _ImageWorldSpace26: 0
+    - _ImageWorldSpace27: 0
+    - _ImageWorldSpace28: 0
+    - _ImageWorldSpace29: 0
+    - _ImageWorldSpace3: 0
+    - _ImageWorldSpace30: 0
+    - _ImageWorldSpace31: 0
+    - _ImageWorldSpace4: 0
+    - _ImageWorldSpace5: 0
+    - _ImageWorldSpace6: 0
+    - _ImageWorldSpace7: 0
+    - _ImageWorldSpace8: 0
+    - _ImageWorldSpace9: 0
+    - _Project: 0
+    - _ShaderOptimizerEnabled: 0
+    - _SourceBlend: 1
+    - _VRFOV: 110
+    - _ZTest: 4
+    - _ZWrite: 1
+    - m_end_camera_setting: 0
+    - m_end_chromakey0: 0
+    - m_end_chromakey1: 0
+    - m_end_chromakey10: 0
+    - m_end_chromakey11: 0
+    - m_end_chromakey12: 0
+    - m_end_chromakey13: 0
+    - m_end_chromakey14: 0
+    - m_end_chromakey15: 0
+    - m_end_chromakey16: 0
+    - m_end_chromakey17: 0
+    - m_end_chromakey18: 0
+    - m_end_chromakey19: 0
+    - m_end_chromakey2: 0
+    - m_end_chromakey20: 0
+    - m_end_chromakey21: 0
+    - m_end_chromakey22: 0
+    - m_end_chromakey23: 0
+    - m_end_chromakey24: 0
+    - m_end_chromakey25: 0
+    - m_end_chromakey26: 0
+    - m_end_chromakey27: 0
+    - m_end_chromakey28: 0
+    - m_end_chromakey29: 0
+    - m_end_chromakey3: 0
+    - m_end_chromakey30: 0
+    - m_end_chromakey31: 0
+    - m_end_chromakey4: 0
+    - m_end_chromakey5: 0
+    - m_end_chromakey6: 0
+    - m_end_chromakey7: 0
+    - m_end_chromakey8: 0
+    - m_end_chromakey9: 0
+    - m_end_fade_settings: 0
+    - m_end_flipbook0: 0
+    - m_end_flipbook1: 0
+    - m_end_flipbook10: 0
+    - m_end_flipbook11: 0
+    - m_end_flipbook12: 0
+    - m_end_flipbook13: 0
+    - m_end_flipbook14: 0
+    - m_end_flipbook15: 0
+    - m_end_flipbook16: 0
+    - m_end_flipbook17: 0
+    - m_end_flipbook18: 0
+    - m_end_flipbook19: 0
+    - m_end_flipbook2: 0
+    - m_end_flipbook20: 0
+    - m_end_flipbook21: 0
+    - m_end_flipbook22: 0
+    - m_end_flipbook23: 0
+    - m_end_flipbook24: 0
+    - m_end_flipbook25: 0
+    - m_end_flipbook26: 0
+    - m_end_flipbook27: 0
+    - m_end_flipbook28: 0
+    - m_end_flipbook29: 0
+    - m_end_flipbook3: 0
+    - m_end_flipbook30: 0
+    - m_end_flipbook31: 0
+    - m_end_flipbook4: 0
+    - m_end_flipbook5: 0
+    - m_end_flipbook6: 0
+    - m_end_flipbook7: 0
+    - m_end_flipbook8: 0
+    - m_end_flipbook9: 0
+    - m_end_image_pass0: 0
+    - m_end_image_pass1: 0
+    - m_end_image_pass10: 0
+    - m_end_image_pass11: 0
+    - m_end_image_pass12: 0
+    - m_end_image_pass13: 0
+    - m_end_image_pass14: 0
+    - m_end_image_pass15: 0
+    - m_end_image_pass16: 0
+    - m_end_image_pass17: 0
+    - m_end_image_pass18: 0
+    - m_end_image_pass19: 0
+    - m_end_image_pass2: 0
+    - m_end_image_pass20: 0
+    - m_end_image_pass21: 0
+    - m_end_image_pass22: 0
+    - m_end_image_pass23: 0
+    - m_end_image_pass24: 0
+    - m_end_image_pass25: 0
+    - m_end_image_pass26: 0
+    - m_end_image_pass27: 0
+    - m_end_image_pass28: 0
+    - m_end_image_pass29: 0
+    - m_end_image_pass3: 0
+    - m_end_image_pass30: 0
+    - m_end_image_pass31: 0
+    - m_end_image_pass4: 0
+    - m_end_image_pass5: 0
+    - m_end_image_pass6: 0
+    - m_end_image_pass7: 0
+    - m_end_image_pass8: 0
+    - m_end_image_pass9: 0
+    - m_end_render_settings: 0
+    - m_end_rendering_settings: 0
+    - m_end_root0: 0
+    - m_end_root1: 0
+    - m_end_root2: 0
+    - m_end_root3: 0
+    - m_end_root4: 0
+    - m_end_root_setting: 0
+    - m_end_stencil_settings: 0
+    - m_end_utility_settings: 0
+    - m_start_camera_setting: 0
+    - m_start_chromakey0: 0
+    - m_start_chromakey1: 0
+    - m_start_chromakey10: 0
+    - m_start_chromakey11: 0
+    - m_start_chromakey12: 0
+    - m_start_chromakey13: 0
+    - m_start_chromakey14: 0
+    - m_start_chromakey15: 0
+    - m_start_chromakey16: 0
+    - m_start_chromakey17: 0
+    - m_start_chromakey18: 0
+    - m_start_chromakey19: 0
+    - m_start_chromakey2: 0
+    - m_start_chromakey20: 0
+    - m_start_chromakey21: 0
+    - m_start_chromakey22: 0
+    - m_start_chromakey23: 0
+    - m_start_chromakey24: 0
+    - m_start_chromakey25: 0
+    - m_start_chromakey26: 0
+    - m_start_chromakey27: 0
+    - m_start_chromakey28: 0
+    - m_start_chromakey29: 0
+    - m_start_chromakey3: 0
+    - m_start_chromakey30: 0
+    - m_start_chromakey31: 0
+    - m_start_chromakey4: 0
+    - m_start_chromakey5: 0
+    - m_start_chromakey6: 0
+    - m_start_chromakey7: 0
+    - m_start_chromakey8: 0
+    - m_start_chromakey9: 0
+    - m_start_fade_settings: 0
+    - m_start_flipbook0: 0
+    - m_start_flipbook1: 0
+    - m_start_flipbook10: 0
+    - m_start_flipbook11: 0
+    - m_start_flipbook12: 0
+    - m_start_flipbook13: 0
+    - m_start_flipbook14: 0
+    - m_start_flipbook15: 0
+    - m_start_flipbook16: 0
+    - m_start_flipbook17: 0
+    - m_start_flipbook18: 0
+    - m_start_flipbook19: 0
+    - m_start_flipbook2: 0
+    - m_start_flipbook20: 0
+    - m_start_flipbook21: 0
+    - m_start_flipbook22: 0
+    - m_start_flipbook23: 0
+    - m_start_flipbook24: 0
+    - m_start_flipbook25: 0
+    - m_start_flipbook26: 0
+    - m_start_flipbook27: 0
+    - m_start_flipbook28: 0
+    - m_start_flipbook29: 0
+    - m_start_flipbook3: 0
+    - m_start_flipbook30: 0
+    - m_start_flipbook31: 0
+    - m_start_flipbook4: 0
+    - m_start_flipbook5: 0
+    - m_start_flipbook6: 0
+    - m_start_flipbook7: 0
+    - m_start_flipbook8: 0
+    - m_start_flipbook9: 0
+    - m_start_image_pass0: 1
+    - m_start_image_pass1: 0
+    - m_start_image_pass10: 0
+    - m_start_image_pass11: 0
+    - m_start_image_pass12: 0
+    - m_start_image_pass13: 0
+    - m_start_image_pass14: 0
+    - m_start_image_pass15: 0
+    - m_start_image_pass16: 0
+    - m_start_image_pass17: 0
+    - m_start_image_pass18: 0
+    - m_start_image_pass19: 0
+    - m_start_image_pass2: 0
+    - m_start_image_pass20: 0
+    - m_start_image_pass21: 0
+    - m_start_image_pass22: 0
+    - m_start_image_pass23: 0
+    - m_start_image_pass24: 0
+    - m_start_image_pass25: 0
+    - m_start_image_pass26: 0
+    - m_start_image_pass27: 0
+    - m_start_image_pass28: 0
+    - m_start_image_pass29: 0
+    - m_start_image_pass3: 0
+    - m_start_image_pass30: 0
+    - m_start_image_pass31: 0
+    - m_start_image_pass4: 0
+    - m_start_image_pass5: 0
+    - m_start_image_pass6: 0
+    - m_start_image_pass7: 0
+    - m_start_image_pass8: 0
+    - m_start_image_pass9: 0
+    - m_start_render_settings: 0
+    - m_start_rendering_settings: 0
+    - m_start_root0: 0
+    - m_start_root1: 0
+    - m_start_root2: 0
+    - m_start_root3: 0
+    - m_start_root4: 0
+    - m_start_root_setting: 0
+    - m_start_stencil_settings: 0
+    - m_start_utility_settings: 0
+    - shader_is_using_thry_editor: 0
+    - shader_master_label: 0
+    m_Colors:
+    - _CameraPosition: {r: 0, g: 0, b: 0, a: 0}
+    - _CameraRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageChromaKey0: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey1: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey10: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey11: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey12: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey13: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey14: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey15: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey16: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey17: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey18: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey19: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey2: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey20: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey21: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey22: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey23: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey24: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey25: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey26: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey27: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey28: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey29: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey3: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey30: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey31: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey4: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey5: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey6: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey7: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey8: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageChromaKey9: {r: 0, g: 1, b: 0, a: 1}
+    - _ImageColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor1: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor10: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor11: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor12: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor13: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor14: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor15: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor16: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor17: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor18: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor19: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor2: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor20: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor21: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor22: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor23: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor24: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor25: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor26: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor27: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor28: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor29: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor3: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor30: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor31: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor4: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor5: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor6: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor7: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor8: {r: 1, g: 1, b: 1, a: 1}
+    - _ImageColor9: {r: 1, g: 1, b: 1, a: 1}
+    - _ImagePivot0: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot1: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot10: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot11: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot12: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot13: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot14: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot15: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot16: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot17: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot18: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot19: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot2: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot20: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot21: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot22: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot23: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot24: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot25: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot26: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot27: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot28: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot29: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot3: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot30: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot31: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot4: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot5: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot6: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot7: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot8: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePivot9: {r: 0, g: 0, b: 0, a: 0}
+    - _ImagePosition0: {r: -33.6, g: 10.7, b: 49.6, a: 0}
+    - _ImagePosition1: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition10: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition11: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition12: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition13: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition14: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition15: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition16: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition17: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition18: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition19: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition2: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition20: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition21: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition22: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition23: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition24: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition25: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition26: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition27: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition28: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition29: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition3: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition30: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition31: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition4: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition5: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition6: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition7: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition8: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition9: {r: 0, g: 0, b: 50, a: 0}
+    - _ImageRotation0: {r: 0, g: -6.09, b: 0, a: 0}
+    - _ImageRotation1: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation10: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation11: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation12: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation13: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation14: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation15: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation16: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation17: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation18: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation19: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation2: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation20: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation21: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation22: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation23: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation24: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation25: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation26: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation27: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation28: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation29: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation3: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation30: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation31: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation4: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation5: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation6: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation7: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation8: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation9: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageScale0: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale1: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale10: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale11: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale12: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale13: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale14: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale15: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale16: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale17: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale18: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale19: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale2: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale20: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale21: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale22: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale23: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale24: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale25: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale26: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale27: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale28: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale29: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale3: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale30: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale31: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale4: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale5: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale6: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale7: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale8: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale9: {r: 1, g: 1, b: 1, a: 0}
+    - _RootMatrix0_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix0_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix0_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix1_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix1_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix1_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix2_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix2_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix2_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix3_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix3_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix3_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix4_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix4_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix4_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootPosition0: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition1: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition2: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition3: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition4: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation0: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation1: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation2: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation3: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation4: {r: 0, g: 0, b: 0, a: 0}
+    - _RootScale0: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale1: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale2: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale3: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale4: {r: 1, g: 1, b: 1, a: 0}
+  m_BuildTextureStacks: []

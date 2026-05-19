@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GekikaraStore_Particler
+  m_Shader: {fileID: 4800000, guid: e20560f9d9402a84fad6523adfeeb6e6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _PARTICLE0USE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3002
+  stringTagMap:
+    AllLockedGUIDS: 05913c354a2d3264e8674aaf7de2ace1
+    OriginalKeywords: _PARTICLE0USE_ON
+    OriginalShader: GekikaraStore/3.0.0-beta/Particler
+    OriginalShaderGUID: e20560f9d9402a84fad6523adfeeb6e6
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Particle0ColorBySpeedGradient:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Particle0ColorGradient:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Particle0MainTex:
+        m_Texture: {fileID: 2800000, guid: 570de0b0d858d54489b715fb4b71abb6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CameraFOV: 60
+    - _FadeMax: 200
+    - _FadeMin: 100
+    - _Particle03DStartRotation: 0
+    - _Particle03DStartSize: 0
+    - _Particle0Arc: 360
+    - _Particle0ArcMode: 0
+    - _Particle0ArcSpeed: 0
+    - _Particle0ArcSpread: 0
+    - _Particle0ConeAngle: 25
+    - _Particle0ConeLength: 5
+    - _Particle0Dampen: 0
+    - _Particle0Distribution: 0
+    - _Particle0DonutRadius: 0.2
+    - _Particle0Drag: 0
+    - _Particle0FlipRotation: 0
+    - _Particle0ForceRandomize: 0
+    - _Particle0GravityModifier: 0
+    - _Particle0MaxParticles: 65535
+    - _Particle0MultiplyBySize: 0
+    - _Particle0MultiplyByVelocity: 0
+    - _Particle0NoiseFrequency: 1
+    - _Particle0NoiseOctaveMultiplier: 0.5
+    - _Particle0NoiseOctaveScale: 2
+    - _Particle0NoiseOctaves: 1
+    - _Particle0NoisePositionAmount: 0
+    - _Particle0NoiseRotationAmount: 0
+    - _Particle0NoiseScrollSpeed: 0
+    - _Particle0NoiseSizeAmount: 0
+    - _Particle0NoiseStrength: 0
+    - _Particle0RadialVelocity: 0
+    - _Particle0RadiusThickness: 1
+    - _Particle0RandomSeed: 12345
+    - _Particle0RootIndex: 0
+    - _Particle0SimulationSpeed: 1
+    - _Particle0Space: 1
+    - _Particle0SpeedModifier: 1
+    - _Particle0StartLifetime: 5
+    - _Particle0StartRotation: 0
+    - _Particle0StartSize: 1
+    - _Particle0StartSpeed: 1
+    - _Particle0Use: 1
+    - _ParticleStencilComp: 8
+    - _ParticleStencilFail: 0
+    - _ParticleStencilPass: 0
+    - _ParticleStencilReadMask: 255
+    - _ParticleStencilRef: 0
+    - _ParticleStencilWriteMask: 255
+    - _ParticleStencilZFail: 0
+    - _Project: 0
+    - _ShaderOptimizerEnabled: 0
+    - _VRFOV: 110
+    - m_end_camera_setting: 0
+    - m_end_fade_settings: 0
+    - m_end_particle: 0
+    - m_end_particle_color_by_speed: 0
+    - m_end_particle_color_lt: 0
+    - m_end_particle_force: 0
+    - m_end_particle_limit: 0
+    - m_end_particle_main: 0
+    - m_end_particle_noise: 0
+    - m_end_particle_rotation_by_speed: 0
+    - m_end_particle_rotation_lt: 0
+    - m_end_particle_shape: 0
+    - m_end_particle_size_by_speed: 0
+    - m_end_particle_size_lt: 0
+    - m_end_particle_velocity: 0
+    - m_end_rendering_settings: 0
+    - m_end_root0: 0
+    - m_end_root1: 0
+    - m_end_root2: 0
+    - m_end_root3: 0
+    - m_end_root4: 0
+    - m_end_root_setting: 0
+    - m_end_stencil_settings: 0
+    - m_start_camera_setting: 0
+    - m_start_fade_settings: 0
+    - m_start_particle: 1
+    - m_start_particle_color_by_speed: 0
+    - m_start_particle_color_lt: 0
+    - m_start_particle_force: 0
+    - m_start_particle_limit: 0
+    - m_start_particle_main: 1
+    - m_start_particle_noise: 0
+    - m_start_particle_rotation_by_speed: 0
+    - m_start_particle_rotation_lt: 0
+    - m_start_particle_shape: 0
+    - m_start_particle_size_by_speed: 0
+    - m_start_particle_size_lt: 1
+    - m_start_particle_velocity: 0
+    - m_start_rendering_settings: 0
+    - m_start_root0: 0
+    - m_start_root1: 0
+    - m_start_root2: 0
+    - m_start_root3: 0
+    - m_start_root4: 0
+    - m_start_root_setting: 0
+    - m_start_stencil_settings: 0
+    - shader_is_using_thry_editor: 0
+    - shader_master_label: 0
+    m_Colors:
+    - _CameraPosition: {r: 0, g: 0, b: 0, a: 0}
+    - _CameraRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0AngularVelocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0ColorBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
+    - _Particle0Force: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0LinearVelocity: {r: 0, g: 1, b: 0, a: 0}
+    - _Particle0OrbitalOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0OrbitalVelocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0RotationBySpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0RotationBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
+    - _Particle0ShapePosition: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0ShapeRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0ShapeScale: {r: 1, g: 1, b: 1, a: 0}
+    - _Particle0SizeBySpeed: {r: 1, g: 1, b: 0, a: 0}
+    - _Particle0SizeBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
+    - _Particle0SizeOverLifetime: {r: 1, g: 1, b: 0, a: 0}
+    - _Particle0SpeedLimit: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0StartColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Particle0StartRotation3D: {r: 0, g: 0, b: 0, a: 0}
+    - _Particle0StartSize3D: {r: 1, g: 1, b: 0, a: 0}
+    - _RootMatrix0_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix0_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix0_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix1_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix1_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix1_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix2_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix2_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix2_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix3_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix3_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix3_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootMatrix4_Row0: {r: 1, g: 0, b: 0, a: 0}
+    - _RootMatrix4_Row1: {r: 0, g: 1, b: 0, a: 0}
+    - _RootMatrix4_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _RootPosition0: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition1: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition2: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition3: {r: 0, g: 0, b: 0, a: 0}
+    - _RootPosition4: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation0: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation1: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation2: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation3: {r: 0, g: 0, b: 0, a: 0}
+    - _RootRotation4: {r: 0, g: 0, b: 0, a: 0}
+    - _RootScale0: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale1: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale2: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale3: {r: 1, g: 1, b: 1, a: 0}
+    - _RootScale4: {r: 1, g: 1, b: 1, a: 0}
+  m_BuildTextureStacks: []

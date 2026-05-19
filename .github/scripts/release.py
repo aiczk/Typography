@@ -3,14 +3,13 @@
 Typography Release Script
 
 Creates versioned .unitypackage with:
-- Shader slot expansion (10 → 32)
 - Unique GUIDs for all assets
 - Versioned paths (Assets/Typography/v{version}/...)
 - Release notes extraction from CHANGELOG.md
 
 Usage:
-    python release.py v2.3.0              # Create release
-    python release.py v2.3.0 --dry-run    # Preview only
+    python release.py v3.0.0              # Create release
+    python release.py v3.0.0 --dry-run    # Preview only
 """
 
 from __future__ import annotations
@@ -32,16 +31,18 @@ from typing import Optional
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent.parent
-SHADER_PATH = PROJECT_ROOT / "Shader" / "Typography.shader"
+SHADER_PATHS = [
+    PROJECT_ROOT / "Shader" / "Typography.shader",
+    PROJECT_ROOT / "Shader" / "Imagery.shader",
+    PROJECT_ROOT / "Shader" / "Particler.shader",
+]
 CHANGELOG_PATH = PROJECT_ROOT / "CHANGELOG.md"
-
-RELEASE_IMAGE_COUNT = 32
-RELEASE_TEXT_COUNT = 32
 
 EXCLUDE_PATTERNS = [
     r'\.git', r'\.github', r'\.claude', r'__pycache__', r'\.pyc$',
     r'\.DS_Store', r'Thumbs\.db', r'\.vs', r'\.idea', r'\.vscode',
     r'tmpclaude-', r'\.backup', r'CLAUDE\.md', r'Other/',
+    r'Prefab/OptimizedShaders',
     r'\.v[\d.]+\.shader$', r'\.unitypackage$',
 ]
 
@@ -101,140 +102,6 @@ def update_guids_in_content(content: str, guid_map: dict[str, str]) -> str:
 # =============================================================================
 # Shader Processing
 # =============================================================================
-
-def replace_index_in_line(line: str, old_idx: int, new_idx: int) -> str:
-    """Replace slot index in shader line."""
-    result = line
-
-    # CurveData axes
-    for axis in ['TX', 'TY', 'TZ', 'X', 'Y', 'Z']:
-        result = result.replace(f'_CurveData{axis}{old_idx}_', f'_CurveData{axis}{new_idx}_')
-
-    # Standard property suffix (includes = for condition expressions like _Prop0==1)
-    result = re.sub(
-        rf'([a-zA-Z])({old_idx})(?=\s|"|,|\(|\)|$|\[|\]|\}}|=)',
-        rf'\g<1>{new_idx}', result
-    )
-
-    # Specific patterns
-    replacements = [
-        (f'case {old_idx}:', f'case {new_idx}:'),
-        (f'"Image {old_idx}"', f'"Image {new_idx}"'),
-        (f'"Text {old_idx}"', f'"Text {new_idx}"'),
-        (f'DECLARE_TEXT_LAYER_VARS({old_idx})', f'DECLARE_TEXT_LAYER_VARS({new_idx})'),
-        (f'LOAD_TEXT_LAYER({old_idx},', f'LOAD_TEXT_LAYER({new_idx},'),
-        (f'LOAD_IMAGE_PARAMS({old_idx},', f'LOAD_IMAGE_PARAMS({new_idx},'),
-    ]
-    for old, new in replacements:
-        result = result.replace(old, new)
-
-    return result
-
-
-def extract_block_until(lines: list[str], start: int, end_marker: str) -> tuple[list[str], int]:
-    """Extract lines from start until end_marker is found."""
-    block = []
-    i = start
-    while i < len(lines):
-        block.append(lines[i])
-        if end_marker in lines[i]:
-            return block, i + 1
-        i += 1
-    return block, i
-
-
-def reindex_block(block: list[str], old_idx: int, new_idx: int) -> list[str]:
-    """Reindex all lines in block."""
-    return [replace_index_in_line(line, old_idx, new_idx) for line in block]
-
-
-def process_shader_slots(content: str, image_count: int, text_count: int) -> str:
-    """Expand shader to specified slot counts."""
-    lines = content.split('\n')
-    result = []
-    i = 0
-
-    while i < len(lines):
-        line = lines[i]
-
-        # IMAGE PROPERTIES
-        if '[HideInInspector][Toggle] _ImageUse0' in line:
-            template, end_i = extract_block_until(lines, i, '[DynamicThryLabel] _ImageLabel')
-            for n in range(image_count):
-                result.extend(reindex_block(template, 0, n))
-                if n < image_count - 1:
-                    result.append('')
-            i = end_i
-            while i < len(lines):
-                if '[HideInInspector][Toggle] _ImageUse' in lines[i] and '_ImageUse0' not in lines[i]:
-                    _, i = extract_block_until(lines, i, '[DynamicThryLabel] _ImageLabel')
-                elif '[HideInInspector] m_end_image_setting' in lines[i]:
-                    break
-                else:
-                    i += 1
-            continue
-
-        # TEXT PROPERTIES
-        if '[HideInInspector][Toggle] _Use0 ("", Float)' in line:
-            template, end_i = extract_block_until(lines, i, '[DynamicThryLabel] _TextLabel')
-            for n in range(text_count):
-                reindexed = reindex_block(template, 0, n)
-                result.extend(reindexed)
-                if n < text_count - 1:
-                    result.append('')
-            i = end_i
-            while i < len(lines):
-                if '[HideInInspector][Toggle] _Use' in lines[i] and '_Use0' not in lines[i]:
-                    _, i = extract_block_until(lines, i, '[DynamicThryLabel] _TextLabel')
-                elif '[HideInInspector] m_end_text_setting' in lines[i]:
-                    break
-                else:
-                    i += 1
-            continue
-
-        # DECLARE_TEXT_LAYER_VARS
-        if 'DECLARE_TEXT_LAYER_VARS(0)' in line:
-            indent = line[:len(line) - len(line.lstrip())]
-            result.extend(f'{indent}DECLARE_TEXT_LAYER_VARS({n})' for n in range(text_count))
-            i += 1
-            while i < len(lines) and 'DECLARE_TEXT_LAYER_VARS(' in lines[i]:
-                i += 1
-            continue
-
-        # LOAD_TEXT_LAYER switch
-        if 'case 0: LOAD_TEXT_LAYER(0, layer); break;' in line:
-            indent = line[:len(line) - len(line.lstrip())]
-            result.extend(f'{indent}case {n}: LOAD_TEXT_LAYER({n}, layer); break;' for n in range(text_count))
-            i += 1
-            while i < len(lines) and 'LOAD_TEXT_LAYER(' in lines[i] and 'default:' not in lines[i]:
-                i += 1
-            continue
-
-        # LOAD_IMAGE_PARAMS switch
-        if 'case 0: LOAD_IMAGE_PARAMS(0, p);' in line:
-            indent = line[:len(line) - len(line.lstrip())]
-            result.extend(f'{indent}case {n}: LOAD_IMAGE_PARAMS({n}, p); break;' for n in range(image_count - 1))
-            i += 1
-            while i < len(lines) and 'LOAD_IMAGE_PARAMS(' in lines[i] and 'default:' not in lines[i]:
-                i += 1
-            if i < len(lines) and 'default: LOAD_IMAGE_PARAMS' in lines[i]:
-                result.append(f'{indent}default: LOAD_IMAGE_PARAMS({image_count - 1}, p); break;')
-                i += 1
-            continue
-
-        result.append(line)
-        i += 1
-
-    return '\n'.join(result)
-
-
-def expand_shader(shader_path: Path, image_count: int, text_count: int) -> tuple[int, int]:
-    """Expand shader slots. Returns (original_lines, new_lines)."""
-    original = read_text(shader_path)
-    expanded = process_shader_slots(original, image_count, text_count)
-    write_text(shader_path, expanded)
-    return original.count('\n'), expanded.count('\n')
-
 
 def update_shader_path(shader_path: Path, new_path: str) -> Optional[str]:
     """Update shader path declaration. Returns old path."""
@@ -298,10 +165,14 @@ def version_asmdef(content: str, version: str) -> str:
     return json.dumps(data, indent=4, ensure_ascii=False)
 
 
-def collect_package_files(shader_override: Optional[Path] = None) -> tuple[list, dict[str, str]]:
-    """Collect files and build GUID map. Returns (files, guid_map)."""
+def collect_package_files(shader_overrides: Optional[dict[Path, Path]] = None) -> tuple[list, dict[str, str]]:
+    """Collect files and build GUID map. Returns (files, guid_map).
+
+    shader_overrides maps original SHADER_PATH -> versioned temp shader path.
+    """
     files = []
     guid_map = {}
+    overrides = shader_overrides or {}
 
     for path in PROJECT_ROOT.rglob('*'):
         rel = str(path.relative_to(PROJECT_ROOT)).replace('\\', '/')
@@ -325,8 +196,8 @@ def collect_package_files(shader_override: Optional[Path] = None) -> tuple[list,
 
         if path.is_dir():
             files.append((None, meta, rel, new_guid))
-        elif shader_override and path == SHADER_PATH:
-            files.append((shader_override, meta, rel, new_guid))
+        elif path in overrides:
+            files.append((overrides[path], meta, rel, new_guid))
         else:
             files.append((path, meta, rel, new_guid))
 
@@ -362,10 +233,10 @@ def write_package_entry(
     write_text(gdir / "asset.meta", meta_content)
 
 
-def create_unitypackage(version: str, shader_override: Optional[Path] = None) -> Path:
+def create_unitypackage(version: str, shader_overrides: Optional[dict[Path, Path]] = None) -> Path:
     """Create .unitypackage with versioned paths and new GUIDs."""
     output_path = PROJECT_ROOT / f"Typography.v{version}.unitypackage"
-    files, guid_map = collect_package_files(shader_override)
+    files, guid_map = collect_package_files(shader_overrides)
 
     print(f"  Files: {len(files)} items")
 
@@ -408,47 +279,45 @@ def prepare_release(version: str, dry_run: bool = False) -> bool:
     print(f"Release Typography v{v}{suffix}")
     print(f"{'='*50}\n")
 
-    if not SHADER_PATH.exists():
-        print(f"Error: Shader not found at {SHADER_PATH}")
+    missing = [p for p in SHADER_PATHS if not p.exists()]
+    if missing:
+        for p in missing:
+            print(f"Error: Shader not found at {p}")
         return False
 
-    temp_shader = SHADER_PATH.with_suffix(f'.{v}.shader')
+    temp_shaders: dict[Path, Path] = {p: p.with_suffix(f'.{v}.shader') for p in SHADER_PATHS}
 
-    print("[1/5] Copying shader...")
+    print("[1/4] Copying shaders...")
     if not dry_run:
-        shutil.copy2(SHADER_PATH, temp_shader)
-    print(f"  Temp: {temp_shader.name}")
+        for src, tmp in temp_shaders.items():
+            shutil.copy2(src, tmp)
+    for tmp in temp_shaders.values():
+        print(f"  Temp: {tmp.name}")
 
     try:
-        print("\n[2/5] Expanding shader...")
-        if dry_run:
-            orig = read_text(SHADER_PATH)
-            expanded = process_shader_slots(orig, RELEASE_IMAGE_COUNT, RELEASE_TEXT_COUNT)
-            orig_lines, new_lines = orig.count('\n'), expanded.count('\n')
-        else:
-            orig_lines, new_lines = expand_shader(temp_shader, RELEASE_IMAGE_COUNT, RELEASE_TEXT_COUNT)
-        print(f"  Slots: {RELEASE_IMAGE_COUNT} images, {RELEASE_TEXT_COUNT} texts")
-        print(f"  Lines: {orig_lines:,} -> {new_lines:,} ({new_lines - orig_lines:+,})")
+        print("\n[2/4] Updating shader paths...")
+        for src, tmp in temp_shaders.items():
+            # Derive versioned path from shader filename, e.g.
+            # Typography.shader -> GekikaraStore/{v}/Typography
+            stem = src.stem  # e.g. "Typography"
+            new_path = f"GekikaraStore/{v}/{stem}"
+            if dry_run:
+                match = SHADER_PATH_PATTERN.search(read_text(src))
+                old_path = match.group(2) if match else "???"
+            else:
+                old_path = update_shader_path(tmp, new_path)
+            if not old_path:
+                print(f"Error: Shader path not found in {src.name}")
+                return False
+            print(f"  {src.name}: {old_path} -> {new_path}")
 
-        print("\n[3/5] Updating shader path...")
-        new_path = f"GekikaraStore/{v}/Typography"
-        if dry_run:
-            match = SHADER_PATH_PATTERN.search(read_text(SHADER_PATH))
-            old_path = match.group(2) if match else "???"
-        else:
-            old_path = update_shader_path(temp_shader, new_path)
-        if not old_path:
-            print("Error: Shader path not found")
-            return False
-        print(f"  Path: {old_path} -> {new_path}")
-
-        print("\n[4/5] Creating .unitypackage...")
+        print("\n[3/4] Creating .unitypackage...")
         if dry_run:
             print("  (skipped)")
         else:
-            create_unitypackage(v, shader_override=temp_shader)
+            create_unitypackage(v, shader_overrides=temp_shaders)
 
-        print("\n[5/5] Extracting release notes...")
+        print("\n[4/4] Extracting release notes...")
         notes = extract_release_notes(v)
         notes_path = PROJECT_ROOT / "RELEASE_NOTES.md"
         if notes:
@@ -461,9 +330,13 @@ def prepare_release(version: str, dry_run: bool = False) -> bool:
                 write_text(notes_path, f"## v{v}\n\nNo release notes available.")
 
     finally:
-        if temp_shader.exists():
-            temp_shader.unlink()
-            print(f"\n  Cleaned up: {temp_shader.name}")
+        cleaned = []
+        for tmp in temp_shaders.values():
+            if tmp.exists():
+                tmp.unlink()
+                cleaned.append(tmp.name)
+        if cleaned:
+            print(f"\n  Cleaned up: {', '.join(cleaned)}")
 
     print(f"\n{'='*50}")
     print("Done!" if not dry_run else "Dry run complete")
@@ -473,7 +346,7 @@ def prepare_release(version: str, dry_run: bool = False) -> bool:
 
 def main():
     parser = argparse.ArgumentParser(description='Typography Release Script')
-    parser.add_argument('version', help='Version tag (e.g., v2.3.0)')
+    parser.add_argument('version', help='Version tag (e.g., v3.0.0)')
     parser.add_argument('--dry-run', action='store_true', help='Preview without writing')
     args = parser.parse_args()
     return 0 if prepare_release(args.version, args.dry_run) else 1

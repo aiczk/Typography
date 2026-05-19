@@ -1,5 +1,46 @@
 # Changelog
 
+## [3.0.0] - 2026-05-19
+
+Text / Image / Particle が独立した shader として動作する大型アップデートです。font 管理・Typewriter・Stencil・デフォルト値など多くの面で挙動が変わっています。v2 からのアップグレードでは material とアトラスの再生成が必要です。
+
+### Breaking Changes
+
+- **Shader の分割**: 旧モノリスシェーダを廃止し、用途別に 3 つに分離しました。Text は `GekikaraStore/Typography`、Image は `GekikaraStore/Imagery`、Particle は `GekikaraStore/Particler` を使用してください
+- **Mesh アセット**: Text mesh はマテリアルごとに `Typography_Mesh.asset` が自動生成されるようになりました。Image / Particle mesh はパッケージ同梱の共有 asset (`Imagery_Mesh.asset` / `Particler_Mesh.asset`) を使います
+- **FX Pass の廃止**: グローバル後段合成パスは無くなりました。`_FXPassUse` / `_FXGrabTexture` プロパティはありません。代わりに各 layer の Blend Mode を使ってください
+- **DataTexture の廃止**: 文字列をテクスチャに焼く方式をやめ、mesh の vertex 属性に直接ベイクするようになりました。旧 DataTexture asset は不要です
+- **Font 参照の作り直し**: 各 layer の font 選択を「Fonts リストの何番目か」ではなく「どのフォント asset か」で記録するようになりました。これにより Fonts リストから font を削除しても、他の layer が黙って別の font に切り替わらなくなります。既存 material はインスペクタで開いた時点で自動的に新形式へ移行します
+- **未保存 material の Gen 不可**: マテリアルを asset として保存していないと Gen ボタンが「先に保存してください」エラーになります。アトラスの出力先を安定させるためです
+- **1 layer 255 文字制限**: 1 つの text layer に 256 文字以上入れると Gen が止まります。複数 layer に分けてください
+- **カーニングの廃止**: カーニング合成は無くなりました
+- **デフォルト位置の変更**: Camera Position `(0, 0, -50)`、各 Layer Position `(0, 0, 0)` になりました。初期状態でテキストがカメラ前に表示されます
+
+### Added
+
+- **Typewriter Centering**: 文字が 1 つずつ表示されている途中も、テキスト全体が常に中央に配置されるモードを追加しました。Typewriter セクション内の Centering を On にすると有効になります。Centering Smooth で「1 文字ずつカクッと動く」か「滑らかに動く」かを調整できます
+- **Color Mask**: Rendering Settings に Color Mask プロパティを追加しました。Off にすると色は描かずに Stencil だけ書き込むので、別 material と組み合わせて「単色の中に文字形の穴」のようなくり抜き表現が作れます
+- **Gen 中の UI ロック**: Gen を実行している間、そのマテリアルの text 入力 / font 選択 / Fonts リストは自動的にロックされます。生成中に編集して結果が壊れる事故を防ぎます
+- **Particle 数の即時調整**: Particle shader 側で粒子数の上限を超えた分を runtime cull します。Gen 不要で粒子数を増減できるようになりました
+
+### Fixed
+
+- Fonts リストから font を削除した時に、別の layer の文字が黙って別 font に切り替わるバグ
+- Windows 改行コード (`\r\n`) を含むテキストで行幅計算が崩れるケース
+- 複数フォント間で同じ Unicode を持つ glyph が上書きされる問題
+- インスペクタ周りの初期値・表示バグ複数 (Image の Flipbook Speed が他レイヤーに干渉する、全レイヤーのヘッダーが "Image 0" になる、プロパティ変更のたびに Position Z が勝手に増えるなど)
+- `clip()` 順序の問題で block fade が Alpha Cutoff の挙動と干渉するケース
+- Spacing と Anchor と Centering が組み合わさった時の位置ズレ
+
+### Removed
+
+- 旧モノリスシェーダ `GekikaraStore/Typography` (3 shader 分割により役目を終了)
+- FX Pass 関連プロパティ・処理一式
+- DataTexture 関連処理一式 (mesh ベイクへの移行に伴い不要)
+- カーニング関連処理 (出力アトラスから完全に削除)
+
+---
+
 ## [2.4.0] - 2026-02-02
 
 VR対応の改善と不具合修正です。

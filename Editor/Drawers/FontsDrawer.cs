@@ -1,15 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
+using Typography.Editor.Core;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 
 namespace Typography.Editor.Drawers
 {
-    /// <summary>
-    /// Font list drawer using ReorderableList (non-reorderable).
-    /// Fonts are stored per-Project in TypographySettings (shared across all materials with same Project).
-    /// </summary>
     public class FontsDrawer : MaterialPropertyDrawer
     {
         private const float ElementHeight = 20f;
@@ -17,14 +14,12 @@ namespace Typography.Editor.Drawers
         private const float FooterHeight = 20f;
         private const float Padding = 2f;
 
-        // Cache per project (not per material)
         private static readonly Dictionary<string, ReorderableListState> StateCache = new();
 
         private class ReorderableListState
         {
             public List<Font> Fonts;
             public ReorderableList List;
-            public string Project;
         }
 
         public FontsDrawer() { }
@@ -41,12 +36,15 @@ namespace Typography.Editor.Drawers
             var state = GetOrCreateState(editor);
             if (state?.List == null) return;
 
-            // Adjust for MaterialPropertyDrawer indent
+            var mat = editor?.target as Material;
+            var busy = Pipeline.IsGenerating(mat);
+
             var listRect = EditorGUI.IndentedRect(position);
             var oldIndent = EditorGUI.indentLevel;
 
             EditorGUI.indentLevel = 0;
-            state.List.DoList(listRect);
+            using (new EditorGUI.DisabledScope(busy))
+                state.List.DoList(listRect);
             EditorGUI.indentLevel = oldIndent;
         }
 
@@ -55,23 +53,22 @@ namespace Typography.Editor.Drawers
             if (editor?.target is not Material mat)
                 return null;
 
-            var project = ProjectDrawer.GetProject(mat);
-            TypographySettings.MigrateFromMaterialTags(project, mat);
+            var key = AssetPaths.GetMaterialKey(mat);
 
-            if (!StateCache.TryGetValue(project, out var state))
+            if (!StateCache.TryGetValue(key, out var state))
             {
-                state = CreateState(project);
-                StateCache[project] = state;
+                state = CreateState(mat);
+                StateCache[key] = state;
                 return state;
             }
 
-            SyncFontsFromStorage(state, project);
+            SyncFontsFromStorage(state, mat);
             return state;
         }
 
-        private static void SyncFontsFromStorage(ReorderableListState state, string project)
+        private static void SyncFontsFromStorage(ReorderableListState state, Material mat)
         {
-            var storageFonts = TypographySettings.GetFonts(project);
+            var storageFonts = MaterialFonts.GetFonts(mat);
             if (FontsEqual(state.Fonts, storageFonts))
                 return;
 
@@ -84,12 +81,13 @@ namespace Typography.Editor.Drawers
             return a.Count == b.Count && !a.Where((t, i) => t != b[i]).Any();
         }
 
-        private ReorderableListState CreateState(string project)
+        private ReorderableListState CreateState(Material mat)
         {
+            var fonts = MaterialFonts.GetFonts(mat);
+            MaterialFonts.BackfillAllLayerGuids(mat, fonts);
             var state = new ReorderableListState
             {
-                Project = project,
-                Fonts = TypographySettings.GetFonts(project)
+                Fonts = fonts
             };
 
             state.List = new ReorderableList(
@@ -107,7 +105,7 @@ namespace Typography.Editor.Drawers
 
                 drawHeaderCallback = rect =>
                 {
-                    EditorGUI.LabelField(rect, $"Fonts ({state.Fonts.Count}) [Project: {project}]");
+                    EditorGUI.LabelField(rect, $"Fonts ({state.Fonts.Count})");
                 },
 
                 drawElementCallback = (rect, index, _, _) =>
@@ -115,25 +113,25 @@ namespace Typography.Editor.Drawers
                     rect.y += Padding;
                     rect.height = ElementHeight - Padding * 2;
 
-                    // Index label
                     var indexRect = new Rect(rect.x, rect.y, 20f, rect.height);
-                    EditorGUI.LabelField(indexRect, $"{index}:", EditorStyles.boldLabel);
+                    EditorGUI.LabelField(indexRect, $"{index}:");
 
-                    // Font field
-                    var fontRect = new Rect(rect.x + 15f, rect.y, rect.width - 15f, rect.height);
+                    var fontRect = new Rect(rect.x + 14f, rect.y, rect.width - 15f, rect.height);
                     EditorGUI.BeginChangeCheck();
                     var newFont = (Font)EditorGUI.ObjectField(fontRect, state.Fonts[index], typeof(Font), false);
                     if (EditorGUI.EndChangeCheck())
                     {
                         state.Fonts[index] = newFont;
-                        TypographySettings.SetFonts(project, state.Fonts);
+                        MaterialFonts.SetFonts(mat, state.Fonts);
+                        MaterialFonts.ResolveAllLayerIndices(mat);
                     }
                 },
 
                 onAddCallback = _ =>
                 {
                     state.Fonts.Add(null);
-                    TypographySettings.SetFonts(project, state.Fonts);
+                    MaterialFonts.SetFonts(mat, state.Fonts);
+                    MaterialFonts.ResolveAllLayerIndices(mat);
                 },
 
                 onRemoveCallback = list =>
@@ -142,7 +140,8 @@ namespace Typography.Editor.Drawers
                         return;
 
                     state.Fonts.RemoveAt(list.index);
-                    TypographySettings.SetFonts(project, state.Fonts);
+                    MaterialFonts.SetFonts(mat, state.Fonts);
+                    MaterialFonts.ResolveAllLayerIndices(mat);
                 },
 
                 onCanRemoveCallback = _ => state.Fonts.Count > 0
@@ -151,14 +150,9 @@ namespace Typography.Editor.Drawers
             return state;
         }
 
-        /// <summary>
-        /// Gets all fonts for the material's project (excludes trailing nulls).
-        /// </summary>
         public static List<Font> GetAllFonts(Material mat)
         {
-            var project = ProjectDrawer.GetProject(mat);
-            var fonts = TypographySettings.GetFonts(project);
-            // Remove trailing nulls but keep intermediate nulls
+            var fonts = MaterialFonts.GetFonts(mat);
             while (fonts.Count > 0 && fonts[^1] == null)
                 fonts.RemoveAt(fonts.Count - 1);
             return fonts;

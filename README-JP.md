@@ -1,203 +1,82 @@
 # Typography
 
-GPU テキストレンダリング for Unity / VRChat
+VRChat アバターに文字・画像・パーティクルを描画。`Typography` / `Imagery` / `Particler` の 3 シェーダーをマテリアルプロパティで制御するため、ランタイム C# は不要で、Animator からすべて動かせます。
 
 [![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3+-black.svg)](https://unity.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[English](README.md)
-
-**1 ドローコール**で **32 テキスト**を高品質描画。C# ランタイム不要の完全 GPU 駆動。
+[English](README.md) | [Changelog](CHANGELOG.md)
 
 ## パフォーマンス
 
-Fragment Shader 命令数（Unity compiled shader stats, d3d11）：
+Fragment Shader 命令数の比較（Unity compiled shader stats, d3d11）：
 
-|                | Math | Texture | Branch |
-|----------------|-----:|--------:|-------:|
-| **Typography** | **920** | **3** | **31** |
-| SSVFX          | 3,702 | 102 | 201 |
-| TexSvfx        | 5,585 | 210 | 255 |
+|                | Math    | Texture | Branch |
+|----------------|--------:|--------:|-------:|
+| **Typography** | **920** | **3**   | **31** |
+| SSVFX          | 3,702   | 102     | 201    |
+| TexSvfx        | 5,585   | 210     | 255    |
 
-Fragment 命令数 **1/4**。処理を Vertex Shader に集約し、解像度が上がるほど差が拡大。
+平均フレームコスト：
 
-|                |         Avg |     比率 |
-|----------------|------------:|-------:|
-| **Typography** | **0.471ms** | **1x** |
-| SSVFX          |     0.851ms |  1.8x  |
-| TexSvfx        |     6.094ms |  13.0x |
+|                | Avg          | 比率   |
+|----------------|-------------:|------:|
+| **Typography** | **0.471 ms** | **1x** |
+| SSVFX          | 0.851 ms     | 1.8x  |
+| TexSvfx        | 6.094 ms     | 13.0x |
 
-> Imagery も同等のパフォーマンス（0.500ms）を実現
-
-## 機能
-
-- MSDF による高品質エッジ（拡大縮小でもシャープ）
-- Unicode 対応（日本語、絵文字、合字）
-- 最大 8 フォント同時使用
-- 5 Root Transform（階層構造）
-- Typewriter / Curve Path / Shake エフェクト
-- Outline / Shadow & Glow / Fractal Noise
-- Stencil バッファ対応
-- VR スケール調整
+数値はテキストシェーダー単独。Imagery と Particler は別 draw call で描画されます。
 
 ## インストール
 
-1. [Thry Editor](https://github.com/Thryrallo/ThryEditor) をインポート
+Unity 2022.3 LTS 以降、Built-in Render Pipeline、[Thry Editor](https://github.com/Thryrallo/ThryEditor) が必要です。
+
+1. Thry Editor をインポート
 2. Typography unitypackage をインポート
-3. `Typography/Mesh.asset` を MeshFilter に設定
-4. Material 作成 → Shader: `GekikaraStore/Typography`
+3. `Prefab/` 配下に 3 種のサンプルマテリアルが追加されます：
+   - `GekikaraStore_Typography.mat` (テキスト)
+   - `GekikaraStore_Imagery.mat` (画像)
+   - `GekikaraStore_Particler.mat` (パーティクル)
 
-## 基本的な使い方
+## クイックスタート
 
-1. **Fonts** セクションでフォント追加
-2. **Text Settings** でテキスト入力、「Gen」クリック
-3. Position / Rotation / Scale で配置調整
+1. `Prefab/GekikaraStore_Typography.mat` を自分のプロジェクト配下にコピーしてリネーム
+2. `MeshFilter` + `MeshRenderer` を持つ GameObject に assign
+3. マテリアルインスペクタを開き、**Fonts** にフォント asset を追加
+4. **Layer 0** を開き、**Use** を ON、**Text** に文字入力
+5. **Gen** をクリック — アトラスと mesh が生成・assign される
+6. エフェクト (Typewriter、Outline、Fractal Noise 等) を調整
 
-## プロパティ
+Image と Particle も同じ手順で使えます。こちらは Gen 不要 (同梱の静的 mesh を使用)。
 
-### Global
+## エフェクト
 
-| プロパティ | 説明 |
-|-----------|------|
-| Project | プロジェクト名（同一プロジェクトのマテリアルはアトラスを共有） |
+各 layer (マテリアルあたり 32 layer) で利用可能：
 
-### Camera Settings
+- **Typewriter** — 文字を順次または slide window で表示。Direction (LTR / RTL / Center Out)、Group By (Character / Word / Line)。In / Out 各 phase に独立した progress と transform オフセット
+- **Centering** — Typewriter のアニメ中も表示中の文字列を常に layer 中央に配置
+- **Spacing** — 文字間隔。Center / Left / Right アンカー
+- **Scatter** — random または directional な per-char 移動
+- **Repeater** — レイヤーを 1～16 個複製、per-copy の transform オフセット
+- **Curve Path** — per-char の X/Y/Z 位置を AnimationCurve で駆動
+- **Path Shape** — Circle / Rectangle のパスに沿って文字列を曲げる
+- **Shake** — random per-frame jitter
+- **Outline** — Outline (塗り) または Stroke (縁取り) モード、角の丸み調整可
+- **Fractal Noise** — 6 種類の noise (Simplex / Flow / FBM / Turbulence / Ridged / Marble) で色変調
 
-| プロパティ | 説明 |
-|-----------|------|
-| Position | 仮想カメラ位置（スクリーン座標モード用） |
-| Rotation | 仮想カメラ回転 |
-| FOV | 視野角（10-120） |
+## 制限事項
 
-### Root Transforms
-
-| プロパティ | 説明 |
-|-----------|------|
-| Position | ルート位置（cm） |
-| Rotation | ルート回転 |
-| Scale | ルートスケール |
-
-5つのルートを定義可能。テキストを Root に割り当てると階層的に変形。
-
-### Text Settings
-
-| プロパティ | 説明 |
-|-----------|------|
-| Root | 親ルート（None / Root 1-5） |
-| Space | Screen / World 座標モード |
-| Mode | Text_Horizontal / Text_Vertical |
-| Text | テキスト入力 + Gen ボタン |
-| Font | フォント選択（Fonts で追加したもの） |
-| Layer | 描画順（0-31、大きいほど前面） |
-| Color | テキスト色（HDR 対応） |
-| Position | 位置（cm） |
-| Rotation | 回転（ZXY 順序、Unity 準拠） |
-| Scale | スケール |
-| Pivot | 回転中心（文字幅単位） |
-
-### Animator
-
-| プロパティ | 説明 |
-|-----------|------|
-| **Typewriter** | |
-| Type | Sequential（1文字ずつ）/ Block（固定ウィンドウ） |
-| Direction | Left to Right / Right to Left / Center Out（Sequential） |
-| Centering | テキスト中央揃え（Enable / Disable） |
-| Progress | 表示進行（0-1、Sequential） |
-| Smooth | 文字出現フェード（0-1） |
-| Fade Width | 次文字の重なり（0-1、0=完全出現まで待機） |
-| Offset | 出現時の移動オフセット |
-| Rotation | 出現時の回転 |
-| Scale | 出現時のスケールアニメーション |
-| Visible Count | 静止表示文字数（Block） |
-| Animating Count | アニメーションさせる文字数（Block） |
-| Char Delay | 文字ごとの遅延（Block） |
-| **Kerning & Tracking** | |
-| Anchor | Spacing 基準点（Center / Left / Right） |
-| Spacing | 文字間隔（-1 〜 1） |
-
-### Effector
-
-| プロパティ | 説明 |
-|-----------|------|
-| **Curve Path** | |
-| X/Y/Z Curve | 各軸のカーブ |
-| Intensity | 変形強度（0-1） |
-| Offset | カーブ開始位置（0-1） |
-| Speed | アニメーション速度 |
-| Rotation | カーブに沿った回転（0-1） |
-| **Shake** | |
-| Amplitude | 振幅（0-1） |
-| Frequency | 周波数（0-20） |
-| Blend | 文字単位↔行単位のブレンド |
-| **Outline** | |
-| Mode | Outline（塗りあり）/ Stroke（輪郭線のみ） |
-| Width | 太さ（0-1） |
-| Color | 色（HDR） |
-| **Shadow & Glow** | |
-| Intensity | 強度（0-1） |
-| Softness | ソフトシャドウのぼかし（0-1） |
-| Offset | オフセット |
-| Color | 色（HDR） |
-| **Fractal Noise** | |
-| Mode | Simplex / Curl / FBM / Turbulence / Ridged / Marble |
-| Intensity | エフェクト強度（0-1） |
-| Scale | ノイズスケール |
-| Speed | アニメーション速度 |
-| Color | エフェクト色（HDR） |
-| Blend | Multiply / Replace / Add |
-
-### Rendering Settings
-
-| プロパティ | 説明 |
-|-----------|------|
-| Fade Min/Max | 距離フェード範囲 |
-| Render Type | Opaque / Transparent / Overlay |
-| Cull | カリングモード |
-| ZTest | 深度テスト |
-| ZWrite | 深度書き込み |
-| Source/Destination Blend | ブレンドモード |
-| **Stencil** | |
-| Reference | ステンシル参照値（0-255） |
-| Read/Write Mask | マスク値 |
-| Compare | 比較関数 |
-| Pass/Fail/ZFail | ステンシル操作 |
-| **Utility** | |
-| Quad Padding | 文字Quadサイズ拡張（0-1） |
-| VR Scale | VR環境スケール（0.1-1） |
-
-## 仕様
-
-| 項目    | 値             |
-|-------|---------------|
-| テキスト数 | 32            |
-| フォント数 | 8             |
-| Atlas | 4096×4096 BC7 |
-| 最大文字数 | 32            |
-
-## 依存関係
-
-- [Thry Editor](https://github.com/Thryrallo/ThryEditor) - マテリアルエディタ
+- 1 layer あたり 255 文字まで（超える場合は複数 layer に分割）
+- Gen を押す前にマテリアルを asset として保存しておくこと
+- フォントの追加・削除は再 Gen が必要
+- Repeater count は baked max まで Animator で操作可能 — runtime で使う最大値以上の値を bake-time max に設定
+- Built-in RP のみ対応（URP / HDRP 非対応）
+- PC および PC VR (Index / Vive / Quest-Link 等)。Quest standalone は対象外
 
 ## ライセンス
 
-MIT - [LICENSE](LICENSE) 参照
+MIT. [LICENSE](LICENSE) 参照。
 
-本プロジェクトは [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen)（MIT License）を使用しています。詳細は [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) を参照してください。
-
-## サンプル
-
-https://vrchat.com/home/avatar/avtr_20c77b57-edc0-4de3-bace-3b7b21b998bd
-
-## 謝辞
-
-本プロジェクトは [Krzysztof Narkowicz (knarkowicz)](https://knarkowicz.wordpress.com/) 氏の [ShaderToyText](https://www.shadertoy.com/view/XtfyRS) に着想を得ています。GPU テキストレンダリングへの洗練されたアプローチが本作品の基盤となりました。知識をコミュニティに共有してくださったことに感謝いたします。
-
-## Special Thanks（敬称略）
-- 皐月-Satuki
-- ぷくぷくまる
-- あまね
-- 一ノ瀬
-- みぃ_暇人
-- UniTea（グループ）
-- その他の告知に協力してくださった皆様
+依存関係：
+- [Thry Editor](https://github.com/Thryrallo/ThryEditor)
+- [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen) (vendored)

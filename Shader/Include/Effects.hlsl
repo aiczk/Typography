@@ -1,0 +1,508 @@
+#ifndef TYPOGRAPHY_EFFECTS_INCLUDED
+#define TYPOGRAPHY_EFFECTS_INCLUDED
+
+// Each rotation effect (Typewriter / Scatter / Shake) resolves its own pivot
+// from group_by (glyph / word / line center). These helpers consolidate the
+// "subtract pivot → rotate → add pivot" pattern with the no-op short-circuit,
+// so the VS pipeline reduces from 4 verbose if-blocks to 4 one-liners.
+// `inout corner_xy / corner_z`: per-vertex em-space accumulator, mutated in place.
+
+inline void apply_pivot_rotation_xyz(
+    inout float3 corner,
+    float3 pivot,
+    float3 rotation_xyz)
+{
+    [branch] if (dot(rotation_xyz, rotation_xyz) > EPSILON)
+    {
+        float3 off = corner - pivot;
+        off = mul(rotation_matrix(rotation_xyz), off);
+        corner = pivot + off;
+    }
+}
+
+inline void apply_pivot_rotation_z(
+    inout float3 corner,
+    float3 pivot,
+    float angle_z)
+{
+    [branch] if (abs(angle_z) > EPSILON)
+        corner.xy = pivot.xy + rotate2d(corner.xy - pivot.xy, angle_z);
+}
+
+// `unit_pos` and `unit_count` are the index/total in the chosen group:
+//   GROUP_CHAR → char_pos / char_count
+//   GROUP_WORD → word_idx / word_count
+//   GROUP_LINE → line_idx / line_count
+// All glyphs sharing a unit (e.g. same word) reveal together.
+inline float calculate_typewriter_anim(
+    int unit_pos,
+    uint unit_count,
+    int mode,
+    float progress,
+    float smooth_width)
+{
+    float total_range = (float)unit_count + smooth_width;
+    float extended_progress = total_range * saturate(progress);
+    float fade_start = extended_progress - smooth_width;
+
+    float effective_pos;
+    if (mode == TYPEWRITER_DIR_LTR)
+        effective_pos = (float)unit_pos;
+    else if (mode == TYPEWRITER_DIR_RTL)
+        effective_pos = (float)(unit_count - 1 - unit_pos);
+    else // TYPEWRITER_DIR_CENTER_OUT
+    {
+        float center = (float)(unit_count - 1) * 0.5;
+        effective_pos = abs((float)unit_pos - center) * 2.0;
+    }
+
+    // Instant typewriter: hard step matching the smooth path's visibility boundary.
+    if (smooth_width <= EPSILON)
+        return (effective_pos < fade_start) ? 0.0 : 1.0;
+
+    float t = (effective_pos - fade_start) / smooth_width;
+    float visibility = 1.0 - saturate(t);
+    visibility = ease_smooth(visibility);
+    return 1.0 - visibility;
+}
+
+// Resolve (unit_pos, unit_count) from the group_by selector.
+inline void resolve_typewriter_unit(
+    int group_by,
+    int char_pos, uint char_count,
+    int word_idx, uint word_count,
+    int line_idx, uint line_count,
+    out int unit_pos, out uint unit_count)
+{
+    if (group_by == TYPEWRITER_GROUP_WORD)
+    {
+        unit_pos = word_idx;
+        unit_count = max(word_count, 1u);
+    }
+    else if (group_by == TYPEWRITER_GROUP_LINE)
+    {
+        unit_pos = line_idx;
+        unit_count = max(line_count, 1u);
+    }
+    else
+    {
+        unit_pos = char_pos;
+        unit_count = char_count;
+    }
+}
+
+struct TypewriterResult
+{
+    bool is_visible;
+    float in_factor;   // 0 visible → 1 hidden during In phase
+    float out_factor;  // 0 visible → 1 hidden during Out phase
+};
+
+#define TYPEWRITER_MODE_SEQUENTIAL  0
+#define TYPEWRITER_MODE_WINDOW      1
+
+// Compute the anchor offset (em) for a line of given width under the active anchor mode.
+// anchor_mode: 0=Center, 1=Left, 2=Right. Spacing-aware: width is the spacing-multiplied runtime value.
+inline float compute_anchor_offset_em(float line_width_em, float spacing_mul, int anchor_mode)
+{
+    float runtime_width = line_width_em * spacing_mul;
+    return (anchor_mode == 1) ? -line_width_em * 0.5
+         : (anchor_mode == 2) ?  line_width_em * 0.5 - runtime_width
+                              : -runtime_width * 0.5;
+}
+
+// Visible center in char-index space, used to shift anchor so the revealed portion stays centered.
+// Returns char_count*0.5 (no shift) when fully revealed; deviates as chars hide.
+// center_smooth: 0 = snap per char (vc stepped), 1 = continuous lerp.
+inline float compute_typewriter_visible_center_idx(
+    uint char_count,
+    int mode, int direction,
+    float in_progress, float out_progress,
+    int window_visible, int window_animating,
+    float center_smooth)
+{
+    if (char_count == 0) return 0.0;
+
+    if (mode == TYPEWRITER_MODE_WINDOW)
+    {
+        float vc_anim_cont = saturate(in_progress - out_progress) * (float)window_animating;
+        float vc_anim_step = floor(vc_anim_cont + 0.5);
+        float vc_anim = lerp(vc_anim_step, vc_anim_cont, center_smooth);
+        return ((float)window_visible + vc_anim) * 0.5;
+    }
+
+    float vc_cont = saturate(in_progress - out_progress) * (float)char_count;
+    float vc_step = floor(vc_cont + 0.5);
+    float vc = clamp(lerp(vc_step, vc_cont, center_smooth), 0.0, (float)char_count);
+
+    if (direction == TYPEWRITER_DIR_LTR)  return vc * 0.5;
+    if (direction == TYPEWRITER_DIR_RTL)  return (float)char_count - vc * 0.5;
+    return (float)char_count * 0.5;  // CENTER_OUT — already centered, no shift
+}
+
+inline TypewriterResult calculate_typewriter_visibility_full(
+    int char_pos,
+    uint char_count,
+    int word_idx,
+    uint word_count,
+    int line_idx,
+    uint line_count,
+    int typewriter_mode,
+    int typewriter_direction,
+    int typewriter_group_by,
+    float in_progress,
+    float typewriter_smoothness,
+    float out_progress,
+    int window_visible,
+    int window_animating)
+{
+    TypewriterResult result;
+    result.in_factor = 0.0;
+    result.out_factor = 0.0;
+    result.is_visible = true;
+
+    int unit_pos; uint unit_count;
+    resolve_typewriter_unit(
+        typewriter_group_by,
+        char_pos, char_count,
+        word_idx, word_count,
+        line_idx, line_count,
+        unit_pos, unit_count);
+
+    int win_start, win_size, display_size;
+    if (typewriter_mode == TYPEWRITER_MODE_WINDOW)
+    {
+        win_start = window_visible;
+        win_size = window_animating;
+        display_size = window_visible + window_animating;
+    }
+    else
+    {
+        win_start = 0;
+        win_size = (int)unit_count;
+        display_size = (int)unit_count;
+    }
+
+    if (unit_pos >= display_size) { result.is_visible = false; return result; }
+
+    // in_progress default = 1 (fully revealed) → calculate_typewriter_anim returns 0.
+    // Skip the call to save ~20 ALU per glyph in the common idle state.
+    [branch] if (in_progress < 1.0 - EPSILON)
+    {
+        if (unit_pos >= win_start)
+        {
+            int local_pos = unit_pos - win_start;
+            result.in_factor = calculate_typewriter_anim(
+                local_pos, (uint)max(win_size, 1), typewriter_direction,
+                in_progress, typewriter_smoothness);
+            if (result.in_factor >= 0.999) result.is_visible = false;
+        }
+    }
+
+    [branch] if (out_progress > EPSILON)
+    {
+        float out_anim = calculate_typewriter_anim(
+            unit_pos, (uint)max(display_size, 1), typewriter_direction,
+            out_progress, typewriter_smoothness);
+        result.out_factor = 1.0 - out_anim;
+        if (result.out_factor >= 1.0 - 0.001) result.is_visible = false;
+    }
+
+    return result;
+}
+
+struct TypewriterDeform
+{
+    float3 position_offset;
+    float3 rotation;
+};
+
+// Caller must gate on in_factor > EPSILON || out_factor > EPSILON.
+inline TypewriterDeform calculate_typewriter_deform(
+    float in_factor,
+    float4 in_position,
+    float4 in_rotation,
+    float out_factor,
+    float4 out_position,
+    float4 out_rotation)
+{
+    TypewriterDeform result;
+    float in_eased = ease_out_cubic(in_factor);
+    float out_eased = ease_out_cubic(out_factor);
+
+    float3 in_rot = (dot(in_rotation.xyz, in_rotation.xyz) > EPSILON)
+        ? in_rotation.xyz * DEG2_RAD * in_eased : float3(0, 0, 0);
+    float3 out_rot = (dot(out_rotation.xyz, out_rotation.xyz) > EPSILON)
+        ? out_rotation.xyz * DEG2_RAD * out_eased : float3(0, 0, 0);
+    result.rotation = in_rot + out_rot;
+    result.position_offset = (in_position.xyz * in_eased + out_position.xyz * out_eased) * TEXT_GLYPH_SCALE;
+    return result;
+}
+
+// `hash_key` is the group_by-resolved seed (char_pos / word_idx / line_idx).
+// simplex2d traverses time on the y-axis for C² continuity (smooth at any frequency);
+// hash_key * 7.13 spaces seeds across simplex lattice cells to decorrelate adjacent chars.
+inline float2 calculate_shake_deform(
+    int hash_key,
+    float time,
+    float shake_intensity,
+    float shake_frequency)
+{
+    float seed = float(hash_key) * 7.13;
+    float t = time * shake_frequency;
+    float2 offset = float2(
+        simplex2d(float2(seed, t)),
+        simplex2d(float2(seed + 311.7, t))
+    );
+    return offset * shake_intensity * EFFECT_AMP_SHAKE;
+}
+
+
+#define SCATTER_DIR_RANDOM  0
+#define SCATTER_DIR_UP      1
+#define SCATTER_DIR_DOWN    2
+#define SCATTER_DIR_LEFT    3
+#define SCATTER_DIR_RIGHT   4
+
+struct ScatterResult
+{
+    float3 offset;      // Position offset (xyz)
+    float3 rotation;    // Rotation in radians (xyz)
+    float3 scale;       // Scale multiplier (xyz)
+    float opacity;      // Opacity multiplier
+};
+
+// Caller must gate on progress > EPSILON (the Text VS does so via [branch]).
+// hash_key resolves group_by upstream: char_pos / word_idx / line_idx + Repeater
+// salt. Chars sharing a key receive identical scatter output (group cohesion).
+inline ScatterResult calculate_scatter(
+    int hash_key,
+    int direction,
+    float progress,
+    float target_fade,
+    float3 max_distance,
+    float3 max_rotation,
+    float3 target_scale)
+{
+    ScatterResult result;
+
+    // Deterministic random values keyed by hash_key.
+    float2 char_hash = hash22(float2(hash_key * 7.31, hash_key * 13.17));
+    float3 char_hash3 = hash31(hash_key * 17.53);
+    float angle_hash = char_hash.x;
+
+    float2 scatter_dir;
+    switch (direction)
+    {
+        case SCATTER_DIR_RANDOM:
+            float angle = angle_hash * TWO_PI;
+            scatter_dir = float2(cos(angle), sin(angle));
+            break;
+
+        case SCATTER_DIR_UP:
+            scatter_dir = float2(angle_hash * 0.4 - 0.2, 1.0);
+            break;
+
+        case SCATTER_DIR_DOWN:
+            scatter_dir = float2(angle_hash * 0.4 - 0.2, -1.0);
+            break;
+
+        case SCATTER_DIR_LEFT:
+            scatter_dir = float2(-1.0, angle_hash * 0.4 - 0.2);
+            break;
+
+        case SCATTER_DIR_RIGHT:
+            scatter_dir = float2(1.0, angle_hash * 0.4 - 0.2);
+            break;
+
+        default:
+            scatter_dir = float2(0, 0);
+            break;
+    }
+
+    // Distance: apply per-key variation (50%-100% of max)
+    float3 dist_variation = 0.5 + char_hash3 * 0.5;
+    float2 normalized_dir = length(scatter_dir) > EPSILON ? normalize(scatter_dir) : float2(0, 0);
+    result.offset.xy = normalized_dir * max_distance.xy * dist_variation.xy * progress * EFFECT_AMP_SCATTER;
+    result.offset.z = (char_hash3.z - 0.5) * max_distance.z * progress * EFFECT_AMP_SCATTER;
+
+    // Rotation: random direction per axis (sign(0)=0 would freeze an axis, so
+    // use a step-then-remap to guarantee {-1, +1}).
+    float3 rot_dir = (step(0.5, char_hash3) * 2.0) - 1.0;
+    result.rotation = radians(max_rotation) * progress * rot_dir * dist_variation;
+
+    result.scale = lerp(float3(1, 1, 1), target_scale, progress);
+
+    // Opacity: Fade=0 keeps visible, Fade=1 becomes invisible at full progress
+    result.opacity = 1.0 - target_fade * progress;
+
+    return result;
+}
+
+struct MTSDFSample
+{
+    half sd;            // Signed distance from MSDF median (sharp corners)
+    half sd_rounded;    // Signed distance from SDF alpha (rounded corners)
+    half opacity;       // Main text opacity
+};
+
+// _PxRange and _FontTextureSize are baked uniforms from msdf-atlas-gen.
+inline float compute_screen_px_range(float2 glyph_uv)
+{
+    float2 dx = ddx(glyph_uv);
+    float2 dy = ddy(glyph_uv);
+    float uv_area = abs(dx.x * dy.y - dx.y * dy.x);
+    float texel_diam = sqrt(max(uv_area, 1e-12)) * _FontTextureSize;
+    return max(_PxRange / texel_diam, 1.0);
+}
+
+inline MTSDFSample sample_mtsdf(float2 glyph_uv, half screen_px_range)
+{
+    MTSDFSample result;
+    half4 mtsdf = tex2D(_FontTexture, glyph_uv);
+    half med = median(mtsdf.rgb);
+    result.sd = mad((half)2.0, med, (half)-1.0);
+    result.sd_rounded = mad((half)2.0, mtsdf.a, (half)-1.0);
+    result.opacity = saturate(result.sd * screen_px_range + (half)0.5);
+    return result;
+}
+
+void apply_outline_effect(
+    inout half3 accum_color,
+    inout half accum_alpha,
+    half sd_sharp,
+    half sd_rounded,
+    half screen_px_range,
+    half opacity_mult,
+    half outline_width,
+    half outline_round,
+    half4 outline_color,
+    uint outline_mode)
+{
+    half sd_inner = sd_sharp;
+    half sd_outer = lerp(sd_sharp, sd_rounded, outline_round);
+
+    half outer_opacity = saturate((sd_outer + outline_width) * screen_px_range + (half)0.5);
+    half inner_opacity = saturate(sd_inner * screen_px_range + (half)0.5);
+    // saturate prevents negative ring opacity at AA edges (Stroke mode where outer < inner)
+    half outline_opacity = saturate(outer_opacity - inner_opacity * (half)outline_mode);
+
+    half has_outline = step(EPSILON, outline_width);
+    half outline_alpha = outline_opacity * outline_color.a * opacity_mult * has_outline;
+
+    accum_color = outline_color.rgb * outline_alpha + accum_color * ((half)1.0 - outline_alpha);
+    accum_alpha = outline_alpha + accum_alpha * ((half)1.0 - outline_alpha);
+}
+
+void apply_main_text(
+    inout half3 accum_color,
+    inout half accum_alpha,
+    half main_opacity,
+    half opacity_mult,
+    half4 text_color)
+{
+    half main_alpha = main_opacity * text_color.a * opacity_mult;
+    accum_color = text_color.rgb * main_alpha + accum_color * ((half)1.0 - main_alpha);
+    accum_alpha = main_alpha + accum_alpha * ((half)1.0 - main_alpha);
+}
+
+// Caller must gate on intensity > EPSILON (the Text FS does so via [branch]).
+// Still bail early if the underlying glyph is fully transparent — nothing to
+// colour and we'd waste an octave noise eval per pixel.
+void apply_noise_effect(
+    inout half3 accum_color,
+    half main_opacity,
+    float2 glyph_uv,
+    float char_offset,
+    float time,
+    uint mode,
+    int octaves,
+    float intensity,
+    float scale,
+    float speed,
+    half3 effect_color)
+{
+    if (main_opacity <= EPSILON)
+        return;
+
+    float2 uv = (glyph_uv + char_offset) * scale;
+    float anim_time = time * speed;
+
+    float noise_value = 0.0;
+
+    [branch]
+    switch (mode)
+    {
+        case NOISE_MODE_SIMPLEX:
+            noise_value = simplex3d(float3(uv, anim_time)) * 0.5 + 0.5;
+            break;
+        case NOISE_MODE_FLOW:
+            noise_value = flow_noise_animated(uv, anim_time);
+            break;
+        case NOISE_MODE_FBM:
+            noise_value = fbm_animated(uv, anim_time, octaves) * 0.5 + 0.5;
+            break;
+        case NOISE_MODE_TURBULENCE:
+            noise_value = turbulence_animated(uv, anim_time, octaves);
+            break;
+        case NOISE_MODE_RIDGED:
+            noise_value = ridged_animated(uv, anim_time, octaves);
+            break;
+        case NOISE_MODE_MARBLE:
+            noise_value = marble_animated(uv, anim_time, octaves, 2.0);
+            break;
+        default:
+            return;
+    }
+
+    half blend_factor = (half)noise_value * (half)intensity;
+    half effect_mask = saturate(main_opacity * (half)2.0);
+    accum_color = lerp(accum_color, effect_color, blend_factor * effect_mask);
+}
+
+struct EffectParams
+{
+    half4 text_color;       // rgba=text_color
+    half4 outline;          // x=width*0.5, y=round, zw=_
+    half4 outline_color;    // rgba=color
+};
+
+void apply_effects(
+    inout half3 accum_color,
+    inout half accum_alpha,
+    out MTSDFSample msdf_out,
+    float2 glyph_uv,            // direct atlas UV
+    half opacity_mult,
+    EffectParams params,
+    uint packed_info)
+{
+    uint outline_mode = UNPACK_OUTLINE_MODE(packed_info);
+
+    half master_alpha = params.text_color.a;
+    half effective_opacity = opacity_mult * master_alpha;
+
+    half screen_px_range = (half)compute_screen_px_range(glyph_uv);
+    MTSDFSample msdf = sample_mtsdf(glyph_uv, screen_px_range);
+
+    half base_masked_opacity = opacity_mult;
+    half effect_masked_opacity = effective_opacity;
+
+    // Outline — [branch] gated; params.outline.x is already width*0.5.
+    [branch] if (params.outline.x > EPSILON)
+    {
+        apply_outline_effect(accum_color, accum_alpha,
+            msdf.sd, msdf.sd_rounded, screen_px_range, effect_masked_opacity,
+            params.outline.x, params.outline.y,
+            params.outline_color, outline_mode);
+    }
+
+    // Stroke mode: skip main text fill
+    half fill_mask = (half)1.0 - (half)outline_mode;
+
+    apply_main_text(accum_color, accum_alpha,
+        msdf.opacity, base_masked_opacity * fill_mask, params.text_color);
+
+    msdf_out = msdf;
+}
+
+#endif // TYPOGRAPHY_EFFECTS_INCLUDED

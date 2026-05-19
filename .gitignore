@@ -4,6 +4,10 @@ Other.meta
 Editor/Debugger/
 Editor/Debugger.meta
 
+# Thry Lock In Optimizer output (per-material generated, project-specific)
+Prefab/OptimizedShaders/
+Prefab/OptimizedShaders.meta
+
 # Temporary files
 *.tmp
 *.bak

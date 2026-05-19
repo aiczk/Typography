@@ -1,17 +1,15 @@
 # Typography
 
-GPU Text Rendering for Unity / VRChat
+Render text, images, and particles on a VRChat avatar. Three shaders (`Typography` / `Imagery` / `Particler`) controlled entirely through material properties — no C# scripts, Animator drives everything.
 
 [![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3+-black.svg)](https://unity.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Japanese](README-JP.md)
-
-Render **32 texts** in **1 draw call** with high quality. Fully GPU-driven, no C# runtime required.
+[Japanese](README-JP.md) | [Changelog](CHANGELOG.md)
 
 ## Performance
 
-Fragment shader instruction counts (Unity compiled shader stats, d3d11):
+Fragment shader instruction count vs. comparable libraries (Unity compiled shader stats, d3d11):
 
 |                | Math | Texture | Branch |
 |----------------|-----:|--------:|-------:|
@@ -19,183 +17,66 @@ Fragment shader instruction counts (Unity compiled shader stats, d3d11):
 | SSVFX          | 3,702 | 102 | 201 |
 | TexSvfx        | 5,585 | 210 | 255 |
 
-**1/4** fragment instructions vs alternatives. Processing concentrated in Vertex Shader - performance gap widens with resolution.
+Average frame cost:
 
-|                |         Avg |    Ratio |
-|----------------|------------:|---------:|
-| **Typography** | **0.471ms** | **1x** |
-| SSVFX          |     0.851ms |   1.8x |
-| TexSV          |     6.094ms |  13.0x |
+|                | Avg          | Ratio  |
+|----------------|-------------:|-------:|
+| **Typography** | **0.471 ms** | **1x** |
+| SSVFX          | 0.851 ms     | 1.8x   |
+| TexSvfx        | 6.094 ms     | 13.0x  |
 
-## Features
-
-- High-quality edges with MSDF (sharp at any scale)
-- Unicode support (Japanese, emoji, ligatures)
-- Up to 8 fonts simultaneously
-- 5 Root Transforms (hierarchical structure)
-- Typewriter / Curve Path / Shake effects
-- Outline / Shadow & Glow / Fractal Noise
-- Stencil buffer support
-- VR Scale adjustment
+Numbers are for the text shader. Imagery and Particler render in separate draw calls.
 
 ## Installation
 
-1. Import [Thry Editor](https://github.com/Thryrallo/ThryEditor)
-2. Import Typography unitypackage
-3. Set `Typography/Mesh.asset` to MeshFilter
-4. Create Material with Shader: `GekikaraStore/Typography`
+Requires Unity 2022.3 LTS+, Built-in Render Pipeline, and [Thry Editor](https://github.com/Thryrallo/ThryEditor).
 
-## Basic Usage
+1. Import Thry Editor
+2. Import the Typography unitypackage
+3. Three sample materials appear under `Prefab/`:
+   - `GekikaraStore_Typography.mat` (text)
+   - `GekikaraStore_Imagery.mat` (image)
+   - `GekikaraStore_Particler.mat` (particle)
 
-1. Add fonts in **Fonts** section
-2. Enter text in **Text Settings**, click "Gen"
-3. Adjust Position / Rotation / Scale
+## Quick start
 
-## Properties
+1. Duplicate `Prefab/GekikaraStore_Typography.mat` into your project and rename
+2. Assign it to a GameObject with `MeshFilter` + `MeshRenderer`
+3. Open the material inspector, add a Font asset under **Fonts**
+4. Open **Layer 0**, toggle **Use** on, type into **Text**
+5. Click **Gen** — the atlas and mesh generate and assign automatically
+6. Tweak effects (Typewriter, Outline, Fractal Noise, etc.)
 
-### Global
+Image and Particle work the same way — no Gen needed, they use the static meshes shipped with the package.
 
-| Property | Description |
-|----------|-------------|
-| Project | Project name (materials with same project share atlas) |
+## Effects
 
-### Camera Settings
+Per layer (32 per material):
 
-| Property | Description |
-|----------|-------------|
-| Position | Virtual camera position (for screen-space mode) |
-| Rotation | Virtual camera rotation |
-| FOV | Field of view (10-120) |
+- **Typewriter** — reveal characters sequentially or through a sliding window. Direction (LTR / RTL / Center Out), Group By (Character / Word / Line). In and Out phases each carry separate progress and transform offsets
+- **Centering** — keeps the visible portion centered while Typewriter is mid-animation
+- **Spacing** — letter spacing with Center / Left / Right anchor
+- **Scatter** — random or directional per-character displacement
+- **Repeater** — duplicate the layer 1–16 times with per-copy transform offsets
+- **Curve Path** — drive per-character X/Y/Z position with AnimationCurves
+- **Path Shape** — bend the text along Circle or Rectangle paths
+- **Shake** — random per-frame jitter
+- **Outline** — Outline (filled) or Stroke (outline only) mode with rounded corner option
+- **Fractal Noise** — color modulation through 6 noise types (Simplex / Flow / FBM / Turbulence / Ridged / Marble)
 
-### Root Transforms
+## Limits
 
-| Property | Description |
-|----------|-------------|
-| Position | Root position (cm) |
-| Rotation | Root rotation |
-| Scale | Root scale |
-
-5 roots available. Assign texts to a Root for hierarchical transformation.
-
-### Text Settings
-
-| Property | Description |
-|----------|-------------|
-| Root | Parent root (None / Root 1-5) |
-| Space | Screen / World coordinate mode |
-| Mode | Text_Horizontal / Text_Vertical |
-| Text | Text input + Gen button |
-| Font | Font selection (from Fonts section) |
-| Layer | Draw order (0-31, higher = front) |
-| Color | Text color (HDR) |
-| Position | Position (cm) |
-| Rotation | Rotation (ZXY order, Unity standard) |
-| Scale | Scale |
-| Pivot | Rotation center (character width units) |
-
-### Animator
-
-| Property | Description |
-|----------|-------------|
-| **Typewriter** | |
-| Type | Sequential (1 char at a time) / Block (fixed window) |
-| Direction | Left to Right / Right to Left / Center Out (Sequential) |
-| Centering | Center text alignment (Enable / Disable) |
-| Progress | Display progress (0-1, Sequential) |
-| Smooth | Character appear fade (0-1) |
-| Fade Width | Next character overlap (0-1, 0=wait until complete) |
-| Offset | Movement offset on appear |
-| Rotation | Rotation on appear |
-| Scale | Scale animation on appear |
-| Visible Count | Static visible chars (Block) |
-| Animating Count | Transitioning chars (Block) |
-| Char Delay | Per-char stagger (Block) |
-| **Kerning & Tracking** | |
-| Anchor | Spacing anchor (Center / Left / Right) |
-| Spacing | Character spacing (-1 to 1) |
-
-### Effector
-
-| Property | Description |
-|----------|-------------|
-| **Curve Path** | |
-| X/Y/Z Curve | Curve for each axis |
-| Intensity | Deformation strength (0-1) |
-| Offset | Curve start position (0-1) |
-| Speed | Animation speed |
-| Rotation | Rotation along curve (0-1) |
-| **Shake** | |
-| Amplitude | Amplitude (0-1) |
-| Frequency | Frequency (0-20) |
-| Blend | Per-character to per-line blend |
-| **Outline** | |
-| Mode | Outline (filled) / Stroke (outline only) |
-| Width | Width (0-1) |
-| Color | Color (HDR) |
-| **Shadow & Glow** | |
-| Intensity | Intensity (0-1) |
-| Softness | Soft shadow blur (0-1) |
-| Offset | Offset |
-| Color | Color (HDR) |
-| **Fractal Noise** | |
-| Mode | Simplex / Curl / FBM / Turbulence / Ridged / Marble |
-| Intensity | Effect intensity (0-1) |
-| Scale | Noise scale |
-| Speed | Animation speed |
-| Color | Effect color (HDR) |
-| Blend | Multiply / Replace / Add |
-
-### Rendering Settings
-
-| Property | Description |
-|----------|-------------|
-| Fade Min/Max | Distance fade range |
-| Render Type | Opaque / Transparent / Overlay |
-| Cull | Culling mode |
-| ZTest | Depth test |
-| ZWrite | Depth write |
-| Source/Destination Blend | Blend mode |
-| **Stencil** | |
-| Reference | Stencil reference value (0-255) |
-| Read/Write Mask | Mask value |
-| Compare | Comparison function |
-| Pass/Fail/ZFail | Stencil operation |
-| **Utility** | |
-| Quad Padding | Character quad size expansion (0-1) |
-| VR Scale | VR environment scale (0.1-1) |
-
-## Specifications
-
-| Item | Value |
-|------|-------|
-| Text count | 32 |
-| Font count | 8 |
-| Atlas | 4096x4096 BC7 |
-| Max characters | 32 |
-
-## Dependencies
-
-- [Thry Editor](https://github.com/Thryrallo/ThryEditor) - Material editor
+- 255 characters per text layer (split longer text across multiple layers)
+- Material must be saved as an asset before pressing Gen
+- Adding or removing fonts requires re-Gen
+- Repeater count is animatable up to the baked maximum — set the max higher than the largest runtime value you intend to use
+- Built-in RP only (URP / HDRP not supported)
+- PC and PC VR (Index, Vive, Quest-Link, etc.) — Quest standalone is not a target
 
 ## License
 
-MIT - See [LICENSE](LICENSE)
+MIT. See [LICENSE](LICENSE).
 
-This project uses [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen) (MIT License). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for details.
-
-## Sample
-
-https://vrchat.com/home/avatar/avtr_20c77b57-edc0-4de3-bace-3b7b21b998bd
-
-## Acknowledgments
-
-This project was inspired by [ShaderToyText](https://www.shadertoy.com/view/XtfyRS) by [Krzysztof Narkowicz (knarkowicz)](https://knarkowicz.wordpress.com/). His elegant approach to GPU-based text rendering laid the foundation for this work. Thank you for sharing your knowledge with the community.
-
-## Special Thanks
-- 皐月-Satuki
-- ぷくぷくまる
-- あまね
-- 一ノ瀬
-- みぃ_暇人
-- UniTea (group)
-- Everyone who helped with announcements
+Dependencies:
+- [Thry Editor](https://github.com/Thryrallo/ThryEditor)
+- [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen) (vendored)
