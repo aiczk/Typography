@@ -25,7 +25,8 @@ inline PathShapeResult evaluate_path_shape(int mode, float t, float2 size)
         float angle = t * TWO_PI - PI * 0.5;
         float c = cos(angle), s = sin(angle);
         r.position = float3(c * size.x, s * size.y, 0) * 0.5;
-        r.tangent  = float3(-s, c, 0);
+        float3 ct = float3(-s * size.x, c * size.y, 0);
+        r.tangent  = ct * rsqrt(max(dot(ct, ct), 1e-12));
     }
     else if (mode == PATH_SHAPE_RECTANGLE)
     {

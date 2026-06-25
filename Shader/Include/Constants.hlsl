@@ -11,27 +11,24 @@
 // close range keeps glyphs visible during camera-center proximity (e.g. VR
 // users moving inside the text layer's z-plane).
 #define CULL_NEAR_PLANE 0.05
-#define UINT16_MAX      65535.0
 #define DEG2_RAD        0.017453292519943295
 #define HALF_PI         1.5707963267948966
 #define PI              3.14159265358979
 #define TWO_PI          6.283185307179586
-#define GOLDEN_ANGLE    2.3999632297286533
 // 1/ln(2) — converts exp(x) to exp2(x*INV_LN2) for SFU-friendly evaluation
 #define INV_LN2         1.4426950408889634
 
 // Half of standard gravity (m/s^2 / 2) - used in `pos = v0*t + 0.5*g*t^2`
 #define HALF_GRAVITY    4.905
 
-#define VRCHAT_MIRROR_NONE    0
-#define VRCHAT_MIRROR_VR      1
-#define VRCHAT_MIRROR_DESKTOP 2
+#define VR_SCREEN_ASPECT    (16.0 / 9.0)
+#define VR_REFERENCE_IPD    0.063
+// tan(30°): 60°-tall fixed virtual screen = desktop default-FOV framing 1:1. _CameraFOV is the single zoom knob.
+#define VR_SCREEN_HALF_TAN  0.5773503
 
 #define ATLAS_TEXTURE_SIZE      4096.0
 
-#define TEXT_COUNT              32
 #define TEXT_GLYPH_SCALE        0.1
-#define TEXTURE_DATA_EPSILON    0.5
 #define CM_TO_METER_SCALE       0.01
 // Repeater copy count cap. Mirrors MeshBaker.RepeaterRange.
 // TEXCOORD3.x is baked as (repeater_idx + 0.5) / TEXT_REPEATER_RANGE so the shader

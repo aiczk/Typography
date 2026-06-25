@@ -12,78 +12,94 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _PARTICLE0USE_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3002
+  m_CustomRenderQueue: 3000
   stringTagMap:
-    AllLockedGUIDS: 05913c354a2d3264e8674aaf7de2ace1
-    OriginalKeywords: _PARTICLE0USE_ON
-    OriginalShader: GekikaraStore/3.0.0-beta/Particler
+    OriginalShader: GekikaraStore/dev/Particler
     OriginalShaderGUID: e20560f9d9402a84fad6523adfeeb6e6
+    RenderType: Transparent
+    _Typography_Curve_Size: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":136,"weightedMode":1,"inWeight":0.3333333432674408,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":0.5,"value":1.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":136,"weightedMode":1,"inWeight":0.3333333432674408,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":0.99176025390625,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
+    _Typography_Curve__OpacityCurve: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":1.0,"outSlope":1.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.0},{"serializedVersion":"3","time":1.0,"value":1.0,"inSlope":1.0,"outSlope":1.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
+    _Typography_ParticleCurve__OpacityCurve: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":-0.006866455078125,"value":0.965850830078125,"inSlope":0.0,"outSlope":0.0,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.0},{"serializedVersion":"3","time":0.9903564453125,"value":0.9745941162109375,"inSlope":0.0,"outSlope":0.0,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
+    _Typography_ParticleCurve__SizeCurve: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.3333333432674408,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _Particle0ColorBySpeedGradient:
-        m_Texture: {fileID: 0}
+    - _LifeRamp:
+        m_Texture: {fileID: 2800000, guid: 683bce369e6312140b6ca9c1c9c93230, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Particle0ColorGradient:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Particle0MainTex:
-        m_Texture: {fileID: 2800000, guid: 570de0b0d858d54489b715fb4b71abb6, type: 3}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 630a3f4a68ab5c447952208de02137f5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _3DStartRotation: 0
+    - _3DStartSize: 0
+    - _AlphaCutoff: 0.0001
+    - _Amount: 1
+    - _Animation: 0
+    - _AnimationMode: 0
+    - _Arc: 360
+    - _ArcMode: 0
+    - _ArcSpeed: 0
+    - _ArcSpread: 0
+    - _BirthRate: 5000
+    - _BirthSize: 0.4
+    - _BlendMode: 0
     - _CameraFOV: 60
+    - _ColorMask: 15
+    - _ColorRandom: 1
+    - _ConeAngle: 25
+    - _ConeLength: 5
+    - _Cull: 2
+    - _CurveSize: 0
+    - _Dampen: 0
+    - _DeathSize: 0
+    - _DepthCueEnd: 20
+    - _DepthCueMode: 0
+    - _DepthCueStart: 5
+    - _DestinationBlend: 1
+    - _Distribution: 0
+    - _DonutRadius: 0.2
+    - _Drag: 8
+    - _DstBlend: 6
+    - _EmissionMode: 0
+    - _EmitProgress: 0
+    - _Extra: 0.5
+    - _ExtraAngle: 0
+    - _FadeDistance: 2
     - _FadeMax: 200
     - _FadeMin: 100
-    - _Particle03DStartRotation: 0
-    - _Particle03DStartSize: 0
-    - _Particle0Arc: 360
-    - _Particle0ArcMode: 0
-    - _Particle0ArcSpeed: 0
-    - _Particle0ArcSpread: 0
-    - _Particle0ConeAngle: 25
-    - _Particle0ConeLength: 5
-    - _Particle0Dampen: 0
-    - _Particle0Distribution: 0
-    - _Particle0DonutRadius: 0.2
-    - _Particle0Drag: 0
-    - _Particle0FlipRotation: 0
-    - _Particle0ForceRandomize: 0
-    - _Particle0GravityModifier: 0
-    - _Particle0MaxParticles: 65535
-    - _Particle0MultiplyBySize: 0
-    - _Particle0MultiplyByVelocity: 0
-    - _Particle0NoiseFrequency: 1
-    - _Particle0NoiseOctaveMultiplier: 0.5
-    - _Particle0NoiseOctaveScale: 2
-    - _Particle0NoiseOctaves: 1
-    - _Particle0NoisePositionAmount: 0
-    - _Particle0NoiseRotationAmount: 0
-    - _Particle0NoiseScrollSpeed: 0
-    - _Particle0NoiseSizeAmount: 0
-    - _Particle0NoiseStrength: 0
-    - _Particle0RadialVelocity: 0
-    - _Particle0RadiusThickness: 1
-    - _Particle0RandomSeed: 12345
-    - _Particle0RootIndex: 0
-    - _Particle0SimulationSpeed: 1
-    - _Particle0Space: 1
-    - _Particle0SpeedModifier: 1
-    - _Particle0StartLifetime: 5
-    - _Particle0StartRotation: 0
-    - _Particle0StartSize: 1
-    - _Particle0StartSpeed: 1
-    - _Particle0Use: 1
+    - _FlipRotation: 0
+    - _ForceRandomize: 0
+    - _Gravity: 0
+    - _GravityModifier: 0
+    - _HoldRelease: 0
+    - _Lifetime: 5
+    - _LiveCount: 6000
+    - _Longevity: 5
+    - _LoopSpeed: 1
+    - _MaxOpacity: 1
+    - _MaxParticles: 65535
+    - _MultiplyBySize: 0
+    - _MultiplyByVelocity: 0
+    - _NoiseFrequency: 1
+    - _NoiseOctaveMultiplier: 0.5
+    - _NoiseOctaveScale: 2
+    - _NoiseOctaves: 1
+    - _NoisePositionAmount: 0
+    - _NoiseRotationAmount: 0
+    - _NoiseScrollSpeed: 0
+    - _NoiseSizeAmount: 0
+    - _NoiseStrength: 0
+    - _OpacityCurve: 0
     - _ParticleStencilComp: 8
     - _ParticleStencilFail: 0
     - _ParticleStencilPass: 0
@@ -92,23 +108,72 @@ Material:
     - _ParticleStencilWriteMask: 255
     - _ParticleStencilZFail: 0
     - _Project: 0
+    - _RadialVelocity: 0
+    - _RadiusThickness: 1
+    - _RandomSeed: 12345
+    - _Resistance: 0
+    - _RootIndex: 0
+    - _RotationRandom: 0
     - _ShaderOptimizerEnabled: 0
-    - _VRFOV: 110
+    - _SimulationSpeed: 0.01
+    - _Size: 2
+    - _SizeCurve: 0
+    - _SizeRandom: 1
+    - _SizeVariation: 0.3
+    - _SourceBlend: 1
+    - _Space: 0
+    - _SpawnSpread: 0
+    - _SpeedModifier: 1
+    - _Spread: 0
+    - _SrcBlend: 1
+    - _StartLifetime: 5
+    - _StartRotation: 0
+    - _StartSize: 1
+    - _StartSpeed: 1
+    - _Stretch: 0
+    - _TransferMode: 2
+    - _TurbAffectPosition: 1
+    - _TurbAffectRotation: 0
+    - _TurbAffectSize: 0
+    - _TurbEvolution: 1
+    - _TurbOctaveMultiplier: 0.5
+    - _TurbOctaveScale: 2
+    - _TurbOctaves: 1
+    - _TurbScale: 1
+    - _TurbStrength: 0.05
+    - _Use: 1
+    - _VRFOV: 60
+    - _VRScreenDistance: 1.2
+    - _Velocity: 1
+    - _ZTest: 4
+    - _ZWrite: 0
     - m_end_camera_setting: 0
+    - m_end_depth_cue: 0
+    - m_end_emission: 0
+    - m_end_extras: 0
     - m_end_fade_settings: 0
     - m_end_particle: 0
+    - m_end_particle_appearance: 0
     - m_end_particle_color_by_speed: 0
     - m_end_particle_color_lt: 0
+    - m_end_particle_emission: 0
+    - m_end_particle_emitter: 0
     - m_end_particle_force: 0
     - m_end_particle_limit: 0
     - m_end_particle_main: 0
+    - m_end_particle_motion: 0
     - m_end_particle_noise: 0
+    - m_end_particle_overlife: 0
+    - m_end_particle_physics: 0
     - m_end_particle_rotation_by_speed: 0
     - m_end_particle_rotation_lt: 0
     - m_end_particle_shape: 0
     - m_end_particle_size_by_speed: 0
     - m_end_particle_size_lt: 0
     - m_end_particle_velocity: 0
+    - m_end_physics: 0
+    - m_end_producer: 0
+    - m_end_render_settings: 0
     - m_end_rendering_settings: 0
     - m_end_root0: 0
     - m_end_root1: 0
@@ -117,21 +182,33 @@ Material:
     - m_end_root4: 0
     - m_end_root_setting: 0
     - m_end_stencil_settings: 0
-    - m_start_camera_setting: 0
+    - m_start_camera_setting: 1
+    - m_start_depth_cue: 0
+    - m_start_emission: 1
+    - m_start_extras: 1
     - m_start_fade_settings: 0
     - m_start_particle: 1
+    - m_start_particle_appearance: 1
     - m_start_particle_color_by_speed: 0
     - m_start_particle_color_lt: 0
+    - m_start_particle_emission: 1
+    - m_start_particle_emitter: 0
     - m_start_particle_force: 0
     - m_start_particle_limit: 0
     - m_start_particle_main: 1
+    - m_start_particle_motion: 1
     - m_start_particle_noise: 0
+    - m_start_particle_overlife: 1
+    - m_start_particle_physics: 1
     - m_start_particle_rotation_by_speed: 0
     - m_start_particle_rotation_lt: 0
     - m_start_particle_shape: 0
     - m_start_particle_size_by_speed: 0
     - m_start_particle_size_lt: 1
     - m_start_particle_velocity: 0
+    - m_start_physics: 1
+    - m_start_producer: 1
+    - m_start_render_settings: 0
     - m_start_rendering_settings: 0
     - m_start_root0: 0
     - m_start_root1: 0
@@ -143,26 +220,28 @@ Material:
     - shader_is_using_thry_editor: 0
     - shader_master_label: 0
     m_Colors:
+    - _AngularVelocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Axis: {r: 0, g: 0, b: 1, a: 0}
+    - _BirthColor: {r: 1, g: 1, b: 1, a: 1}
     - _CameraPosition: {r: 0, g: 0, b: 0, a: 0}
     - _CameraRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0AngularVelocity: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0ColorBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
-    - _Particle0Force: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0LinearVelocity: {r: 0, g: 1, b: 0, a: 0}
-    - _Particle0OrbitalOffset: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0OrbitalVelocity: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0RotationBySpeed: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0RotationBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
-    - _Particle0ShapePosition: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0ShapeRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0ShapeScale: {r: 1, g: 1, b: 1, a: 0}
-    - _Particle0SizeBySpeed: {r: 1, g: 1, b: 0, a: 0}
-    - _Particle0SizeBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
-    - _Particle0SizeOverLifetime: {r: 1, g: 1, b: 0, a: 0}
-    - _Particle0SpeedLimit: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0StartColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Particle0StartRotation3D: {r: 0, g: 0, b: 0, a: 0}
-    - _Particle0StartSize3D: {r: 1, g: 1, b: 0, a: 0}
+    - _ColorBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
+    - _CurveDataSize_0: {r: 0.4960999, g: -0.49468684, b: 0.006435618, a: 0.0031413224}
+    - _CurveDataSize_1: {r: 0.0022894852, g: -0.0053129843, b: 0.0001530011, a: 0.000758715}
+    - _DepthCueColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Direction: {r: 0, g: 1, b: 0, a: 0}
+    - _DirectionAxis: {r: 0, g: 0, b: 0, a: 0}
+    - _Force: {r: 0, g: 0, b: 0, a: 0}
+    - _GravityVector: {r: 0, g: 0, b: 0, a: 0}
+    - _LinearVelocity: {r: 0, g: 1, b: 0, a: 0}
+    - _OpacityCurveCenter: {r: -1, g: -1, b: -1, a: 0}
+    - _OpacityCurve_0: {r: 0.4375, g: -0.12499994, b: -0.30177668, a: -0.12499992}
+    - _OpacityCurve_1: {r: -0.12499999, g: -0.12499973, b: -0.051776744, a: -0.0625}
+    - _OrbitalOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _OrbitalVelocity: {r: 0, g: 0, b: 0, a: 0}
+    - _ProducerPosition: {r: 0, g: 0, b: 0, a: 0}
+    - _ProducerVelocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Radius: {r: 1, g: 1, b: 1, a: 0}
     - _RootMatrix0_Row0: {r: 1, g: 0, b: 0, a: 0}
     - _RootMatrix0_Row1: {r: 0, g: 1, b: 0, a: 0}
     - _RootMatrix0_Row2: {r: 0, g: 0, b: 1, a: 0}
@@ -193,4 +272,21 @@ Material:
     - _RootScale2: {r: 1, g: 1, b: 1, a: 0}
     - _RootScale3: {r: 1, g: 1, b: 1, a: 0}
     - _RootScale4: {r: 1, g: 1, b: 1, a: 0}
+    - _RotationBySpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _RotationBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
+    - _ShapePosition: {r: 0, g: 0, b: 0, a: 0}
+    - _ShapeRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _ShapeScale: {r: 1, g: 1, b: 1, a: 0}
+    - _SizeBySpeed: {r: 1, g: 1, b: 0, a: 0}
+    - _SizeBySpeedRange: {r: 0, g: 1, b: 0, a: 0}
+    - _SizeCurveCenter: {r: -1, g: -1, b: -1, a: 0}
+    - _SizeCurve_0: {r: 0, g: 0, b: 0, a: 0}
+    - _SizeCurve_1: {r: 0, g: 0, b: 0, a: 0}
+    - _SizeOverLifetime: {r: 1, g: 1, b: 0, a: 0}
+    - _SpeedLimit: {r: 0, g: 0, b: 0, a: 0}
+    - _StartColor: {r: 1, g: 1, b: 1, a: 1}
+    - _StartRotation3D: {r: 0, g: 0, b: 0, a: 0}
+    - _StartSize3D: {r: 1, g: 1, b: 0, a: 0}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Wind: {r: 0, g: 0.2, b: 0, a: 0}
   m_BuildTextureStacks: []

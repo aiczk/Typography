@@ -11,7 +11,7 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _CameraPosition ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _CameraRotation ("Rotation", Vector) = (0, 0, 0, 0)
             _CameraFOV ("FOV", Range(10, 120)) = 60.0
-            _VRFOV ("VR FOV", Range(10, 120)) = 110.0
+            _VRScreenDistance ("VR Screen Distance", Range(0.5, 5)) = 1.2
         [HideInInspector] m_end_camera_setting ("Camera Settings", Float) = 0
 
         [HideInInspector] m_start_root_setting ("Root Transforms", Float) = 0
@@ -780,15 +780,13 @@ Shader "GekikaraStore/dev/Imagery"
 
 
         [HideInInspector] m_start_rendering_settings ("Rendering Settings", Float) = 0
-            [HideInInspector] m_start_render_settings ("Render", Float) = 0
-                [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
-                [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
-                [Enum(UnityEngine.Rendering.BlendMode)] _SourceBlend ("Source Blend", Float) = 1
-                [Enum(UnityEngine.Rendering.BlendMode)] _DestinationBlend ("Destination Blend", Float) = 10
-                [Enum(Off, 0, On, 1)] _ZWrite ("ZWrite", Int) = 1
-                _AlphaCutoff ("Alpha Cutoff", Range(0, 1)) = 0.0001
-                _FadeDistance ("Fade Distance", Float) = 200
-            [HideInInspector] m_end_render_settings ("Render", Float) = 0
+            [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
+            [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
+            [Enum(UnityEngine.Rendering.BlendMode)] _SourceBlend ("Source Blend", Float) = 1
+            [Enum(UnityEngine.Rendering.BlendMode)] _DestinationBlend ("Destination Blend", Float) = 10
+            [Enum(Off, 0, On, 1)] _ZWrite ("ZWrite", Int) = 0
+            _AlphaCutoff ("Alpha Cutoff", Range(0, 1)) = 0.0001
+            _FadeDistance ("Fade Distance", Float) = 200
 
             [HideInInspector] m_start_stencil_settings ("Stencil", Float) = 0
                 [IntRange] _ImageStencilRef ("Reference", Range(0, 255)) = 0
@@ -855,7 +853,7 @@ Shader "GekikaraStore/dev/Imagery"
             float4 _CameraPosition;
             float4 _CameraRotation;
             float _CameraFOV;
-            float _VRFOV;
+            float _VRScreenDistance;
             float _FadeDistance;
             float _AlphaCutoff;
 
@@ -1011,7 +1009,7 @@ Shader "GekikaraStore/dev/Imagery"
                 o.chroma_packed = uint2(0, 0);
                 o.chroma_extra  = 0;
 
-                uint image_id = (uint)(v.uv.x * 32.0);
+                uint image_id = (uint)(v.uv.x * 32.0 + 0.001);
 
                 ImageLayer L = (ImageLayer)0;
                 [forcecase] switch(image_id)
@@ -1052,11 +1050,14 @@ Shader "GekikaraStore/dev/Imagery"
 
                 if (L.use < 0.5) return o;
 
-                float3   cam_pos      = apply_vr_eye_offset(_CameraPosition.xyz * CM_TO_METER_SCALE);
+                float3   cam_pos      = _CameraPosition.xyz * CM_TO_METER_SCALE;
                 float3x3 cam_rot_inv  = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
-                float    fov          = is_vr() ? _VRFOV : _CameraFOV;
-                float    tan_half_fov = tan(fov * DEG2_RAD * 0.5);
-                float    aspect       = get_screen_aspect();
+                float    tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
+                #if defined(USING_STEREO_MATRICES)
+                    float aspect = VR_SCREEN_ASPECT;
+                #else
+                    float aspect = get_screen_aspect();
+                #endif
 
                 // Pivot semantics aligned with Text.
                 float3   t     = L.position.xyz * CM_TO_METER_SCALE;
@@ -1098,7 +1099,7 @@ Shader "GekikaraStore/dev/Imagery"
                 if (L.world_space == 1)
                     o.vertex = project_world_space(mul(unity_ObjectToWorld, float4(world_pos, 1.0)).xyz);
                 else
-                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect);
+                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect, _VRScreenDistance);
 
                 float fade_max = max(_FadeDistance, 1.0 + EPSILON);
                 float dist = distance(get_camera_position(), mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz);

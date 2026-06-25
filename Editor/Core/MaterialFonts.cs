@@ -31,6 +31,9 @@ namespace Typography.Editor.Core
             return fonts;
         }
 
+        public static string GetFontsTagRaw(Material mat)
+            => mat == null ? "" : mat.GetTag(FontsTag, false, "");
+
         public static void SetFonts(Material mat, List<Font> fonts)
         {
             if (mat == null) return;

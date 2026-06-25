@@ -6,10 +6,6 @@
 
 static const float3x3 IDENTITY_MATRIX3 = float3x3(1,0,0, 0,1,0, 0,0,1);
 
-// _VRChatMirrorMode is injected by VRChat at runtime; in non-VRC contexts the
-// uniform stays 0 (Unity default), so is_vr() falls back to stereo macro detection.
-uniform float _VRChatMirrorMode;
-
 inline uint pack_f16x2(float a, float b)
 {
     return f32tof16(a) | (f32tof16(b) << 16);
@@ -39,11 +35,6 @@ inline float4 unpack_f16x4(uint2 packed)
 inline half median(half3 rgb)
 {
     return max(min(rgb.r, rgb.g), min(max(rgb.r, rgb.g), rgb.b));
-}
-
-inline float linearStep(float a, float b, float x)
-{
-    return saturate((x - a) / (b - a));
 }
 
 // Quintic smootherstep (Perlin): C2-continuous at t=0,1 (zero 1st & 2nd derivatives).
@@ -94,19 +85,10 @@ inline float3x3 build_rotation_scale_matrix(float3x3 rot, float3 scale)
 
 inline float3 get_camera_position()
 {
-    #if UNITY_SINGLE_PASS_STEREO
+    #if defined(USING_STEREO_MATRICES)
         return (unity_StereoWorldSpaceCameraPos[0] + unity_StereoWorldSpaceCameraPos[1]) * 0.5;
     #else
         return _WorldSpaceCameraPos;
-    #endif
-}
-
-inline bool is_vr()
-{
-    #if defined(UNITY_SINGLE_PASS_STEREO) || defined(UNITY_STEREO_INSTANCING_ENABLED) || defined(UNITY_STEREO_MULTIVIEW_ENABLED)
-        return true;
-    #else
-        return _VRChatMirrorMode == VRCHAT_MIRROR_VR;
     #endif
 }
 
@@ -117,25 +99,6 @@ inline float get_screen_aspect()
         return (_ScreenParams.x * 0.5) / _ScreenParams.y;
     #else
         return _ScreenParams.x / _ScreenParams.y;
-    #endif
-}
-
-// custom_cam_pos is in the Renderer's mesh-local frame (no unity_ObjectToWorld
-// applied downstream), but unity_StereoWorldSpaceCameraPos is in world space.
-// The Renderer typically carries a large uniform scale (Prefab default 10000),
-// so adding the world-space eye offset directly would over-shoot by that scale
-// factor and produce per-eye disparity the brain can't fuse. unity_WorldToObject
-// brings the offset into the same frame as custom_cam_pos.
-inline float3 apply_vr_eye_offset(float3 custom_cam_pos)
-{
-    #if defined(UNITY_SINGLE_PASS_STEREO) || defined(UNITY_STEREO_INSTANCING_ENABLED) || defined(UNITY_STEREO_MULTIVIEW_ENABLED)
-        float3 head_center = (unity_StereoWorldSpaceCameraPos[0] + unity_StereoWorldSpaceCameraPos[1]) * 0.5;
-        float3 eye_pos = unity_StereoWorldSpaceCameraPos[unity_StereoEyeIndex];
-        float3 eye_offset_world = eye_pos - head_center;
-        float3 eye_offset_local = mul((float3x3)unity_WorldToObject, eye_offset_world);
-        return custom_cam_pos + eye_offset_local;
-    #else
-        return custom_cam_pos;
     #endif
 }
 
@@ -202,7 +165,11 @@ float4 project_world_space(float3 world_pos)
 }
 
 // Standard camera coords (Z- forward, Y+ up). Depth compressed into [0, SCREEN_SPACE_DEPTH_MAX].
-float4 project_custom_camera(float3 world_pos, float3 cam_pos, float3x3 cam_rot_inv, float tan_half_fov, float aspect)
+// Stereo: HMD per-eye frustums are asymmetric/off-center, so symmetric clip output yields
+// divergent per-eye disparity. Map virtual NDC onto a head-anchored screen at a focal
+// distance in view space and project through the real per-eye P instead.
+float4 project_custom_camera(float3 world_pos, float3 cam_pos, float3x3 cam_rot_inv,
+    float tan_half_fov, float aspect, float vr_screen_distance)
 {
     float3 relative = world_pos - cam_pos;
     float3 view_pos = mul(cam_rot_inv, relative);
@@ -210,9 +177,6 @@ float4 project_custom_camera(float3 world_pos, float3 cam_pos, float3x3 cam_rot_
     if (view_pos.z >= -CULL_EPSILON)
         return float4(0, 0, -1, 1);
     float w = -view_pos.z;
-    float2 clip;
-    clip.x = view_pos.x / (tan_half_fov * aspect);
-    clip.y = view_pos.y / tan_half_fov;
 
     float near = 0.01;
     float far = 1000.0;
@@ -223,7 +187,26 @@ float4 project_custom_camera(float3 world_pos, float3 cam_pos, float3x3 cam_rot_
     #else
         float depth = linear_depth;
     #endif
-    return float4(clip.x, clip.y, depth * w, w);
+
+    #if defined(USING_STEREO_MATRICES)
+        float2 ndc = view_pos.xy / (w * tan_half_fov * float2(aspect, 1.0));
+        float3 head_center = (unity_StereoWorldSpaceCameraPos[0] + unity_StereoWorldSpaceCameraPos[1]) * 0.5;
+        float eye_sep = distance(unity_StereoWorldSpaceCameraPos[0], unity_StereoWorldSpaceCameraPos[1]);
+        // Avatar scaling scales eye separation; IPD normalization keeps apparent size/distance constant.
+        float focal = vr_screen_distance * (eye_sep > EPSILON ? eye_sep / VR_REFERENCE_IPD : 1.0);
+        float half_h = focal * VR_SCREEN_HALF_TAN;
+        float3 head_view = mul(UNITY_MATRIX_V, float4(head_center, 1.0)).xyz;
+        // view_pos.y was pre-flipped for the raw-clip RT convention; real view space is y-up.
+        float3 screen_view = head_view + float3(ndc.x * half_h * VR_SCREEN_ASPECT, -ndc.y * half_h, -focal);
+        float4 o = mul(UNITY_MATRIX_P, float4(screen_view, 1.0));
+        o.z = depth * o.w;
+        return o;
+    #else
+        float2 clip;
+        clip.x = view_pos.x / (tan_half_fov * aspect);
+        clip.y = view_pos.y / tan_half_fov;
+        return float4(clip.x, clip.y, depth * w, w);
+    #endif
 }
 
 #endif

@@ -50,16 +50,6 @@ inline float eval_fourier_derivative(float4 data0, float4 data1, FourierBasis fb
     return TWO_PI * dot(k_scale, b_terms * fb.cosines - a_terms * fb.sines);
 }
 
-float sample_baked_curve(float4 data0, float4 data1, float t)
-{
-    return eval_fourier(data0, data1, make_fourier_basis(t));
-}
-
-float sample_baked_curve_derivative(float4 data0, float4 data1, float t)
-{
-    return eval_fourier_derivative(data0, data1, make_fourier_basis(t));
-}
-
 float3 sample_baked_curve_3d(float normalized_pos, float phase,
     float4 dataX0, float4 dataX1, float4 dataY0, float4 dataY1, float4 dataZ0, float4 dataZ1)
 {

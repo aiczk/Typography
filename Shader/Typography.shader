@@ -12,7 +12,7 @@ Shader "GekikaraStore/dev/Typography"
             [Vector3] _CameraPosition ("Position", Vector) = (0, 0, -50, 0)
             [Vector3] _CameraRotation ("Rotation", Vector) = (0, 0, 0, 0)
             _CameraFOV ("FOV", Range(10, 120)) = 60.0
-            _VRFOV ("VR FOV", Range(10, 120)) = 120.0
+            _VRScreenDistance ("VR Screen Distance", Range(0.5, 5)) = 1.2
         [HideInInspector] m_end_camera_setting ("Camera Settings", Float) = 0
 
         [HideInInspector] m_start_root_setting ("Root Transforms", Float) = 0
@@ -66,6 +66,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode0 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection0 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy0 ("Group By", Int) = 0
+                    _WindowHide0 ("Hide Count --{condition_showS:(_TypewriterMode0==1)}", Int) = 0
                     _WindowVisible0 ("Visible Count --{condition_showS:(_TypewriterMode0==1)}", Int) = 0
                     _WindowAnimating0 ("Animating Count --{condition_showS:(_TypewriterMode0==1)}", Int) = 0
                     _TypewriterSmoothness0 ("Fade Width", Range(0, 32)) = 4
@@ -126,19 +127,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path0 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX0 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX0_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX0_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX0_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX0_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY0 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY0_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY0_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY0_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY0_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ0 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ0_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ0_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ0_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ0_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity0 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset0 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed0 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation0 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter0 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path0 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape0 ("Path Shape", Float) = 0
@@ -197,6 +198,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode1 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection1 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy1 ("Group By", Int) = 0
+                    _WindowHide1 ("Hide Count --{condition_showS:(_TypewriterMode1==1)}", Int) = 0
                     _WindowVisible1 ("Visible Count --{condition_showS:(_TypewriterMode1==1)}", Int) = 0
                     _WindowAnimating1 ("Animating Count --{condition_showS:(_TypewriterMode1==1)}", Int) = 0
                     _TypewriterSmoothness1 ("Fade Width", Range(0, 32)) = 4
@@ -257,19 +259,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path1 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX1 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX1_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX1_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX1_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX1_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY1 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY1_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY1_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY1_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY1_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ1 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ1_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ1_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ1_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ1_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity1 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset1 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed1 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation1 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter1 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter1 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path1 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape1 ("Path Shape", Float) = 0
@@ -328,6 +330,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode2 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection2 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy2 ("Group By", Int) = 0
+                    _WindowHide2 ("Hide Count --{condition_showS:(_TypewriterMode2==1)}", Int) = 0
                     _WindowVisible2 ("Visible Count --{condition_showS:(_TypewriterMode2==1)}", Int) = 0
                     _WindowAnimating2 ("Animating Count --{condition_showS:(_TypewriterMode2==1)}", Int) = 0
                     _TypewriterSmoothness2 ("Fade Width", Range(0, 32)) = 4
@@ -388,19 +391,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path2 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX2 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX2_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX2_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX2_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX2_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY2 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY2_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY2_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY2_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY2_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ2 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ2_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ2_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ2_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ2_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity2 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset2 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed2 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation2 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter2 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter2 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path2 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape2 ("Path Shape", Float) = 0
@@ -459,6 +462,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode3 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection3 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy3 ("Group By", Int) = 0
+                    _WindowHide3 ("Hide Count --{condition_showS:(_TypewriterMode3==1)}", Int) = 0
                     _WindowVisible3 ("Visible Count --{condition_showS:(_TypewriterMode3==1)}", Int) = 0
                     _WindowAnimating3 ("Animating Count --{condition_showS:(_TypewriterMode3==1)}", Int) = 0
                     _TypewriterSmoothness3 ("Fade Width", Range(0, 32)) = 4
@@ -519,19 +523,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path3 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX3 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX3_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX3_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX3_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX3_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY3 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY3_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY3_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY3_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY3_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ3 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ3_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ3_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ3_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ3_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity3 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset3 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed3 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation3 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter3 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter3 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path3 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape3 ("Path Shape", Float) = 0
@@ -590,6 +594,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode4 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection4 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy4 ("Group By", Int) = 0
+                    _WindowHide4 ("Hide Count --{condition_showS:(_TypewriterMode4==1)}", Int) = 0
                     _WindowVisible4 ("Visible Count --{condition_showS:(_TypewriterMode4==1)}", Int) = 0
                     _WindowAnimating4 ("Animating Count --{condition_showS:(_TypewriterMode4==1)}", Int) = 0
                     _TypewriterSmoothness4 ("Fade Width", Range(0, 32)) = 4
@@ -650,19 +655,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path4 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX4 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX4_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX4_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX4_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX4_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY4 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY4_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY4_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY4_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY4_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ4 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ4_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ4_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ4_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ4_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity4 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset4 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed4 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation4 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter4 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter4 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path4 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape4 ("Path Shape", Float) = 0
@@ -721,6 +726,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode5 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection5 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy5 ("Group By", Int) = 0
+                    _WindowHide5 ("Hide Count --{condition_showS:(_TypewriterMode5==1)}", Int) = 0
                     _WindowVisible5 ("Visible Count --{condition_showS:(_TypewriterMode5==1)}", Int) = 0
                     _WindowAnimating5 ("Animating Count --{condition_showS:(_TypewriterMode5==1)}", Int) = 0
                     _TypewriterSmoothness5 ("Fade Width", Range(0, 32)) = 4
@@ -781,19 +787,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path5 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX5 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX5_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX5_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX5_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX5_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY5 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY5_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY5_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY5_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY5_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ5 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ5_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ5_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ5_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ5_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity5 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset5 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed5 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation5 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter5 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter5 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path5 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape5 ("Path Shape", Float) = 0
@@ -852,6 +858,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode6 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection6 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy6 ("Group By", Int) = 0
+                    _WindowHide6 ("Hide Count --{condition_showS:(_TypewriterMode6==1)}", Int) = 0
                     _WindowVisible6 ("Visible Count --{condition_showS:(_TypewriterMode6==1)}", Int) = 0
                     _WindowAnimating6 ("Animating Count --{condition_showS:(_TypewriterMode6==1)}", Int) = 0
                     _TypewriterSmoothness6 ("Fade Width", Range(0, 32)) = 4
@@ -912,19 +919,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path6 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX6 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX6_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX6_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX6_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX6_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY6 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY6_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY6_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY6_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY6_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ6 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ6_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ6_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ6_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ6_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity6 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset6 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed6 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation6 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter6 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter6 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path6 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape6 ("Path Shape", Float) = 0
@@ -983,6 +990,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode7 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection7 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy7 ("Group By", Int) = 0
+                    _WindowHide7 ("Hide Count --{condition_showS:(_TypewriterMode7==1)}", Int) = 0
                     _WindowVisible7 ("Visible Count --{condition_showS:(_TypewriterMode7==1)}", Int) = 0
                     _WindowAnimating7 ("Animating Count --{condition_showS:(_TypewriterMode7==1)}", Int) = 0
                     _TypewriterSmoothness7 ("Fade Width", Range(0, 32)) = 4
@@ -1043,19 +1051,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path7 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX7 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX7_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX7_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX7_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX7_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY7 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY7_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY7_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY7_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY7_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ7 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ7_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ7_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ7_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ7_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity7 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset7 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed7 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation7 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter7 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter7 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path7 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape7 ("Path Shape", Float) = 0
@@ -1114,6 +1122,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode8 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection8 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy8 ("Group By", Int) = 0
+                    _WindowHide8 ("Hide Count --{condition_showS:(_TypewriterMode8==1)}", Int) = 0
                     _WindowVisible8 ("Visible Count --{condition_showS:(_TypewriterMode8==1)}", Int) = 0
                     _WindowAnimating8 ("Animating Count --{condition_showS:(_TypewriterMode8==1)}", Int) = 0
                     _TypewriterSmoothness8 ("Fade Width", Range(0, 32)) = 4
@@ -1174,19 +1183,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path8 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX8 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX8_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX8_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX8_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX8_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY8 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY8_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY8_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY8_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY8_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ8 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ8_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ8_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ8_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ8_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity8 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset8 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed8 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation8 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter8 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter8 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path8 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape8 ("Path Shape", Float) = 0
@@ -1245,6 +1254,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode9 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection9 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy9 ("Group By", Int) = 0
+                    _WindowHide9 ("Hide Count --{condition_showS:(_TypewriterMode9==1)}", Int) = 0
                     _WindowVisible9 ("Visible Count --{condition_showS:(_TypewriterMode9==1)}", Int) = 0
                     _WindowAnimating9 ("Animating Count --{condition_showS:(_TypewriterMode9==1)}", Int) = 0
                     _TypewriterSmoothness9 ("Fade Width", Range(0, 32)) = 4
@@ -1305,19 +1315,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path9 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX9 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX9_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX9_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX9_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX9_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY9 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY9_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY9_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY9_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY9_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ9 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ9_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ9_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ9_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ9_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity9 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset9 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed9 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation9 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter9 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter9 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path9 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape9 ("Path Shape", Float) = 0
@@ -1376,6 +1386,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode10 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection10 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy10 ("Group By", Int) = 0
+                    _WindowHide10 ("Hide Count --{condition_showS:(_TypewriterMode10==1)}", Int) = 0
                     _WindowVisible10 ("Visible Count --{condition_showS:(_TypewriterMode10==1)}", Int) = 0
                     _WindowAnimating10 ("Animating Count --{condition_showS:(_TypewriterMode10==1)}", Int) = 0
                     _TypewriterSmoothness10 ("Fade Width", Range(0, 32)) = 4
@@ -1436,19 +1447,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path10 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX10 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX10_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX10_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX10_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX10_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY10 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY10_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY10_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY10_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY10_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ10 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ10_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ10_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ10_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ10_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity10 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset10 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed10 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation10 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter10 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter10 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path10 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape10 ("Path Shape", Float) = 0
@@ -1507,6 +1518,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode11 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection11 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy11 ("Group By", Int) = 0
+                    _WindowHide11 ("Hide Count --{condition_showS:(_TypewriterMode11==1)}", Int) = 0
                     _WindowVisible11 ("Visible Count --{condition_showS:(_TypewriterMode11==1)}", Int) = 0
                     _WindowAnimating11 ("Animating Count --{condition_showS:(_TypewriterMode11==1)}", Int) = 0
                     _TypewriterSmoothness11 ("Fade Width", Range(0, 32)) = 4
@@ -1567,19 +1579,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path11 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX11 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX11_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX11_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX11_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX11_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY11 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY11_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY11_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY11_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY11_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ11 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ11_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ11_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ11_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ11_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity11 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset11 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed11 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation11 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter11 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter11 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path11 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape11 ("Path Shape", Float) = 0
@@ -1638,6 +1650,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode12 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection12 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy12 ("Group By", Int) = 0
+                    _WindowHide12 ("Hide Count --{condition_showS:(_TypewriterMode12==1)}", Int) = 0
                     _WindowVisible12 ("Visible Count --{condition_showS:(_TypewriterMode12==1)}", Int) = 0
                     _WindowAnimating12 ("Animating Count --{condition_showS:(_TypewriterMode12==1)}", Int) = 0
                     _TypewriterSmoothness12 ("Fade Width", Range(0, 32)) = 4
@@ -1698,19 +1711,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path12 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX12 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX12_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX12_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX12_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX12_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY12 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY12_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY12_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY12_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY12_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ12 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ12_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ12_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ12_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ12_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity12 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset12 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed12 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation12 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter12 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter12 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path12 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape12 ("Path Shape", Float) = 0
@@ -1769,6 +1782,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode13 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection13 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy13 ("Group By", Int) = 0
+                    _WindowHide13 ("Hide Count --{condition_showS:(_TypewriterMode13==1)}", Int) = 0
                     _WindowVisible13 ("Visible Count --{condition_showS:(_TypewriterMode13==1)}", Int) = 0
                     _WindowAnimating13 ("Animating Count --{condition_showS:(_TypewriterMode13==1)}", Int) = 0
                     _TypewriterSmoothness13 ("Fade Width", Range(0, 32)) = 4
@@ -1829,19 +1843,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path13 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX13 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX13_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX13_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX13_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX13_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY13 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY13_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY13_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY13_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY13_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ13 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ13_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ13_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ13_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ13_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity13 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset13 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed13 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation13 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter13 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter13 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path13 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape13 ("Path Shape", Float) = 0
@@ -1900,6 +1914,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode14 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection14 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy14 ("Group By", Int) = 0
+                    _WindowHide14 ("Hide Count --{condition_showS:(_TypewriterMode14==1)}", Int) = 0
                     _WindowVisible14 ("Visible Count --{condition_showS:(_TypewriterMode14==1)}", Int) = 0
                     _WindowAnimating14 ("Animating Count --{condition_showS:(_TypewriterMode14==1)}", Int) = 0
                     _TypewriterSmoothness14 ("Fade Width", Range(0, 32)) = 4
@@ -1960,19 +1975,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path14 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX14 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX14_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX14_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX14_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX14_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY14 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY14_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY14_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY14_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY14_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ14 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ14_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ14_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ14_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ14_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity14 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset14 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed14 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation14 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter14 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter14 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path14 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape14 ("Path Shape", Float) = 0
@@ -2031,6 +2046,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode15 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection15 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy15 ("Group By", Int) = 0
+                    _WindowHide15 ("Hide Count --{condition_showS:(_TypewriterMode15==1)}", Int) = 0
                     _WindowVisible15 ("Visible Count --{condition_showS:(_TypewriterMode15==1)}", Int) = 0
                     _WindowAnimating15 ("Animating Count --{condition_showS:(_TypewriterMode15==1)}", Int) = 0
                     _TypewriterSmoothness15 ("Fade Width", Range(0, 32)) = 4
@@ -2091,19 +2107,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path15 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX15 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX15_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX15_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX15_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX15_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY15 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY15_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY15_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY15_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY15_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ15 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ15_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ15_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ15_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ15_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity15 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset15 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed15 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation15 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter15 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter15 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path15 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape15 ("Path Shape", Float) = 0
@@ -2162,6 +2178,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode16 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection16 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy16 ("Group By", Int) = 0
+                    _WindowHide16 ("Hide Count --{condition_showS:(_TypewriterMode16==1)}", Int) = 0
                     _WindowVisible16 ("Visible Count --{condition_showS:(_TypewriterMode16==1)}", Int) = 0
                     _WindowAnimating16 ("Animating Count --{condition_showS:(_TypewriterMode16==1)}", Int) = 0
                     _TypewriterSmoothness16 ("Fade Width", Range(0, 32)) = 4
@@ -2222,19 +2239,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path16 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX16 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX16_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX16_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX16_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX16_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY16 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY16_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY16_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY16_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY16_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ16 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ16_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ16_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ16_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ16_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity16 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset16 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed16 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation16 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter16 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter16 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path16 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape16 ("Path Shape", Float) = 0
@@ -2293,6 +2310,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode17 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection17 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy17 ("Group By", Int) = 0
+                    _WindowHide17 ("Hide Count --{condition_showS:(_TypewriterMode17==1)}", Int) = 0
                     _WindowVisible17 ("Visible Count --{condition_showS:(_TypewriterMode17==1)}", Int) = 0
                     _WindowAnimating17 ("Animating Count --{condition_showS:(_TypewriterMode17==1)}", Int) = 0
                     _TypewriterSmoothness17 ("Fade Width", Range(0, 32)) = 4
@@ -2353,19 +2371,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path17 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX17 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX17_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX17_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX17_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX17_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY17 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY17_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY17_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY17_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY17_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ17 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ17_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ17_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ17_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ17_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity17 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset17 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed17 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation17 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter17 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter17 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path17 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape17 ("Path Shape", Float) = 0
@@ -2424,6 +2442,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode18 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection18 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy18 ("Group By", Int) = 0
+                    _WindowHide18 ("Hide Count --{condition_showS:(_TypewriterMode18==1)}", Int) = 0
                     _WindowVisible18 ("Visible Count --{condition_showS:(_TypewriterMode18==1)}", Int) = 0
                     _WindowAnimating18 ("Animating Count --{condition_showS:(_TypewriterMode18==1)}", Int) = 0
                     _TypewriterSmoothness18 ("Fade Width", Range(0, 32)) = 4
@@ -2484,19 +2503,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path18 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX18 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX18_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX18_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX18_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX18_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY18 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY18_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY18_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY18_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY18_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ18 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ18_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ18_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ18_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ18_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity18 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset18 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed18 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation18 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter18 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter18 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path18 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape18 ("Path Shape", Float) = 0
@@ -2555,6 +2574,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode19 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection19 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy19 ("Group By", Int) = 0
+                    _WindowHide19 ("Hide Count --{condition_showS:(_TypewriterMode19==1)}", Int) = 0
                     _WindowVisible19 ("Visible Count --{condition_showS:(_TypewriterMode19==1)}", Int) = 0
                     _WindowAnimating19 ("Animating Count --{condition_showS:(_TypewriterMode19==1)}", Int) = 0
                     _TypewriterSmoothness19 ("Fade Width", Range(0, 32)) = 4
@@ -2615,19 +2635,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path19 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX19 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX19_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX19_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX19_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX19_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY19 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY19_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY19_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY19_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY19_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ19 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ19_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ19_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ19_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ19_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity19 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset19 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed19 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation19 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter19 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter19 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path19 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape19 ("Path Shape", Float) = 0
@@ -2686,6 +2706,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode20 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection20 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy20 ("Group By", Int) = 0
+                    _WindowHide20 ("Hide Count --{condition_showS:(_TypewriterMode20==1)}", Int) = 0
                     _WindowVisible20 ("Visible Count --{condition_showS:(_TypewriterMode20==1)}", Int) = 0
                     _WindowAnimating20 ("Animating Count --{condition_showS:(_TypewriterMode20==1)}", Int) = 0
                     _TypewriterSmoothness20 ("Fade Width", Range(0, 32)) = 4
@@ -2746,19 +2767,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path20 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX20 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX20_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX20_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX20_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX20_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY20 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY20_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY20_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY20_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY20_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ20 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ20_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ20_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ20_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ20_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity20 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset20 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed20 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation20 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter20 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter20 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path20 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape20 ("Path Shape", Float) = 0
@@ -2817,6 +2838,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode21 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection21 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy21 ("Group By", Int) = 0
+                    _WindowHide21 ("Hide Count --{condition_showS:(_TypewriterMode21==1)}", Int) = 0
                     _WindowVisible21 ("Visible Count --{condition_showS:(_TypewriterMode21==1)}", Int) = 0
                     _WindowAnimating21 ("Animating Count --{condition_showS:(_TypewriterMode21==1)}", Int) = 0
                     _TypewriterSmoothness21 ("Fade Width", Range(0, 32)) = 4
@@ -2877,19 +2899,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path21 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX21 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX21_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX21_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX21_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX21_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY21 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY21_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY21_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY21_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY21_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ21 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ21_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ21_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ21_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ21_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity21 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset21 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed21 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation21 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter21 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter21 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path21 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape21 ("Path Shape", Float) = 0
@@ -2948,6 +2970,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode22 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection22 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy22 ("Group By", Int) = 0
+                    _WindowHide22 ("Hide Count --{condition_showS:(_TypewriterMode22==1)}", Int) = 0
                     _WindowVisible22 ("Visible Count --{condition_showS:(_TypewriterMode22==1)}", Int) = 0
                     _WindowAnimating22 ("Animating Count --{condition_showS:(_TypewriterMode22==1)}", Int) = 0
                     _TypewriterSmoothness22 ("Fade Width", Range(0, 32)) = 4
@@ -3008,19 +3031,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path22 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX22 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX22_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX22_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX22_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX22_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY22 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY22_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY22_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY22_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY22_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ22 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ22_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ22_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ22_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ22_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity22 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset22 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed22 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation22 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter22 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter22 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path22 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape22 ("Path Shape", Float) = 0
@@ -3079,6 +3102,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode23 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection23 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy23 ("Group By", Int) = 0
+                    _WindowHide23 ("Hide Count --{condition_showS:(_TypewriterMode23==1)}", Int) = 0
                     _WindowVisible23 ("Visible Count --{condition_showS:(_TypewriterMode23==1)}", Int) = 0
                     _WindowAnimating23 ("Animating Count --{condition_showS:(_TypewriterMode23==1)}", Int) = 0
                     _TypewriterSmoothness23 ("Fade Width", Range(0, 32)) = 4
@@ -3139,19 +3163,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path23 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX23 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX23_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX23_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX23_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX23_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY23 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY23_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY23_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY23_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY23_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ23 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ23_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ23_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ23_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ23_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity23 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset23 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed23 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation23 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter23 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter23 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path23 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape23 ("Path Shape", Float) = 0
@@ -3210,6 +3234,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode24 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection24 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy24 ("Group By", Int) = 0
+                    _WindowHide24 ("Hide Count --{condition_showS:(_TypewriterMode24==1)}", Int) = 0
                     _WindowVisible24 ("Visible Count --{condition_showS:(_TypewriterMode24==1)}", Int) = 0
                     _WindowAnimating24 ("Animating Count --{condition_showS:(_TypewriterMode24==1)}", Int) = 0
                     _TypewriterSmoothness24 ("Fade Width", Range(0, 32)) = 4
@@ -3270,19 +3295,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path24 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX24 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX24_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX24_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX24_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX24_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY24 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY24_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY24_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY24_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY24_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ24 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ24_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ24_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ24_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ24_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity24 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset24 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed24 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation24 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter24 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter24 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path24 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape24 ("Path Shape", Float) = 0
@@ -3341,6 +3366,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode25 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection25 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy25 ("Group By", Int) = 0
+                    _WindowHide25 ("Hide Count --{condition_showS:(_TypewriterMode25==1)}", Int) = 0
                     _WindowVisible25 ("Visible Count --{condition_showS:(_TypewriterMode25==1)}", Int) = 0
                     _WindowAnimating25 ("Animating Count --{condition_showS:(_TypewriterMode25==1)}", Int) = 0
                     _TypewriterSmoothness25 ("Fade Width", Range(0, 32)) = 4
@@ -3401,19 +3427,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path25 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX25 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX25_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX25_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX25_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX25_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY25 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY25_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY25_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY25_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY25_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ25 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ25_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ25_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ25_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ25_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity25 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset25 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed25 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation25 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter25 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter25 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path25 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape25 ("Path Shape", Float) = 0
@@ -3472,6 +3498,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode26 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection26 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy26 ("Group By", Int) = 0
+                    _WindowHide26 ("Hide Count --{condition_showS:(_TypewriterMode26==1)}", Int) = 0
                     _WindowVisible26 ("Visible Count --{condition_showS:(_TypewriterMode26==1)}", Int) = 0
                     _WindowAnimating26 ("Animating Count --{condition_showS:(_TypewriterMode26==1)}", Int) = 0
                     _TypewriterSmoothness26 ("Fade Width", Range(0, 32)) = 4
@@ -3532,19 +3559,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path26 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX26 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX26_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX26_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX26_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX26_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY26 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY26_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY26_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY26_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY26_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ26 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ26_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ26_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ26_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ26_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity26 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset26 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed26 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation26 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter26 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter26 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path26 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape26 ("Path Shape", Float) = 0
@@ -3603,6 +3630,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode27 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection27 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy27 ("Group By", Int) = 0
+                    _WindowHide27 ("Hide Count --{condition_showS:(_TypewriterMode27==1)}", Int) = 0
                     _WindowVisible27 ("Visible Count --{condition_showS:(_TypewriterMode27==1)}", Int) = 0
                     _WindowAnimating27 ("Animating Count --{condition_showS:(_TypewriterMode27==1)}", Int) = 0
                     _TypewriterSmoothness27 ("Fade Width", Range(0, 32)) = 4
@@ -3663,19 +3691,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path27 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX27 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX27_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX27_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX27_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX27_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY27 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY27_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY27_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY27_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY27_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ27 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ27_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ27_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ27_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ27_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity27 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset27 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed27 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation27 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter27 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter27 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path27 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape27 ("Path Shape", Float) = 0
@@ -3734,6 +3762,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode28 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection28 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy28 ("Group By", Int) = 0
+                    _WindowHide28 ("Hide Count --{condition_showS:(_TypewriterMode28==1)}", Int) = 0
                     _WindowVisible28 ("Visible Count --{condition_showS:(_TypewriterMode28==1)}", Int) = 0
                     _WindowAnimating28 ("Animating Count --{condition_showS:(_TypewriterMode28==1)}", Int) = 0
                     _TypewriterSmoothness28 ("Fade Width", Range(0, 32)) = 4
@@ -3794,19 +3823,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path28 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX28 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX28_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX28_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX28_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX28_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY28 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY28_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY28_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY28_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY28_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ28 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ28_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ28_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ28_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ28_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity28 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset28 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed28 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation28 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter28 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter28 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path28 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape28 ("Path Shape", Float) = 0
@@ -3865,6 +3894,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode29 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection29 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy29 ("Group By", Int) = 0
+                    _WindowHide29 ("Hide Count --{condition_showS:(_TypewriterMode29==1)}", Int) = 0
                     _WindowVisible29 ("Visible Count --{condition_showS:(_TypewriterMode29==1)}", Int) = 0
                     _WindowAnimating29 ("Animating Count --{condition_showS:(_TypewriterMode29==1)}", Int) = 0
                     _TypewriterSmoothness29 ("Fade Width", Range(0, 32)) = 4
@@ -3925,19 +3955,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path29 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX29 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX29_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX29_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX29_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX29_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY29 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY29_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY29_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY29_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY29_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ29 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ29_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ29_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ29_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ29_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity29 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset29 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed29 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation29 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter29 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter29 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path29 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape29 ("Path Shape", Float) = 0
@@ -3996,6 +4026,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode30 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection30 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy30 ("Group By", Int) = 0
+                    _WindowHide30 ("Hide Count --{condition_showS:(_TypewriterMode30==1)}", Int) = 0
                     _WindowVisible30 ("Visible Count --{condition_showS:(_TypewriterMode30==1)}", Int) = 0
                     _WindowAnimating30 ("Animating Count --{condition_showS:(_TypewriterMode30==1)}", Int) = 0
                     _TypewriterSmoothness30 ("Fade Width", Range(0, 32)) = 4
@@ -4056,19 +4087,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path30 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX30 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX30_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX30_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX30_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX30_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY30 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY30_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY30_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY30_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY30_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ30 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ30_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ30_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ30_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ30_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity30 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset30 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed30 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation30 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter30 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter30 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path30 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape30 ("Path Shape", Float) = 0
@@ -4127,6 +4158,7 @@ Shader "GekikaraStore/dev/Typography"
                     [Enum(Sequential, 0, Window, 1)] _TypewriterMode31 ("Mode", Int) = 0
                     [Enum(Left to Right, 0, Right to Left, 1, Center Out, 2)] _TypewriterDirection31 ("Direction", Int) = 0
                     [Enum(Character, 0, Word, 1, Line, 2)] _TypewriterGroupBy31 ("Group By", Int) = 0
+                    _WindowHide31 ("Hide Count --{condition_showS:(_TypewriterMode31==1)}", Int) = 0
                     _WindowVisible31 ("Visible Count --{condition_showS:(_TypewriterMode31==1)}", Int) = 0
                     _WindowAnimating31 ("Animating Count --{condition_showS:(_TypewriterMode31==1)}", Int) = 0
                     _TypewriterSmoothness31 ("Fade Width", Range(0, 32)) = 4
@@ -4187,19 +4219,19 @@ Shader "GekikaraStore/dev/Typography"
 
                 [HideInInspector] m_start_curve_path31 ("Curve Path", Float) = 0
                     [BakedCurve]_CurveX31 ("X Curve", Int) = 0
-                    [HideInInspector]_CurveDataX31_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataX31_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataX31_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataX31_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveY31 ("Y Curve", Int) = 0
-                    [HideInInspector]_CurveDataY31_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataY31_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataY31_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataY31_1 ("", Vector) = (0, 0, 0, 0)
                     [BakedCurve]_CurveZ31 ("Z Curve", Int) = 0
-                    [HideInInspector]_CurveDataZ31_0 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
-                    [HideInInspector]_CurveDataZ31_1 ("", Vector) = (0.5, 0.5, 0.5, 0.5)
+                    [HideInInspector]_CurveDataZ31_0 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveDataZ31_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity31 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset31 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed31 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation31 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter31 ("", Vector) = (0, 0, 0, 0)
+                    [HideInInspector]_CurveCenter31 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path31 ("Curve Path", Float) = 0
 
                 [HideInInspector] m_start_path_shape31 ("Path Shape", Float) = 0
@@ -4330,7 +4362,7 @@ Shader "GekikaraStore/dev/Typography"
             float4 _CameraPosition;
             float4 _CameraRotation;
             float _CameraFOV;
-            float _VRFOV;
+            float _VRScreenDistance;
             float _FadeDistance;
             sampler2D _TextGrabTexture;
 
@@ -4361,7 +4393,7 @@ Shader "GekikaraStore/dev/Typography"
             struct TransformComponent { float4 position, rotation, scale, pivot; int world_space, root_index; };
             struct AppearanceComponent { float4 color; int blend_mode; };
             struct TypewriterPhase { float progress; float4 position, rotation, scale; };
-            struct WindowComponent { int visible, animating; };
+            struct WindowComponent { int hide, visible, animating; };
             struct TypewriterComponent { int mode, direction, group_by, centering; float smoothness, center_smooth; TypewriterPhase in_phase; TypewriterPhase out_phase; WindowComponent window; };
             struct SpacingComponent { float spacing; int anchor; };
             struct CurveComponent { float4 x_0, x_1, y_0, y_1, z_0, z_1; float intensity, offset, speed, rotation; float4 center; };
@@ -4796,20 +4828,30 @@ Shader "GekikaraStore/dev/Typography"
                 // Salt decorrelates Repeater copies for Shake/Scatter randomness.
                 int repeater_salt = repeater_idx * 1009;
 
-                float3 cam_pos = apply_vr_eye_offset(_CameraPosition.xyz * CM_TO_METER_SCALE);
+                float3 cam_pos = _CameraPosition.xyz * CM_TO_METER_SCALE;
                 float3x3 cam_rot_inv = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
-                float fov = is_vr() ? _VRFOV : _CameraFOV;
-                float tan_half_fov = tan(fov * DEG2_RAD * 0.5);
-                float aspect = get_screen_aspect();
+                float tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
+                #if defined(USING_STEREO_MATRICES)
+                    float aspect = VR_SCREEN_ASPECT;
+                #else
+                    float aspect = get_screen_aspect();
+                #endif
 
-                TypewriterResult tw = calculate_typewriter_visibility_full(
+                int unit_pos; uint unit_count;
+                resolve_typewriter_unit(
+                    layer.typewriter.group_by,
                     char_pos, char_count,
                     word_idx, word_count,
                     line_idx, line_count,
+                    unit_pos, unit_count);
+
+                TypewriterResult tw = calculate_typewriter_visibility_full(
+                    unit_pos, unit_count,
                     layer.typewriter.mode,
-                    layer.typewriter.direction, layer.typewriter.group_by,
+                    layer.typewriter.direction,
                     layer.typewriter.in_phase.progress, layer.typewriter.smoothness,
                     layer.typewriter.out_phase.progress,
+                    layer.typewriter.window.hide,
                     layer.typewriter.window.visible, layer.typewriter.window.animating);
                 if (!tw.is_visible) return o;
 
@@ -4824,24 +4866,36 @@ Shader "GekikaraStore/dev/Typography"
 
                 float layer_base_line_width_em = layer.layout.max_line_width_em;
                 float layer_runtime_line_width_em = layer_base_line_width_em * spacing_mul;
-                float layer_text_anchor_offset_em = compute_anchor_offset_em(layer_base_line_width_em, spacing_mul, anchor_mode);
-                float layer_text_center_x = (layer_text_anchor_offset_em + layer_runtime_line_width_em * 0.5) * TEXT_GLYPH_SCALE;
                 float layer_text_center_y = layer.layout.text_center_y_em * TEXT_GLYPH_SCALE;
 
                 // Centering: shifts visible portion's center to layer center. Layer transform pivot
                 // intentionally stays put (rotation/scale orbit the natural center, not the visible content).
                 [branch] if (layer.typewriter.centering > 0)
                 {
-                    float vc_idx = compute_typewriter_visible_center_idx(
-                        char_count, layer.typewriter.mode, layer.typewriter.direction,
-                        layer.typewriter.in_phase.progress, layer.typewriter.out_phase.progress,
-                        layer.typewriter.window.visible, layer.typewriter.window.animating,
-                        layer.typewriter.center_smooth);
-                    float center_norm = ((float)char_count * 0.5 - vc_idx) / (float)char_count;
-                    anchor_offset_x += center_norm * layer_runtime_line_width_em * TEXT_GLYPH_SCALE;
+                    bool single_unit_window = (layer.typewriter.mode == TYPEWRITER_MODE_WINDOW)
+                        && (layer.typewriter.window.visible + layer.typewriter.window.animating <= 1);
+                    [branch] if (single_unit_window)
+                    {
+                        // Pin the sole visible unit's center to the layer origin using baked own-unit
+                        // centers. CHAR frame differs: spacing applies to cum advance only, not bearing.
+                        float cum = v.uv4.y;
+                        anchor_offset_x = (layer.typewriter.group_by == TYPEWRITER_GROUP_WORD) ? -v.uv5.x * spacing_mul
+                                        : (layer.typewriter.group_by == TYPEWRITER_GROUP_LINE) ? -v.uv5.y * spacing_mul
+                                        : -(cum * spacing_mul + (v.uv3.x - cum));
+                    }
+                    else
+                    {
+                        float vc = compute_typewriter_visible_center(
+                            unit_count, layer.typewriter.mode, layer.typewriter.direction,
+                            layer.typewriter.in_phase.progress, layer.typewriter.out_phase.progress,
+                            layer.typewriter.window.hide, layer.typewriter.window.visible,
+                            layer.typewriter.window.animating, layer.typewriter.center_smooth);
+                        float center_norm = ((float)unit_count * 0.5 - vc) / (float)unit_count;
+                        anchor_offset_x += center_norm * layer_runtime_line_width_em * TEXT_GLYPH_SCALE;
+                    }
                 }
 
-                float3 layer_text_center = float3(layer_text_center_x, layer_text_center_y, 0);
+                float3 layer_text_center = float3(0, layer_text_center_y, 0);
 
                 // cum_x is per-glyph cumulative-advance (no plane bearing). Scaling cum_x by spacing_mul
                 // and re-adding the bearing (= v.uv.x − cum_x) keeps glyph drawing rect intact while
@@ -5047,7 +5101,7 @@ Shader "GekikaraStore/dev/Typography"
                 if (layer.transform.world_space == 1)
                     o.vertex = project_world_space(mul(unity_ObjectToWorld, float4(world_pos, 1.0)).xyz);
                 else
-                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect);
+                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect, _VRScreenDistance);
 
                 float2 quad_corner = float2((v.vid >> 1) & 1, v.vid & 1);
                 o.glyph_uv = v.tangent.xy + quad_corner * v.tangent.zw;

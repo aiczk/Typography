@@ -9,7 +9,6 @@ namespace Typography.Editor.Core
 {
     public static class Pipeline
     {
-        // Mirrors TEXT_COUNT in Shader/Include/Constants.hlsl.
         public const int LayerCount = 32;
 
         private static readonly int FontTexture = Shader.PropertyToID("_FontTexture");

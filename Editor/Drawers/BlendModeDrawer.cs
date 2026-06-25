@@ -39,6 +39,7 @@ namespace Typography.Editor.Drawers
                 var name = $"_BlendMode{i}";
                 if (mat.HasProperty(name) && mat.GetInt(name) > 0) { any = true; break; }
             }
+            Undo.RecordObject(mat, "Sync TextBlendPassUse");
             mat.SetInt(TextBlendPassUseId, any ? 1 : 0);
             EditorUtility.SetDirty(mat);
         }

@@ -32,7 +32,7 @@
     int _TypewriterMode##N, _TypewriterDirection##N, _TypewriterGroupBy##N; \
     float _TypewriterSmoothness##N; \
     int _TypewriterCentering##N; float _TypewriterCenterSmooth##N; \
-    int _WindowVisible##N, _WindowAnimating##N; \
+    int _WindowHide##N, _WindowVisible##N, _WindowAnimating##N; \
     float _InProgress##N; \
     float4 _InPosition##N, _InRotation##N, _InScale##N; \
     float _OutProgress##N; \
@@ -74,6 +74,7 @@ inline TextLayer load_text_layer_##N() \
     L.typewriter.smoothness = _TypewriterSmoothness##N; \
     L.typewriter.centering = _TypewriterCentering##N; \
     L.typewriter.center_smooth = _TypewriterCenterSmooth##N; \
+    L.typewriter.window.hide = _WindowHide##N; \
     L.typewriter.window.visible = _WindowVisible##N; \
     L.typewriter.window.animating = _WindowAnimating##N; \
     L.typewriter.in_phase.progress = _InProgress##N; \

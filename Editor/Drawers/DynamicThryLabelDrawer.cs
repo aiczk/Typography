@@ -1,3 +1,4 @@
+using Typography.Editor.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -20,6 +21,23 @@ namespace Typography.Editor.Drawers
                 return _labelStyle;
             }
         }
+
+        private static readonly int[] TextColorIds = BuildPropIds("_TextColor");
+        private static readonly int[] ImageColorIds = BuildPropIds("_ImageColor");
+        private static readonly int[] ImageTexIds = BuildPropIds("_ImageTexture");
+
+        private static int[] BuildPropIds(string prefix)
+        {
+            var ids = new int[Pipeline.LayerCount];
+            for (var i = 0; i < ids.Length; i++)
+                ids[i] = Shader.PropertyToID(prefix + i);
+            return ids;
+        }
+
+        private static int LayerPropId(int[] cache, string id, string prefix)
+            => int.TryParse(id, out var idx) && idx >= 0 && idx < cache.Length
+                ? cache[idx]
+                : Shader.PropertyToID(prefix + id);
 
         public DynamicThryLabelDrawer() { }
         public DynamicThryLabelDrawer(string unused) { }
@@ -57,11 +75,12 @@ namespace Typography.Editor.Drawers
         // Pulls _TextColorN / _ImageColorN and bumps luminance for legibility on Thry's dark header.
         private static Color GetLayerLabelColor(Material mat, string id, bool isImage)
         {
-            var propName = isImage ? $"_ImageColor{id}" : $"_TextColor{id}";
-            if (!mat.HasProperty(propName))
+            var propId = isImage ? LayerPropId(ImageColorIds, id, "_ImageColor")
+                                 : LayerPropId(TextColorIds, id, "_TextColor");
+            if (!mat.HasProperty(propId))
                 return Color.white;
 
-            var c = mat.GetColor(propName);
+            var c = mat.GetColor(propId);
             c.r = Mathf.Clamp01(c.r);
             c.g = Mathf.Clamp01(c.g);
             c.b = Mathf.Clamp01(c.b);
@@ -87,8 +106,8 @@ namespace Typography.Editor.Drawers
 
         private static string GetImageDisplayLabel(Material mat, string id, string fallback)
         {
-            var texPropName = $"_ImageTexture{id}";
-            var tex = mat.HasProperty(texPropName) ? mat.GetTexture(texPropName) : null;
+            var texId = LayerPropId(ImageTexIds, id, "_ImageTexture");
+            var tex = mat.HasProperty(texId) ? mat.GetTexture(texId) : null;
             return tex != null ? tex.name : fallback;
         }
 

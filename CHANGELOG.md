@@ -1,42 +1,76 @@
 # Changelog
 
-## [3.0.0] - 2026-05-19
+## [3.1.0] - 2026-06-24
 
-Text / Image / Particle が独立した shader として動作する大型アップデートです。font 管理・Typewriter・Stencil・デフォルト値など多くの面で挙動が変わっています。v2 からのアップグレードでは material とアトラスの再生成が必要です。
+VRでの見え方を全面的に修正し、あわせてParticleシステムを刷新したアップデートです。Screen空間のテキスト・画像・パーティクルがVRでも自然に融像する正しい立体視になり、ParticleはAnimationモードを選ぶ新しい設定体系になりました。
 
 ### Breaking Changes
 
-- **Shader の分割**: 旧モノリスシェーダを廃止し、用途別に 3 つに分離しました。Text は `GekikaraStore/Typography`、Image は `GekikaraStore/Imagery`、Particle は `GekikaraStore/Particler` を使用してください
-- **Mesh アセット**: Text mesh はマテリアルごとに `Typography_Mesh.asset` が自動生成されるようになりました。Image / Particle mesh はパッケージ同梱の共有 asset (`Imagery_Mesh.asset` / `Particler_Mesh.asset`) を使います
-- **FX Pass の廃止**: グローバル後段合成パスは無くなりました。`_FXPassUse` / `_FXGrabTexture` プロパティはありません。代わりに各 layer の Blend Mode を使ってください
-- **DataTexture の廃止**: 文字列をテクスチャに焼く方式をやめ、mesh の vertex 属性に直接ベイクするようになりました。旧 DataTexture asset は不要です
-- **Font 参照の作り直し**: 各 layer の font 選択を「Fonts リストの何番目か」ではなく「どのフォント asset か」で記録するようになりました。これにより Fonts リストから font を削除しても、他の layer が黙って別の font に切り替わらなくなります。既存 material はインスペクタで開いた時点で自動的に新形式へ移行します
-- **未保存 material の Gen 不可**: マテリアルを asset として保存していないと Gen ボタンが「先に保存してください」エラーになります。アトラスの出力先を安定させるためです
-- **1 layer 255 文字制限**: 1 つの text layer に 256 文字以上入れると Gen が止まります。複数 layer に分けてください
-- **カーニングの廃止**: カーニング合成は無くなりました
-- **デフォルト位置の変更**: Camera Position `(0, 0, -50)`、各 Layer Position `(0, 0, 0)` になりました。初期状態でテキストがカメラ前に表示されます
+- **VR FOVの削除**: `_VRFOV` プロパティを削除しました。FOVはCamera SettingsのFOV（`_CameraFOV`）に一本化され、デスクトップとVRで同じ構図・同じズーム挙動になります。FOVをAnimatorで動かすズーム演出も両環境で同一に効きます。旧バージョンでVR FOVをAnimator駆動していた場合、そのカーブは無効（no-op）になるため再調整してください
+- **Particleシステムの刷新**: Particleの設定体系を全面的に作り直しました。プロパティ構成が一新されたため、旧バージョンのParticleマテリアルの設定は引き継げません。再設定が必要です
 
 ### Added
 
-- **Typewriter Centering**: 文字が 1 つずつ表示されている途中も、テキスト全体が常に中央に配置されるモードを追加しました。Typewriter セクション内の Centering を On にすると有効になります。Centering Smooth で「1 文字ずつカクッと動く」か「滑らかに動く」かを調整できます
-- **Color Mask**: Rendering Settings に Color Mask プロパティを追加しました。Off にすると色は描かずに Stencil だけ書き込むので、別 material と組み合わせて「単色の中に文字形の穴」のようなくり抜き表現が作れます
-- **Gen 中の UI ロック**: Gen を実行している間、そのマテリアルの text 入力 / font 選択 / Fonts リストは自動的にロックされます。生成中に編集して結果が壊れる事故を防ぎます
-- **Particle 数の即時調整**: Particle shader 側で粒子数の上限を超えた分を runtime cull します。Gen 不要で粒子数を増減できるようになりました
+- **VR Screen Distance**: Camera Settingsに追加しました。VRでScreen空間コンテンツが表示される仮想スクリーンまでの距離（メートル、デフォルト1.2）を調整できます。アバターのスケールに合わせて自動補正されるため、巨大化・小型化しても見かけのサイズ・距離は一定です
+- **Typewriter Hide Count**: Windowモードに追加しました。先頭から指定数のユニット（文字/単語/行）を隠します。Visible / Animating Countと組み合わせると、歌詞のような「単語を1つずつ順に表示」がAnimatorのキーフレームだけで作れます
+- **表示ユニットの厳密センタリング**: Window幅が1（Visible + Animating = 1）かつCentering Onのとき、表示中の単語/行/文字が正確に中央へ配置されるようになりました
+- **Particle Animationモード**: 11種のプリセット運動（Explosive / Cone / Vortex / Fire / Jet / Fractalなど）から選んでパーティクルの動きを決められるようになりました。速度・重力・抵抗などのパラメータと組み合わせて調整できます。設定体系はAfter EffectsのCC Particle Worldを踏襲しているため、AE経験者はそのままの感覚で扱えます
+- **Particleのover-life表現**: 寿命に沿った色変化（Life Rampグラデーション）、サイズカーブ、進行方向への伸び（Motion Stretch）、距離による減衰（Depth Cue）、Fade Distanceを追加しました。ブレンドモード・ZWrite・Cull・ZTestもマテリアルから選べます
+
+### Changed
+
+- **VRの投影方式を刷新**: Screen空間モードは、VRでは「頭の正面・指定距離に浮かぶ16:9の仮想スクリーン」として表示されるようになりました。実際の片目ごとの投影行列を通すため、HMDの機種（Index / Vive / Quest Link等）を問わず正しい立体視になります
+- **ImageのZWrite既定をOffに変更**: ImageシェーダのZWriteデフォルトをOffにしました。新規マテリアルは深度を書き込まずに描画されます（半透明画像で一般的な挙動）。既存マテリアルの保存値は変わりません
 
 ### Fixed
 
-- Fonts リストから font を削除した時に、別の layer の文字が黙って別 font に切り替わるバグ
-- Windows 改行コード (`\r\n`) を含むテキストで行幅計算が崩れるケース
-- 複数フォント間で同じ Unicode を持つ glyph が上書きされる問題
-- インスペクタ周りの初期値・表示バグ複数 (Image の Flipbook Speed が他レイヤーに干渉する、全レイヤーのヘッダーが "Image 0" になる、プロパティ変更のたびに Position Z が勝手に増えるなど)
-- `clip()` 順序の問題で block fade が Alpha Cutoff の挙動と干渉するケース
-- Spacing と Anchor と Centering が組み合わさった時の位置ズレ
+- VRで目のピントを意識的に合わせないと文字が二重に見える問題（旧方式は左右の目に発散方向の視差誤差を生んでいました）
+- VRで横方向に引き延ばされて・はみ出して見える問題
+- Typewriter Centeringの不具合4件: Outアニメ中にテキストが中央から逆方向へずれていく問題、Windowモード + Outで大きく横へジャンプする問題、WindowモードでGroup ByがWord / Lineのときセンタリング量の計算単位が誤っていた問題、WindowモードでDirectionが一部無視される問題
+- Curveレイヤが意図せず変位する問題（デフォルト状態＝無効果のはずのCurveレイヤに、保存値との不整合で微小なオフセットが出ていました）
+- 円形パスを楕円にしたとき、グリフの向きが位置と合っていなかった問題
+- 行頭がスペースで始まる行で、Group By = Wordのエフェクトの単語の数え方が1つずれていた問題
+- 不正な単独サロゲート（ペアにならないUTF-16サロゲート）を含むテキストでベイク結果が壊れる問題（該当文字をスキップするようにしました）
+
+---
+
+## [3.0.0] - 2026-05-19
+
+Text / Image / Particleが独立したshaderとして動作する大型アップデートです。font管理・Typewriter・Stencil・デフォルト値など多くの面で挙動が変わっています。v2からのアップグレードではmaterialとアトラスの再生成が必要です。
+
+### Breaking Changes
+
+- **Shaderの分割**: 旧モノリスシェーダを廃止し、用途別に3つに分離しました。Textは `GekikaraStore/Typography`、Imageは `GekikaraStore/Imagery`、Particleは `GekikaraStore/Particler` を使用してください
+- **Meshアセット**: Text meshはマテリアルごとに `Typography_Mesh.asset` が自動生成されるようになりました。Image / Particle meshはパッケージ同梱の共有asset (`Imagery_Mesh.asset` / `Particler_Mesh.asset`) を使います
+- **FX Passの廃止**: グローバル後段合成パスは無くなりました。`_FXPassUse` / `_FXGrabTexture` プロパティはありません。代わりに各layerのBlend Modeを使ってください
+- **DataTextureの廃止**: 文字列をテクスチャに焼く方式をやめ、meshのvertex属性に直接ベイクするようになりました。旧DataTexture assetは不要です
+- **Font参照の作り直し**: 各layerのfont選択を「Fontsリストの何番目か」ではなく「どのフォントassetか」で記録するようになりました。これによりFontsリストからfontを削除しても、他のlayerが黙って別のfontに切り替わらなくなります。既存materialはインスペクタで開いた時点で自動的に新形式へ移行します
+- **未保存materialのGen不可**: マテリアルをassetとして保存していないとGenボタンが「先に保存してください」エラーになります。アトラスの出力先を安定させるためです
+- **1 layer 255文字制限**: 1つのtext layerに256文字以上入れるとGenが止まります。複数layerに分けてください
+- **カーニングの廃止**: カーニング合成は無くなりました
+- **デフォルト位置の変更**: Camera Position `(0, 0, -50)`、各Layer Position `(0, 0, 0)` になりました。初期状態でテキストがカメラ前に表示されます
+
+### Added
+
+- **Typewriter Centering**: 文字が1つずつ表示されている途中も、テキスト全体が常に中央に配置されるモードを追加しました。Typewriterセクション内のCenteringをOnにすると有効になります。Centering Smoothで「1文字ずつカクッと動く」か「滑らかに動く」かを調整できます
+- **Color Mask**: Rendering SettingsにColor Maskプロパティを追加しました。Offにすると色は描かずにStencilだけ書き込むので、別materialと組み合わせて「単色の中に文字形の穴」のようなくり抜き表現が作れます
+- **Gen中のUIロック**: Genを実行している間、そのマテリアルのtext入力 / font選択 / Fontsリストは自動的にロックされます。生成中に編集して結果が壊れる事故を防ぎます
+- **Particle数の即時調整**: Particle shader側で粒子数の上限を超えた分をruntime cullします。Gen不要で粒子数を増減できるようになりました
+
+### Fixed
+
+- Fontsリストからfontを削除した時に、別のlayerの文字が黙って別fontに切り替わるバグ
+- Windows改行コード (`\r\n`) を含むテキストで行幅計算が崩れるケース
+- 複数フォント間で同じUnicodeを持つglyphが上書きされる問題
+- インスペクタ周りの初期値・表示バグ複数 (ImageのFlipbook Speedが他レイヤーに干渉する、全レイヤーのヘッダーが "Image 0" になる、プロパティ変更のたびにPosition Zが勝手に増えるなど)
+- `clip()` 順序の問題でblock fadeがAlpha Cutoffの挙動と干渉するケース
+- SpacingとAnchorとCenteringが組み合わさった時の位置ズレ
 
 ### Removed
 
-- 旧モノリスシェーダ `GekikaraStore/Typography` (3 shader 分割により役目を終了)
-- FX Pass 関連プロパティ・処理一式
-- DataTexture 関連処理一式 (mesh ベイクへの移行に伴い不要)
+- 旧モノリスシェーダ `GekikaraStore/Typography` (3 shader分割により役目を終了)
+- FX Pass関連プロパティ・処理一式
+- DataTexture関連処理一式 (meshベイクへの移行に伴い不要)
 - カーニング関連処理 (出力アトラスから完全に削除)
 
 ---
@@ -47,9 +81,9 @@ VR対応の改善と不具合修正です。
 
 ### Changed
 
-- VR Scale → VR FOV に変更
+- VR Scale → VR FOVに変更
   - カメラ位置に依存しない、より直感的なVR調整方式に変更しました
-  - Camera Settings内に VR FOV プロパティを追加（デフォルト: 110）
+  - Camera Settings内にVR FOVプロパティを追加（デフォルト: 110）
   - VR環境では自動的にVR FOVが使用されます
 
 ### Fixed
@@ -107,7 +141,7 @@ VR対応の改善と不具合修正です。
 
 - Texture
   - テキストにテクスチャを適用できるようになりました
-  - Glyph UV / World UV モードを選択可能です
+  - Glyph UV / World UVモードを選択可能です
 
 - Particle
   - パーティクルを出せるようになりました
@@ -157,7 +191,7 @@ VR対応の改善と不具合修正です。
 - Typographyの設定ファイルのパスを`_Typography`から`Typography_Atlases`に修正しました
 - Project名をタイプするたびにフォルダが生成されるのを修正しました
 - Drop ShadowのSoftnessが全然ソフトじゃないのを修正しました
-- DataTexture / FontArray 保存時に発生していたアセット名警告を修正しました
+- DataTexture / FontArray保存時に発生していたアセット名警告を修正しました
 
 ### Added
 
@@ -168,7 +202,7 @@ VR対応の改善と不具合修正です。
 
 - Debugger
     - ScreenSpaceテキスト専用のエディタウィンドウを追加しました
-    - Typography > Debugger からアクセス可能です
+    - Typography > Debuggerからアクセス可能です
     - AnimationWindow連携もしていますが、不安定な箇所もあるのでアルファ版です
     - Imageryにはまだ対応していません
 
@@ -177,7 +211,7 @@ VR対応の改善と不具合修正です。
     - Center：中央を基準に左右へ拡大縮小（デフォルト）
     - Left：左端を固定し、右へ拡大
     - Right：右端を固定し、左へ拡大
-    - Spacing が 0 のときは全モードで同一の表示になります
+    - Spacingが0のときは全モードで同一の表示になります
 
 - Typewriter Centering
   - テキストの中央揃えができるようになりました
@@ -185,21 +219,21 @@ VR対応の改善と不具合修正です。
 
 - Typewriter Smooth
   - 文字が表示される際のフェード幅を調整できるようになりました
-  - 0 でハードエッジ、1 で滑らかなトランジションになります
+  - 0でハードエッジ、1で滑らかなトランジションになります
 
 - Typewriter Scale
   - 文字出現時にスケールアニメーションを適用できるようになりました
   - ポップインのような演出が可能です
 
 - Outline Stroke Mode
-    - Outline に Stroke モードを追加しました
-    - 従来の Outline（塗りあり）に加え、輪郭線のみの描画が可能になりました
+    - OutlineにStrokeモードを追加しました
+    - 従来のOutline（塗りあり）に加え、輪郭線のみの描画が可能になりました
 
 - Gradient
     - テキストにグラデーションを適用できるようになりました
     - 水平方向と垂直方向の切り替えが可能です
-    - Color A / Color B で開始色と終了色を指定できます
-    - Intensity スライダーでグラデーションの強度を調整できます
+    - Color A / Color Bで開始色と終了色を指定できます
+    - Intensityスライダーでグラデーションの強度を調整できます
 
 - Shadow Dither
     - ソフトシャドウのディザパターンを選択できるようになりました
@@ -208,7 +242,7 @@ VR対応の改善と不具合修正です。
     - R2：低差異列による均一な分布
 
 - Shadow Samples
-    - ソフトシャドウのサンプル数を 4〜32 の範囲で調整できます
+    - ソフトシャドウのサンプル数を4〜32の範囲で調整できます
     - 品質とパフォーマンスのバランスを取れるようになりました
 
 - Stencil Settings
@@ -227,10 +261,10 @@ VR対応の改善と不具合修正です。
 
 - Space
   - `World Space` のトグル形式を廃止し、`Space` 列挙型（Screen / World）に変更しました
-  - UI の一貫性が向上しています
+  - UIの一貫性が向上しています
 
 - Camera Settings
-  - カメラの Position を中心として Rotation が適用されるようになりました
+  - カメラのPositionを中心としてRotationが適用されるようになりました
   - より直感的なカメラ操作が可能になっています
   - v1系とは互換性がありません
 
@@ -247,7 +281,7 @@ VR対応の改善と不具合修正です。
   - カーブの接線方向に沿って自然に回転するようになりました
 
 - Shader Architecture
-  - シェーダーコードを Core.hlsl / Effects.hlsl / Macros.hlsl に分割しました
+  - シェーダーコードをCore.hlsl / Effects.hlsl / Macros.hlslに分割しました
   - 保守性と可読性が向上しています
 
 - v2f Structure
@@ -260,9 +294,9 @@ VR対応の改善と不具合修正です。
 ### Removed
 
 - Image Mode
-  - Image モードを削除しました
+  - Imageモードを削除しました
   - テキスト描画に機能を集中させ、シェーダーを軽量化しています
 
 - Debug Mode
-  - Debug モードを削除しました
+  - Debugモードを削除しました
   - デバッグ機能はTypographyDebugger.csに置き換えられました

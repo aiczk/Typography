@@ -13,7 +13,6 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
-  - _TYPEWRITERCENTERING2_ON
   - _USE0_ON
   - _USE1_ON
   - _USE2_ON
@@ -23,10 +22,10 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3001
+  m_CustomRenderQueue: 4001
   stringTagMap:
     OriginalKeywords: _USE0_ON _USE1_ON _USE2_ON _USE3_ON _USE4_ON _USE5_ON
-    OriginalShader: GekikaraStore/3.0.1-beta/Typography
+    OriginalShader: GekikaraStore/dev/Typography
     OriginalShaderGUID: 8e6c48f0338a0da43a4e6e0eeaf99a35
     RenderType: Transparent
     _Typography_Curve_S2: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.13324181735515595,"outSlope":0.13324181735515595,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.06456044316291809},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":-0.2457614243030548,"outSlope":-0.2457614243030548,"tangentMode":0,"weightedMode":0,"inWeight":0.059065937995910647,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
@@ -68,7 +67,7 @@ Material:
     _Typography_FontGuid_7: b8caf2200706b2444a17464c2295bbbc
     _Typography_FontGuid_8: b8caf2200706b2444a17464c2295bbbc
     _Typography_FontGuid_9: b8caf2200706b2444a17464c2295bbbc
-    _Typography_Fonts: 2:b8caf2200706b2444a17464c2295bbbc,2703f7fbe842447419e63e15c05ea13f
+    _Typography_Fonts: 1:b8caf2200706b2444a17464c2295bbbc
     _Typography_Text_0: Test
     _Typography_Text_1: Invert
     _Typography_Text_2: "\u3042\u306E\u30A4\u30FC\u30CF\u30C8\u30FC\u30F4\u30A9\u306E\u3059\u304D\u3068\u304A\u3063\u305F\u98A8"
@@ -83,6 +82,7 @@ Material:
 
       traumatizing to some audiences.'
     _Typography_Text_5: 'Typography Shader '
+    _Typography_Text_6: Yeet
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
@@ -123,7 +123,7 @@ Material:
     - _BlendMode31: 0
     - _BlendMode4: 0
     - _BlendMode5: 0
-    - _BlendMode6: 0
+    - _BlendMode6: 5
     - _BlendMode7: 0
     - _BlendMode8: 0
     - _BlendMode9: 0
@@ -564,7 +564,7 @@ Material:
     - _FontIndex17: 0
     - _FontIndex18: 0
     - _FontIndex19: 0
-    - _FontIndex2: 1
+    - _FontIndex2: 0
     - _FontIndex20: 0
     - _FontIndex21: 0
     - _FontIndex22: 0
@@ -579,7 +579,7 @@ Material:
     - _FontIndex30: 0
     - _FontIndex31: 0
     - _FontIndex4: 0
-    - _FontIndex5: 1
+    - _FontIndex5: 0
     - _FontIndex6: 0
     - _FontIndex7: 0
     - _FontIndex8: 0
@@ -1414,7 +1414,7 @@ Material:
     - _PathShapeRotation31: 0
     - _PathShapeRotation4: 0
     - _PathShapeRotation5: 1
-    - _PathShapeRotation6: 0
+    - _PathShapeRotation6: 1
     - _PathShapeRotation7: 0
     - _PathShapeRotation8: 0
     - _PathShapeRotation9: 0
@@ -1483,7 +1483,7 @@ Material:
     - _PathShapeStanding8: 0
     - _PathShapeStanding9: 0
     - _Project: 0
-    - _PxRange: 95.175
+    - _PxRange: 94.8
     - _QuadPadding: 0
     - _RenderQueue: 3001
     - _RepeatCount0: 1
@@ -1934,7 +1934,7 @@ Material:
     - _ScatterDirection7: 0
     - _ScatterDirection8: 0
     - _ScatterDirection9: 0
-    - _ScatterFade0: 0
+    - _ScatterFade0: 1
     - _ScatterFade1: 1
     - _ScatterFade10: 0
     - _ScatterFade11: 0
@@ -1989,10 +1989,10 @@ Material:
     - _ScatterGroupBy27: 0
     - _ScatterGroupBy28: 0
     - _ScatterGroupBy29: 0
-    - _ScatterGroupBy3: 1
+    - _ScatterGroupBy3: 0
     - _ScatterGroupBy30: 0
     - _ScatterGroupBy31: 0
-    - _ScatterGroupBy4: 1
+    - _ScatterGroupBy4: 0
     - _ScatterGroupBy5: 0
     - _ScatterGroupBy6: 0
     - _ScatterGroupBy7: 0
@@ -2724,7 +2724,7 @@ Material:
     - _TypewriterCenterSmooth17: 1
     - _TypewriterCenterSmooth18: 1
     - _TypewriterCenterSmooth19: 1
-    - _TypewriterCenterSmooth2: 0
+    - _TypewriterCenterSmooth2: 1
     - _TypewriterCenterSmooth20: 1
     - _TypewriterCenterSmooth21: 1
     - _TypewriterCenterSmooth22: 1
@@ -2738,7 +2738,7 @@ Material:
     - _TypewriterCenterSmooth3: 0
     - _TypewriterCenterSmooth30: 1
     - _TypewriterCenterSmooth31: 1
-    - _TypewriterCenterSmooth4: 1
+    - _TypewriterCenterSmooth4: 0
     - _TypewriterCenterSmooth5: 1
     - _TypewriterCenterSmooth6: 1
     - _TypewriterCenterSmooth7: 1
@@ -2756,7 +2756,7 @@ Material:
     - _TypewriterCentering17: 0
     - _TypewriterCentering18: 0
     - _TypewriterCentering19: 0
-    - _TypewriterCentering2: 1
+    - _TypewriterCentering2: 0
     - _TypewriterCentering20: 0
     - _TypewriterCentering21: 0
     - _TypewriterCentering22: 0
@@ -2863,10 +2863,10 @@ Material:
     - _TypewriterGroupBy27: 0
     - _TypewriterGroupBy28: 0
     - _TypewriterGroupBy29: 0
-    - _TypewriterGroupBy3: 1
+    - _TypewriterGroupBy3: 0
     - _TypewriterGroupBy30: 0
     - _TypewriterGroupBy31: 0
-    - _TypewriterGroupBy4: 0
+    - _TypewriterGroupBy4: 1
     - _TypewriterGroupBy5: 0
     - _TypewriterGroupBy6: 0
     - _TypewriterGroupBy7: 0
@@ -2916,7 +2916,7 @@ Material:
     - _TypewriterSmoothness17: 4
     - _TypewriterSmoothness18: 4
     - _TypewriterSmoothness19: 4
-    - _TypewriterSmoothness2: 0
+    - _TypewriterSmoothness2: 4
     - _TypewriterSmoothness20: 4
     - _TypewriterSmoothness21: 4
     - _TypewriterSmoothness22: 4
@@ -3032,7 +3032,7 @@ Material:
     - _Use7: 0
     - _Use8: 0
     - _Use9: 0
-    - _VRFOV: 120
+    - _VRScreenDistance: 1.2
     - _WaveAmplitude0: 0
     - _WaveAmplitude1: 0
     - _WaveAmplitude10: 0
@@ -3321,6 +3321,38 @@ Material:
     - _WindowAnimating7: 0
     - _WindowAnimating8: 0
     - _WindowAnimating9: 0
+    - _WindowHide0: 0
+    - _WindowHide1: 0
+    - _WindowHide10: 0
+    - _WindowHide11: 0
+    - _WindowHide12: 0
+    - _WindowHide13: 0
+    - _WindowHide14: 0
+    - _WindowHide15: 0
+    - _WindowHide16: 0
+    - _WindowHide17: 0
+    - _WindowHide18: 0
+    - _WindowHide19: 0
+    - _WindowHide2: 0
+    - _WindowHide20: 0
+    - _WindowHide21: 0
+    - _WindowHide22: 0
+    - _WindowHide23: 0
+    - _WindowHide24: 0
+    - _WindowHide25: 0
+    - _WindowHide26: 0
+    - _WindowHide27: 0
+    - _WindowHide28: 0
+    - _WindowHide29: 0
+    - _WindowHide3: 0
+    - _WindowHide30: 0
+    - _WindowHide31: 0
+    - _WindowHide4: 0
+    - _WindowHide5: 0
+    - _WindowHide6: 0
+    - _WindowHide7: 0
+    - _WindowHide8: 0
+    - _WindowHide9: 0
     - _WindowVisible0: 0
     - _WindowVisible1: 0
     - _WindowVisible10: 0
@@ -4500,7 +4532,7 @@ Material:
     - m_start_animator17: 0
     - m_start_animator18: 0
     - m_start_animator19: 0
-    - m_start_animator2: 1
+    - m_start_animator2: 0
     - m_start_animator20: 0
     - m_start_animator21: 0
     - m_start_animator22: 0
@@ -4515,12 +4547,12 @@ Material:
     - m_start_animator30: 0
     - m_start_animator31: 0
     - m_start_animator4: 1
-    - m_start_animator5: 1
+    - m_start_animator5: 0
     - m_start_animator6: 1
     - m_start_animator7: 0
     - m_start_animator8: 0
     - m_start_animator9: 0
-    - m_start_camera_setting: 1
+    - m_start_camera_setting: 0
     - m_start_conceal0: 0
     - m_start_conceal1: 1
     - m_start_conceal10: 0
@@ -4608,11 +4640,11 @@ Material:
     - m_start_effect27: 0
     - m_start_effect28: 0
     - m_start_effect29: 0
-    - m_start_effect3: 0
+    - m_start_effect3: 1
     - m_start_effect30: 0
     - m_start_effect31: 0
     - m_start_effect4: 0
-    - m_start_effect5: 1
+    - m_start_effect5: 0
     - m_start_effect6: 1
     - m_start_effect7: 0
     - m_start_effect8: 0
@@ -4772,13 +4804,13 @@ Material:
     - m_start_in3: 1
     - m_start_in30: 0
     - m_start_in31: 0
-    - m_start_in4: 0
+    - m_start_in4: 1
     - m_start_in5: 0
-    - m_start_in6: 0
+    - m_start_in6: 1
     - m_start_in7: 0
     - m_start_in8: 0
     - m_start_in9: 0
-    - m_start_internal_settings: 0
+    - m_start_internal_settings: 1
     - m_start_out0: 0
     - m_start_out1: 0
     - m_start_out10: 0
@@ -4791,7 +4823,7 @@ Material:
     - m_start_out17: 0
     - m_start_out18: 0
     - m_start_out19: 0
-    - m_start_out2: 1
+    - m_start_out2: 0
     - m_start_out20: 0
     - m_start_out21: 0
     - m_start_out22: 0
@@ -4839,7 +4871,7 @@ Material:
     - m_start_outline31: 0
     - m_start_outline4: 0
     - m_start_outline5: 0
-    - m_start_outline6: 1
+    - m_start_outline6: 0
     - m_start_outline7: 0
     - m_start_outline8: 0
     - m_start_outline9: 0
@@ -4876,7 +4908,7 @@ Material:
     - m_start_path_shape8: 0
     - m_start_path_shape9: 0
     - m_start_render_settings: 1
-    - m_start_rendering_settings: 0
+    - m_start_rendering_settings: 1
     - m_start_repeat0: 0
     - m_start_repeat1: 0
     - m_start_repeat10: 0
@@ -4921,7 +4953,7 @@ Material:
     - m_start_repeater17: 0
     - m_start_repeater18: 0
     - m_start_repeater19: 0
-    - m_start_repeater2: 1
+    - m_start_repeater2: 0
     - m_start_repeater20: 0
     - m_start_repeater21: 0
     - m_start_repeater22: 0
@@ -4932,7 +4964,7 @@ Material:
     - m_start_repeater27: 0
     - m_start_repeater28: 0
     - m_start_repeater29: 0
-    - m_start_repeater3: 0
+    - m_start_repeater3: 1
     - m_start_repeater30: 0
     - m_start_repeater31: 0
     - m_start_repeater4: 0
@@ -5198,7 +5230,7 @@ Material:
     - m_start_shake30: 0
     - m_start_shake31: 0
     - m_start_shake4: 0
-    - m_start_shake5: 1
+    - m_start_shake5: 0
     - m_start_shake6: 0
     - m_start_shake7: 0
     - m_start_shake8: 0
@@ -5267,7 +5299,7 @@ Material:
     - m_start_spacing7: 0
     - m_start_spacing8: 0
     - m_start_spacing9: 0
-    - m_start_stencil_settings: 0
+    - m_start_stencil_settings: 1
     - m_start_stretch0: 0
     - m_start_stretch1: 0
     - m_start_stretch10: 0
@@ -5300,8 +5332,8 @@ Material:
     - m_start_stretch7: 0
     - m_start_stretch8: 0
     - m_start_stretch9: 0
-    - m_start_text_pass0: 0
-    - m_start_text_pass1: 0
+    - m_start_text_pass0: 1
+    - m_start_text_pass1: 1
     - m_start_text_pass10: 0
     - m_start_text_pass11: 0
     - m_start_text_pass12: 0
@@ -5312,7 +5344,7 @@ Material:
     - m_start_text_pass17: 0
     - m_start_text_pass18: 0
     - m_start_text_pass19: 0
-    - m_start_text_pass2: 0
+    - m_start_text_pass2: 1
     - m_start_text_pass20: 0
     - m_start_text_pass21: 0
     - m_start_text_pass22: 0
@@ -5323,11 +5355,11 @@ Material:
     - m_start_text_pass27: 0
     - m_start_text_pass28: 0
     - m_start_text_pass29: 0
-    - m_start_text_pass3: 0
+    - m_start_text_pass3: 1
     - m_start_text_pass30: 0
     - m_start_text_pass31: 0
-    - m_start_text_pass4: 0
-    - m_start_text_pass5: 0
+    - m_start_text_pass4: 1
+    - m_start_text_pass5: 1
     - m_start_text_pass6: 0
     - m_start_text_pass7: 0
     - m_start_text_pass8: 0
@@ -5344,7 +5376,7 @@ Material:
     - m_start_typewriter17: 0
     - m_start_typewriter18: 0
     - m_start_typewriter19: 0
-    - m_start_typewriter2: 1
+    - m_start_typewriter2: 0
     - m_start_typewriter20: 0
     - m_start_typewriter21: 0
     - m_start_typewriter22: 0
@@ -5355,12 +5387,12 @@ Material:
     - m_start_typewriter27: 0
     - m_start_typewriter28: 0
     - m_start_typewriter29: 0
-    - m_start_typewriter3: 1
+    - m_start_typewriter3: 0
     - m_start_typewriter30: 0
     - m_start_typewriter31: 0
     - m_start_typewriter4: 1
     - m_start_typewriter5: 0
-    - m_start_typewriter6: 0
+    - m_start_typewriter6: 1
     - m_start_typewriter7: 0
     - m_start_typewriter8: 0
     - m_start_typewriter9: 0
@@ -6006,7 +6038,7 @@ Material:
     - _LayerTotals31: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals4: {r: 5, g: 16, b: 17.773438, a: 0.28857422}
     - _LayerTotals5: {r: 1, g: 2, b: 6.869, a: 0.355}
-    - _LayerTotals6: {r: 0, g: 0, b: 0, a: 0}
+    - _LayerTotals6: {r: 1, g: 1, b: 2.3798828, a: 0.28857422}
     - _LayerTotals7: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals8: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals9: {r: 0, g: 0, b: 0, a: 0}
@@ -6278,7 +6310,7 @@ Material:
     - _Position17: {r: 0, g: 0, b: 50, a: 0}
     - _Position18: {r: 0, g: 0, b: 50, a: 0}
     - _Position19: {r: 0, g: 0, b: 50, a: 0}
-    - _Position2: {r: 0, g: -13, b: 0, a: 0}
+    - _Position2: {r: 0, g: -12.43, b: 0, a: 0}
     - _Position20: {r: 0, g: 0, b: 50, a: 0}
     - _Position21: {r: 0, g: 0, b: 50, a: 0}
     - _Position22: {r: 0, g: 0, b: 50, a: 0}
@@ -6294,7 +6326,7 @@ Material:
     - _Position31: {r: 0, g: 0, b: 50, a: 0}
     - _Position4: {r: 0, g: 11.67, b: 0, a: 0}
     - _Position5: {r: 100, g: 52.89, b: 96.37, a: 0}
-    - _Position6: {r: 0, g: 0, b: 50, a: 0}
+    - _Position6: {r: 0, g: 0, b: -38.08, a: 0}
     - _Position7: {r: 0, g: 0, b: 50, a: 0}
     - _Position8: {r: 0, g: 0, b: 50, a: 0}
     - _Position9: {r: 0, g: 0, b: 50, a: 0}
@@ -7215,7 +7247,7 @@ Material:
     - _ScatterDistance27: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance28: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance29: {r: 3, g: 3, b: 0, a: 0}
-    - _ScatterDistance3: {r: 3, g: 3, b: 0, a: 0}
+    - _ScatterDistance3: {r: 3, g: 3, b: 3, a: 0}
     - _ScatterDistance30: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance31: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance4: {r: 3, g: 3, b: 0, a: 0}
@@ -7412,7 +7444,7 @@ Material:
     - _TextColor31: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor4: {r: 0, g: 0.44793797, b: 1, a: 1}
     - _TextColor5: {r: 0.2924528, g: 0.2924528, b: 0.2924528, a: 1}
-    - _TextColor6: {r: 1, g: 1, b: 1, a: 1}
+    - _TextColor6: {r: 1, g: 1, b: 1, a: 0.003921569}
     - _TextColor7: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor8: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor9: {r: 1, g: 1, b: 1, a: 1}

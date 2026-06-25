@@ -27,7 +27,7 @@ namespace Typography.Editor.Core
                     elements.Add(text.Substring(i, 2));
                     i++;
                 }
-                else if (!char.IsControl(c))
+                else if (!char.IsControl(c) && !char.IsSurrogate(c))
                 {
                     elements.Add(c.ToString());
                 }
@@ -60,12 +60,18 @@ namespace Typography.Editor.Core
 
             var wordIdx = 0;
             var prevWasWhitespace = true;
+            // sawWord (not infos.Count>0): leading whitespace must not bump the first real
+            // word to index 1 — only whitespace->word transitions after word 0 advance.
+            var sawWord = false;
 
             foreach (var e in raw)
             {
                 var isWs = e.Length > 0 && char.IsWhiteSpace(e[0]);
-                if (!isWs && prevWasWhitespace && infos.Count > 0)
-                    wordIdx++;
+                if (!isWs)
+                {
+                    if (prevWasWhitespace && sawWord) wordIdx++;
+                    sawWord = true;
+                }
                 infos.Add(new ElementInfo { Element = e, WordIdx = wordIdx });
                 prevWasWhitespace = isWs;
             }

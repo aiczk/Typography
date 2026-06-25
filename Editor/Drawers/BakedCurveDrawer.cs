@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Typography.Editor.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -8,6 +10,15 @@ namespace Typography.Editor.Drawers
         private const string TagPrefix = "_Typography_Curve_";
         private const string PropPrefix = "_Curve";
         private const int SampleCount = 8;
+
+        // Reuse one curve instance across repaints — EditorGUI.CurveField grows an internal preview cache per distinct instance.
+        private static readonly Dictionary<string, CachedCurve> CurveCache = new();
+
+        private class CachedCurve
+        {
+            public AnimationCurve Curve;
+            public string RawJson;
+        }
 
         public BakedCurveDrawer() { }
         public BakedCurveDrawer(string unused) { }
@@ -26,10 +37,10 @@ namespace Typography.Editor.Drawers
             if (string.IsNullOrEmpty(axisAndId))
                 return;
 
-            var curve = LoadCurve(mat, axisAndId);
+            var cached = GetOrLoadCached(mat, axisAndId);
 
             EditorGUI.BeginChangeCheck();
-            curve = EditorGUI.CurveField(position, label, curve);
+            var curve = EditorGUI.CurveField(position, label, cached.Curve);
             if (!EditorGUI.EndChangeCheck())
                 return;
 
@@ -37,6 +48,8 @@ namespace Typography.Editor.Drawers
             SaveCurve(mat, axisAndId, curve);
             BakeCurveToVectors(mat, axisAndId, curve);
             EditorUtility.SetDirty(mat);
+            cached.Curve = curve;
+            cached.RawJson = mat.GetTag(TagPrefix + axisAndId, false, "");
         }
 
         private static string GetAxisAndIdFromPropertyName(string propName)
@@ -46,9 +59,28 @@ namespace Typography.Editor.Drawers
 
         private static AnimationCurve CreateDefaultCurve() => AnimationCurve.Constant(0, 1, 0);
 
-        private static AnimationCurve LoadCurve(Material mat, string axisAndId)
+        private static CachedCurve GetOrLoadCached(Material mat, string axisAndId)
         {
-            var json = mat.GetTag(TagPrefix + axisAndId, false, "");
+            var raw = mat.GetTag(TagPrefix + axisAndId, false, "");
+            var key = $"{AssetPaths.GetMaterialKey(mat)}/{axisAndId}";
+
+            if (CurveCache.TryGetValue(key, out var cached))
+            {
+                if (cached.RawJson != raw)
+                {
+                    cached.RawJson = raw;
+                    cached.Curve = ParseCurve(raw);
+                }
+                return cached;
+            }
+
+            cached = new CachedCurve { RawJson = raw, Curve = ParseCurve(raw) };
+            CurveCache[key] = cached;
+            return cached;
+        }
+
+        private static AnimationCurve ParseCurve(string json)
+        {
             if (string.IsNullOrEmpty(json))
                 return CreateDefaultCurve();
 

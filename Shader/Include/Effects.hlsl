@@ -111,48 +111,54 @@ inline float compute_anchor_offset_em(float line_width_em, float spacing_mul, in
                               : -runtime_width * 0.5;
 }
 
-// Visible center in char-index space, used to shift anchor so the revealed portion stays centered.
-// Returns char_count*0.5 (no shift) when fully revealed; deviates as chars hide.
-// center_smooth: 0 = snap per char (vc stepped), 1 = continuous lerp.
-inline float compute_typewriter_visible_center_idx(
-    uint char_count,
-    int mode, int direction,
+// True visible-range midpoint in UNIT space. In reveals and Out hides FIFO from the same
+// end (both go through calculate_typewriter_anim with the same direction), so the visible
+// block is an interval: LTR [out*N, in*N), RTL [(1-in)*N, (1-out)*N).
+// Window RTL/CENTER_OUT splits into disjoint static+animating zones — midpoint approximation.
+// center_smooth: 0 = snap per unit (boundaries stepped), 1 = continuous lerp.
+inline float compute_typewriter_visible_center(
+    uint unit_count, int mode, int direction,
     float in_progress, float out_progress,
-    int window_visible, int window_animating,
+    int window_hide, int window_visible, int window_animating,
     float center_smooth)
 {
-    if (char_count == 0) return 0.0;
-
+    if (unit_count == 0) return 0.0;
+    float lo, hi;
     if (mode == TYPEWRITER_MODE_WINDOW)
     {
-        float vc_anim_cont = saturate(in_progress - out_progress) * (float)window_animating;
-        float vc_anim_step = floor(vc_anim_cont + 0.5);
-        float vc_anim = lerp(vc_anim_step, vc_anim_cont, center_smooth);
-        return ((float)window_visible + vc_anim) * 0.5;
+        float display = (float)(window_visible + window_animating);
+        lo = (float)window_hide + out_progress * display;
+        hi = (float)(window_hide + window_visible) + in_progress * (float)window_animating;
     }
-
-    float vc_cont = saturate(in_progress - out_progress) * (float)char_count;
-    float vc_step = floor(vc_cont + 0.5);
-    float vc = clamp(lerp(vc_step, vc_cont, center_smooth), 0.0, (float)char_count);
-
-    if (direction == TYPEWRITER_DIR_LTR)  return vc * 0.5;
-    if (direction == TYPEWRITER_DIR_RTL)  return (float)char_count - vc * 0.5;
-    return (float)char_count * 0.5;  // CENTER_OUT — already centered, no shift
+    else if (direction == TYPEWRITER_DIR_RTL)
+    {
+        lo = (1.0 - in_progress) * (float)unit_count;
+        hi = (1.0 - out_progress) * (float)unit_count;
+    }
+    else if (direction == TYPEWRITER_DIR_CENTER_OUT)
+    {
+        return (float)unit_count * 0.5;
+    }
+    else
+    {
+        lo = out_progress * (float)unit_count;
+        hi = in_progress * (float)unit_count;
+    }
+    hi = max(hi, lo);
+    float center_cont = (lo + hi) * 0.5;
+    float center_step = (floor(lo + 0.5) + floor(hi + 0.5)) * 0.5;
+    return clamp(lerp(center_step, center_cont, center_smooth), 0.0, (float)unit_count);
 }
 
 inline TypewriterResult calculate_typewriter_visibility_full(
-    int char_pos,
-    uint char_count,
-    int word_idx,
-    uint word_count,
-    int line_idx,
-    uint line_count,
+    int unit_pos,
+    uint unit_count,
     int typewriter_mode,
     int typewriter_direction,
-    int typewriter_group_by,
     float in_progress,
     float typewriter_smoothness,
     float out_progress,
+    int window_hide,
     int window_visible,
     int window_animating)
 {
@@ -161,29 +167,23 @@ inline TypewriterResult calculate_typewriter_visibility_full(
     result.out_factor = 0.0;
     result.is_visible = true;
 
-    int unit_pos; uint unit_count;
-    resolve_typewriter_unit(
-        typewriter_group_by,
-        char_pos, char_count,
-        word_idx, word_count,
-        line_idx, line_count,
-        unit_pos, unit_count);
-
-    int win_start, win_size, display_size;
+    int win_base, win_start, win_size, display_size;
     if (typewriter_mode == TYPEWRITER_MODE_WINDOW)
     {
-        win_start = window_visible;
+        win_base = window_hide;
+        win_start = window_hide + window_visible;
         win_size = window_animating;
-        display_size = window_visible + window_animating;
+        display_size = window_hide + window_visible + window_animating;
     }
     else
     {
+        win_base = 0;
         win_start = 0;
         win_size = (int)unit_count;
         display_size = (int)unit_count;
     }
 
-    if (unit_pos >= display_size) { result.is_visible = false; return result; }
+    if (unit_pos < win_base || unit_pos >= display_size) { result.is_visible = false; return result; }
 
     // in_progress default = 1 (fully revealed) → calculate_typewriter_anim returns 0.
     // Skip the call to save ~20 ALU per glyph in the common idle state.
@@ -202,7 +202,7 @@ inline TypewriterResult calculate_typewriter_visibility_full(
     [branch] if (out_progress > EPSILON)
     {
         float out_anim = calculate_typewriter_anim(
-            unit_pos, (uint)max(display_size, 1), typewriter_direction,
+            unit_pos - win_base, (uint)max(display_size - win_base, 1), typewriter_direction,
             out_progress, typewriter_smoothness);
         result.out_factor = 1.0 - out_anim;
         if (result.out_factor >= 1.0 - 0.001) result.is_visible = false;

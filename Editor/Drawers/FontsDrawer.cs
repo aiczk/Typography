@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Typography.Editor.Core;
 using UnityEditor;
 using UnityEditorInternal;
@@ -20,6 +19,7 @@ namespace Typography.Editor.Drawers
         {
             public List<Font> Fonts;
             public ReorderableList List;
+            public string RawTag;
         }
 
         public FontsDrawer() { }
@@ -68,17 +68,13 @@ namespace Typography.Editor.Drawers
 
         private static void SyncFontsFromStorage(ReorderableListState state, Material mat)
         {
-            var storageFonts = MaterialFonts.GetFonts(mat);
-            if (FontsEqual(state.Fonts, storageFonts))
+            var raw = MaterialFonts.GetFontsTagRaw(mat);
+            if (raw == state.RawTag)
                 return;
 
+            state.RawTag = raw;
             state.Fonts.Clear();
-            state.Fonts.AddRange(storageFonts);
-        }
-
-        private static bool FontsEqual(List<Font> a, List<Font> b)
-        {
-            return a.Count == b.Count && !a.Where((t, i) => t != b[i]).Any();
+            state.Fonts.AddRange(MaterialFonts.GetFonts(mat));
         }
 
         private ReorderableListState CreateState(Material mat)
@@ -87,7 +83,8 @@ namespace Typography.Editor.Drawers
             MaterialFonts.BackfillAllLayerGuids(mat, fonts);
             var state = new ReorderableListState
             {
-                Fonts = fonts
+                Fonts = fonts,
+                RawTag = MaterialFonts.GetFontsTagRaw(mat)
             };
 
             state.List = new ReorderableList(

@@ -160,24 +160,6 @@ float flow_noise_animated(float2 p, float time)
     return simplex3d(float3(warped_p, time * 0.7)) * 0.5 + 0.5;
 }
 
-// octaves: 1-4 supported (runtime-bound, unrolled to 4)
-float fbm(float2 p, int octaves)
-{
-    float value = 0.0;
-    float amplitude = 0.5;
-    float frequency = 1.0;
-
-    [unroll(4)]
-    for (int i = 0; i < octaves; i++)
-    {
-        value += amplitude * simplex2d(p * frequency);
-        frequency *= 2.0;
-        amplitude *= 0.5;
-    }
-
-    return value;
-}
-
 float fbm_animated(float2 p, float time, int octaves)
 {
     float value = 0.0;
@@ -193,26 +175,6 @@ float fbm_animated(float2 p, float time, int octaves)
     }
 
     return value;
-}
-
-// octaves 1-4, normalized output
-float fbm3d(float3 p, int octaves, float multiplier, float scale)
-{
-    float value = 0.0;
-    float amplitude = 1.0;
-    float frequency = 1.0;
-    float total_amplitude = 0.0;
-
-    [unroll(4)]
-    for (int i = 0; i < octaves; i++)
-    {
-        value += amplitude * simplex3d(p * frequency);
-        total_amplitude += amplitude;
-        amplitude *= multiplier;
-        frequency *= scale;
-    }
-
-    return value / total_amplitude;
 }
 
 float3 fbm3d_vec3(float3 p, int octaves, float multiplier, float scale)
@@ -279,70 +241,6 @@ float marble_animated(float2 p, float time, int octaves, float turbulence_scale)
 {
     float turb = turbulence_animated(p, time, octaves) * turbulence_scale;
     return sin(p.x * 3.0 + turb * 5.0) * 0.5 + 0.5;
-}
-
-struct VoronoiResult
-{
-    float2 f1_pos;
-    float  f1_dist;
-    float  f2_dist;
-    float2 cell_id;
-};
-
-VoronoiResult voronoi2d(float2 p)
-{
-    float2 ip = floor(p);
-    float2 fp = frac(p);
-
-    VoronoiResult r;
-    r.f1_dist = 1e9;
-    r.f2_dist = 1e9;
-    r.f1_pos  = 0;
-    r.cell_id = 0;
-
-    [unroll]
-    for (int y = -1; y <= 1; y++)
-    {
-        [unroll]
-        for (int x = -1; x <= 1; x++)
-        {
-            float2 offset = float2(x, y);
-            float2 jitter = hash22(ip + offset);
-            float2 diff = offset + jitter - fp;
-            float d2 = dot(diff, diff);
-
-            if (d2 < r.f1_dist)
-            {
-                r.f2_dist = r.f1_dist;
-                r.f1_dist = d2;
-                r.f1_pos  = ip + offset + jitter;
-                r.cell_id = ip + offset;
-            }
-            else if (d2 < r.f2_dist)
-            {
-                r.f2_dist = d2;
-            }
-        }
-    }
-
-    r.f1_dist = sqrt(r.f1_dist);
-    r.f2_dist = sqrt(r.f2_dist);
-    return r;
-}
-
-// Interleaved Gradient Noise (Jorge Jimenez, 2014)
-// Diagonal hatching pattern, optimized for TAA.
-float InterleavedGradientNoise(float2 screen_pos)
-{
-    return frac(52.9829189 * frac(dot(screen_pos, float2(0.06711056, 0.00583715))));
-}
-
-// R2 Sequence (Martin Roberts, 2018)
-// Low-discrepancy with blue-noise-like distribution; no visible patterns.
-float R2Noise(float2 screen_pos)
-{
-    const float2 alpha = float2(0.7548776662466927, 0.5698402909980532);
-    return frac(dot(screen_pos, alpha));
 }
 
 #endif // TYPOGRAPHY_NOISE_INCLUDED

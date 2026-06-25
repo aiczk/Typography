@@ -3,8 +3,6 @@
     "rootNamespace": "Typography.Editor",
     "references": [
         "ThryAssemblyDefinition",
-        "Unity.Mathematics",
-        "Unity.Collections",
         "Typography"
     ],
     "includePlatforms": [
