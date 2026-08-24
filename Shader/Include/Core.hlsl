@@ -154,7 +154,7 @@ inline bool frustum_cull_world(float3 world_pos, float margin)
 // Remaps world-space depth behind the screen-space front range.
 float4 project_world_space(float3 world_pos)
 {
-    float4 clip = mul(UNITY_MATRIX_VP, float4(world_pos, 1.0));
+    float4 clip = mul(UNITY_MATRIX_MVP, float4(world_pos, 1.0));
     float ndc_z = clip.z / clip.w;
     #if defined(UNITY_REVERSED_Z)
         float remapped_z = ndc_z * (1.0 - WORLD_SPACE_DEPTH_MIN - DEPTH_SEAM_GAP);
