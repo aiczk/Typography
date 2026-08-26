@@ -19,17 +19,6 @@ namespace Typography.Editor.Core
             return $"{AtlasRootFolder}/{matGuid}/atlas.asset";
         }
 
-        // Stable in-memory key for editor caches. Falls back to InstanceID for unsaved mats so
-        // drawers can still render while Gen remains gated on a saved asset path.
-        public static string GetMaterialKey(Material mat)
-        {
-            if (mat == null) return null;
-            var matPath = AssetDatabase.GetAssetPath(mat);
-            return string.IsNullOrEmpty(matPath)
-                ? $"InMem:{mat.GetInstanceID()}"
-                : AssetDatabase.AssetPathToGUID(matPath);
-        }
-
         public static string GetAtlasFolder(string atlasPath) => Path.GetDirectoryName(atlasPath).Replace('\\', '/');
 
         public static string GetTextMeshPath(string atlasPath) => $"{GetAtlasFolder(atlasPath)}/mesh.asset";

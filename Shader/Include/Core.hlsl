@@ -83,6 +83,29 @@ inline float3x3 build_rotation_scale_matrix(float3x3 rot, float3 scale)
         rot._m20 * scale.x, rot._m21 * scale.y, rot._m22 * scale.z);
 }
 
+inline float max_axis_scale_3x3(float3x3 m)
+{
+    float sx = length(float3(m._m00, m._m10, m._m20));
+    float sy = length(float3(m._m01, m._m11, m._m21));
+    float sz = length(float3(m._m02, m._m12, m._m22));
+    return max(sx, max(sy, sz));
+}
+
+inline float max_axis_scale_4x4(float4x4 m)
+{
+    // sqrt(||A||_1 * ||A||_inf) bounds the spectral norm. Unlike the
+    // largest-column shortcut, it remains conservative when ObjectToWorld
+    // contains shear from a rotated child under a non-uniformly scaled parent.
+    float3 c0 = abs(float3(m._m00, m._m10, m._m20));
+    float3 c1 = abs(float3(m._m01, m._m11, m._m21));
+    float3 c2 = abs(float3(m._m02, m._m12, m._m22));
+    float norm1 = max(c0.x + c0.y + c0.z,
+                  max(c1.x + c1.y + c1.z, c2.x + c2.y + c2.z));
+    float3 row_sums = c0 + c1 + c2;
+    float norm_inf = max(row_sums.x, max(row_sums.y, row_sums.z));
+    return sqrt(norm1 * norm_inf);
+}
+
 inline float3 get_camera_position()
 {
     #if defined(USING_STEREO_MATRICES)
@@ -144,11 +167,26 @@ inline bool frustum_cull_screen(float3 world_pos, float margin,
 
 inline bool frustum_cull_world(float3 world_pos, float margin)
 {
-    float4 clip = mul(UNITY_MATRIX_VP, float4(world_pos, 1.0));
-    if (clip.w < CULL_NEAR_PLANE) return false;
-    float w = clip.w + margin;
-    return clip.x < -w || clip.x > w || clip.y < -w || clip.y > w
-        || clip.z < -margin || clip.z > w;
+    // Test a world-space bounding sphere against the four side planes. Plane
+    // equations are derived directly from VP rows, so the radius stays
+    // dimensionally correct under perspective projection. Near/far tests are
+    // deliberately omitted: clip-space Z conventions differ by backend and
+    // this is only a coarse optimization, where false negatives are preferable
+    // to incorrectly disappearing geometry.
+    float4 p = float4(world_pos, 1.0);
+    float4 row0 = float4(UNITY_MATRIX_VP._m00, UNITY_MATRIX_VP._m01, UNITY_MATRIX_VP._m02, UNITY_MATRIX_VP._m03);
+    float4 row1 = float4(UNITY_MATRIX_VP._m10, UNITY_MATRIX_VP._m11, UNITY_MATRIX_VP._m12, UNITY_MATRIX_VP._m13);
+    float4 row3 = float4(UNITY_MATRIX_VP._m30, UNITY_MATRIX_VP._m31, UNITY_MATRIX_VP._m32, UNITY_MATRIX_VP._m33);
+    float4 plane;
+
+    plane = row3 + row0;
+    if (dot(plane, p) < -margin * length(plane.xyz)) return true;
+    plane = row3 - row0;
+    if (dot(plane, p) < -margin * length(plane.xyz)) return true;
+    plane = row3 + row1;
+    if (dot(plane, p) < -margin * length(plane.xyz)) return true;
+    plane = row3 - row1;
+    return dot(plane, p) < -margin * length(plane.xyz);
 }
 
 // Remaps world-space depth behind the screen-space front range.
@@ -159,7 +197,10 @@ float4 project_world_space(float3 world_pos)
     #if defined(UNITY_REVERSED_Z)
         float remapped_z = ndc_z * (1.0 - WORLD_SPACE_DEPTH_MIN - DEPTH_SEAM_GAP);
     #else
-        float remapped_z = lerp(WORLD_SPACE_DEPTH_MIN + DEPTH_SEAM_GAP, 1.0, ndc_z);
+        // Non-reversed Unity backends are OpenGL-style here, where NDC Z is
+        // [-1, 1]. Normalize before reserving the screen-space depth band.
+        float depth01 = ndc_z * 0.5 + 0.5;
+        float remapped_z = lerp(WORLD_SPACE_DEPTH_MIN + DEPTH_SEAM_GAP, 1.0, depth01);
     #endif
     return float4(clip.xy, remapped_z * clip.w, clip.w);
 }
@@ -204,7 +245,7 @@ float4 project_custom_camera(float3 world_pos, float3 cam_pos, float3x3 cam_rot_
     #else
         float2 clip;
         clip.x = view_pos.x / (tan_half_fov * aspect);
-        clip.y = view_pos.y / tan_half_fov;
+        clip.y = -view_pos.y * _ProjectionParams.x / tan_half_fov;
         return float4(clip.x, clip.y, depth * w, w);
     #endif
 }

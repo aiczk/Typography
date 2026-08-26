@@ -43,10 +43,10 @@ EXCLUDE_PATTERNS = [
     r'\.DS_Store', r'Thumbs\.db', r'\.vs', r'\.idea', r'\.vscode',
     r'tmpclaude-', r'\.backup', r'CLAUDE\.md', r'Other/',
     r'Prefab/OptimizedShaders',
-    r'\.v[\d.]+\.shader$', r'\.unitypackage$',
+    r'\.v?[\d.]+\.shader$', r'\.unitypackage$',
 ]
 
-SHADER_PATH_PATTERN = re.compile(r'^(Shader\s+")([^"]+)(")')
+SHADER_PATH_PATTERN = re.compile(r'^(Shader\s+")([^"]+)(")', re.MULTILINE)
 
 
 # =============================================================================
@@ -88,8 +88,8 @@ def extract_guid(meta_path: Path) -> Optional[str]:
 
 
 def replace_guid_in_meta(content: str, new_guid: str) -> str:
-    """Replace GUID in meta file content."""
-    return re.sub(r'guid:\s*[a-f0-9]+', f'guid: {new_guid}', content)
+    """Replace the meta file's own GUID, leaving any importer references alone."""
+    return re.sub(r'guid:\s*[a-f0-9]{32}', f'guid: {new_guid}', content, count=1)
 
 
 def update_guids_in_content(content: str, guid_map: dict[str, str]) -> str:
@@ -285,16 +285,20 @@ def prepare_release(version: str, dry_run: bool = False) -> bool:
             print(f"Error: Shader not found at {p}")
         return False
 
-    temp_shaders: dict[Path, Path] = {p: p.with_suffix(f'.{v}.shader') for p in SHADER_PATHS}
-
-    print("[1/4] Copying shaders...")
-    if not dry_run:
-        for src, tmp in temp_shaders.items():
-            shutil.copy2(src, tmp)
-    for tmp in temp_shaders.values():
-        print(f"  Temp: {tmp.name}")
+    temp_dir = tempfile.TemporaryDirectory(prefix='typography-release-')
+    temp_root = Path(temp_dir.name)
+    temp_shaders: dict[Path, Path] = {
+        p: temp_root / f'{p.stem}.v{v}.shader' for p in SHADER_PATHS
+    }
 
     try:
+        print("[1/4] Copying shaders...")
+        if not dry_run:
+            for src, tmp in temp_shaders.items():
+                shutil.copy2(src, tmp)
+        for tmp in temp_shaders.values():
+            print(f"  Temp: {tmp.name}")
+
         print("\n[2/4] Updating shader paths...")
         for src, tmp in temp_shaders.items():
             # Derive versioned path from shader filename, e.g.
@@ -330,11 +334,8 @@ def prepare_release(version: str, dry_run: bool = False) -> bool:
                 write_text(notes_path, f"## v{v}\n\nNo release notes available.")
 
     finally:
-        cleaned = []
-        for tmp in temp_shaders.values():
-            if tmp.exists():
-                tmp.unlink()
-                cleaned.append(tmp.name)
+        cleaned = [tmp.name for tmp in temp_shaders.values() if tmp.exists()]
+        temp_dir.cleanup()
         if cleaned:
             print(f"\n  Cleaned up: {', '.join(cleaned)}")
 

@@ -30,69 +30,158 @@ namespace Typography.Editor.Core
         public int Width, Height;
         public float DistanceRange;
         public Dictionary<int, FontMetrics> PerFontMetrics;
-        public Dictionary<(string ch, int fontIdx), GlyphMetrics> Glyphs;
+        public Dictionary<(int codepoint, int fontIdx), GlyphMetrics> Glyphs;
     }
 
+    [InitializeOnLoad]
     public static class MSDFAtlasGenerator
     {
         private static readonly int PxRangeId = Shader.PropertyToID("_PxRange");
         private static readonly int FontTextureSizeId = Shader.PropertyToID("_FontTextureSize");
         
         private const double AtlasGenTimeoutSeconds = 180.0;
-        private const double ProgressEstimateSeconds = 5.0;
+        private const double ProgressEstimateSeconds = 10.0;
+        private const double ProgressReportIntervalSeconds = 0.1;
+        private static readonly HashSet<Action> ActiveJobCancellations = new();
 
-
-        public static void GenerateAsync(Pipeline.GenPlan plan, int progressId, Action<string, AtlasMetadata> onComplete)
+        public sealed class PreparedAtlas
         {
-            var atlasGenPath = ResolveAtlasGenPath();
-            if (atlasGenPath == null || !File.Exists(atlasGenPath))
+            public Texture2D Texture;
+            public AtlasMetadata Metadata;
+        }
+
+        static MSDFAtlasGenerator()
+        {
+            AssemblyReloadEvents.beforeAssemblyReload += CancelActiveJobs;
+            EditorApplication.quitting += CancelActiveJobs;
+        }
+
+        public static void GenerateAsync(Pipeline.GenPlan plan, int progressId, Action<PreparedAtlas> onComplete)
+        {
+            var charsetFiles = new List<string>(plan.UsedFontIndices.Count);
+            string tempDir = null;
+            string pngPath = null;
+            string jsonPath = null;
+            var completed = false;
+
+            try
             {
-                Debug.LogError("msdf-atlas-gen.exe not found");
-                Fail();
-                return;
-            }
-
-            var libraryDir = Path.Combine(Application.dataPath, "..", "Library");
-            Directory.CreateDirectory(libraryDir);
-            var pngPath = Path.Combine(libraryDir, "typography_atlas_temp.png");
-            var jsonPath = Path.Combine(libraryDir, "typography_atlas_temp.json");
-            File.Delete(jsonPath);
-            File.Delete(pngPath);
-
-            var charsetFiles = new List<string>();
-            var args = BuildArguments(plan, libraryDir, pngPath, jsonPath, charsetFiles);
-            if (args == null) { Fail(); return; }
-
-            var displayName = string.Join("+", plan.UsedFontIndices.ConvertAll(i => plan.Fonts[i].name));
-
-            void Cleanup()
-            {
-                foreach (var f in charsetFiles)
-                    if (File.Exists(f)) try { File.Delete(f); } catch { }
-            }
-
-            RunProcessAsync(atlasGenPath, args, displayName, pngPath, progressId, success =>
-            {
-                Cleanup();
-                if (!success) { Fail(); return; }
-
-                if (!File.Exists(jsonPath))
+                if (Application.platform != RuntimePlatform.WindowsEditor)
                 {
-                    Debug.LogError("msdf-atlas-gen did not produce JSON output");
-                    Fail();
+                    Debug.LogError("[Typography] Atlas generation requires the Windows Editor: " +
+                                   "the bundled msdf-atlas-gen is a Windows executable.");
+                    Complete(null);
                     return;
                 }
 
-                var metadata = ParseAtlasJson(jsonPath, plan.UsedFontIndices);
-                try { File.Delete(jsonPath); } catch { }
-                Debug.Log($"[Typography] Atlas: {metadata.Width}x{metadata.Height}, " +
-                          $"distanceRange={metadata.DistanceRange}, {metadata.Glyphs.Count} glyphs");
+                var atlasGenPath = ResolveAtlasGenPath();
+                if (atlasGenPath == null || !File.Exists(atlasGenPath))
+                {
+                    Debug.LogError("msdf-atlas-gen.exe not found");
+                    Complete(null);
+                    return;
+                }
 
-                BuildAtlasAsset(pngPath, plan.AtlasPath, metadata, progressId, onComplete);
-            });
-            return;
+                var libraryDir = Path.Combine(Application.dataPath, "..", "Library");
+                tempDir = Path.Combine(libraryDir, "Typography", Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(tempDir);
+                pngPath = Path.Combine(tempDir, "atlas.png");
+                jsonPath = Path.Combine(tempDir, "atlas.json");
 
-            void Fail() => onComplete?.Invoke(null, default);
+                var args = BuildArguments(plan, tempDir, pngPath, jsonPath, charsetFiles);
+                if (args == null)
+                {
+                    Complete(null);
+                    return;
+                }
+
+                var displayName = string.Join("+", plan.UsedFontIndices.ConvertAll(i => plan.Fonts[i].name));
+
+                RunProcessAsync(atlasGenPath, args, displayName, pngPath, progressId, success =>
+                {
+                    try
+                    {
+                        if (!success)
+                        {
+                            Complete(null);
+                            return;
+                        }
+
+                        if (!File.Exists(jsonPath))
+                        {
+                            Debug.LogError("msdf-atlas-gen did not produce JSON output");
+                            Complete(null);
+                            return;
+                        }
+
+                        var metadata = ParseAtlasJson(jsonPath, plan.UsedFontIndices);
+                        Debug.Log($"[Typography] Atlas: {metadata.Width}x{metadata.Height}, " +
+                                  $"distanceRange={metadata.DistanceRange}, {metadata.Glyphs.Count} glyphs");
+
+                        var texture = BuildAtlasTexture(pngPath, progressId);
+                        Complete(texture == null
+                            ? null
+                            : new PreparedAtlas { Texture = texture, Metadata = metadata });
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogError($"[Typography] Failed to build atlas: {e}");
+                        Complete(null);
+                    }
+                });
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[Typography] Failed to prepare atlas generation: {e}");
+                Complete(null);
+            }
+
+            void Complete(PreparedAtlas prepared)
+            {
+                if (completed) return;
+                completed = true;
+
+                foreach (var f in charsetFiles)
+                    DeleteIfPresent(f);
+                DeleteIfPresent(jsonPath);
+                DeleteIfPresent(pngPath);
+                DeleteDirectoryIfPresent(tempDir);
+
+                try
+                {
+                    onComplete?.Invoke(prepared);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"[Typography] Atlas completion callback failed: {e}");
+                    if (prepared?.Texture != null && !AssetDatabase.Contains(prepared.Texture))
+                        UnityEngine.Object.DestroyImmediate(prepared.Texture);
+                }
+            }
+
+            void DeleteIfPresent(string path)
+            {
+                if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
+                try { File.Delete(path); }
+                catch (Exception e) { Debug.LogWarning($"[Typography] Failed to delete temp file '{path}': {e.Message}"); }
+            }
+
+            void DeleteDirectoryIfPresent(string path)
+            {
+                if (string.IsNullOrEmpty(path) || !Directory.Exists(path)) return;
+                try { Directory.Delete(path, true); }
+                catch (Exception e) { Debug.LogWarning($"[Typography] Failed to delete temp directory '{path}': {e.Message}"); }
+            }
+        }
+
+        private static void CancelActiveJobs()
+        {
+            foreach (var cancel in new List<Action>(ActiveJobCancellations))
+            {
+                try { cancel(); }
+                catch (Exception e) { Debug.LogWarning($"[Typography] Failed to stop atlas process: {e.Message}"); }
+            }
+            ActiveJobCancellations.Clear();
         }
 
         public static void BakeAtlasParams(Material mat, AtlasMetadata metadata)
@@ -127,7 +216,7 @@ namespace Typography.Editor.Core
                 if (chars == null || chars.Count == 0) continue;
 
                 var charsetPath = Path.Combine(libraryDir, $"typography_charset_{i}.txt");
-                var escaped = string.Join("", chars).Replace("\\", @"\\").Replace("\"", "\\\"");
+                var escaped = BuildEscapedCharset(chars);
                 File.WriteAllText(charsetPath, $"\"{escaped}\"", new UTF8Encoding(false));
                 charsetFilesOut.Add(charsetPath);
 
@@ -138,6 +227,34 @@ namespace Typography.Editor.Core
             args.Append(" -type mtsdf -format png -dimensions 4096 4096 -minsize 32 -emrange 0.15 -nokerning -coloringstrategy inktrap -threads 0");
             args.Append($" -imageout \"{pngPath}\" -json \"{jsonPath}\"");
             return args.ToString().TrimStart();
+        }
+
+        private static string BuildEscapedCharset(List<int> codepoints)
+        {
+            var result = new StringBuilder(codepoints.Count + 2);
+            foreach (var codepoint in codepoints)
+            {
+                if (codepoint == '\\')
+                {
+                    result.Append("\\\\");
+                    continue;
+                }
+                if (codepoint == '"')
+                {
+                    result.Append("\\\"");
+                    continue;
+                }
+                if (codepoint <= char.MaxValue)
+                {
+                    result.Append((char)codepoint);
+                    continue;
+                }
+
+                var value = codepoint - 0x10000;
+                result.Append((char)((value >> 10) + 0xD800));
+                result.Append((char)((value & 0x3FF) + 0xDC00));
+            }
+            return result.ToString();
         }
 
         private static string ResolveFontPath(Font font)
@@ -163,12 +280,10 @@ namespace Typography.Editor.Core
                 CreateNoWindow = true,
             };
 
-            Process process;
+            Process process = null;
             var stdoutBuf = new StringBuilder();
             var stderrBuf = new StringBuilder();
-            var pendingProgress = -1f;
-            string pendingDescription = null;
-            var pendingLock = new object();
+            var outputLock = new object();
 
             try
             {
@@ -179,115 +294,149 @@ namespace Typography.Editor.Core
                     onDone(false);
                     return;
                 }
-                process.OutputDataReceived += (_, e) => { if (e.Data != null) { stdoutBuf.AppendLine(e.Data); HandleLine(e.Data); } };
-                process.ErrorDataReceived  += (_, e) => { if (e.Data != null) { stderrBuf.AppendLine(e.Data); HandleLine(e.Data); } };
+                process.OutputDataReceived += (_, e) =>
+                {
+                    if (e.Data == null) return;
+                    lock (outputLock) stdoutBuf.AppendLine(e.Data);
+                };
+                process.ErrorDataReceived += (_, e) =>
+                {
+                    if (e.Data == null) return;
+                    lock (outputLock) stderrBuf.AppendLine(e.Data);
+                };
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
             }
             catch (Exception e)
             {
                 Debug.LogError($"Failed to run msdf-atlas-gen: {e.Message}");
+                TerminateAndDispose(process);
                 onDone(false);
                 return;
             }
 
             var startTime = EditorApplication.timeSinceStartup;
+            var nextProgressReportTime = startTime;
+            var finished = false;
+            Action cancelJob = null;
             EditorApplication.CallbackFunction tick = null;
             tick = () =>
             {
-                var elapsed = EditorApplication.timeSinceStartup - startTime;
-                float progress; string description;
-                lock (pendingLock)
+                try
                 {
-                    if (pendingProgress >= 0f)
+                    var now = EditorApplication.timeSinceStartup;
+                    var elapsed = now - startTime;
+                    if (now >= nextProgressReportTime)
                     {
-                        // Map external [0..1] into the parent task's [0..0.9] band so 0.9..1.0
-                        // remains for the Unity-side BuildAtlasAsset / Bake / Apply phases.
-                        progress = pendingProgress * 0.9f;
-                        description = pendingDescription != null
-                            ? $"{pendingDescription} ({displayName}, {elapsed:F1}s)"
-                            : $"Generating MTSDF Atlas: {displayName} ({elapsed:F1}s)";
+                        var progress = Mathf.Clamp01((float)(elapsed / ProgressEstimateSeconds)) * 0.9f;
+                        Progress.Report(progressId, progress,
+                            $"Generating MTSDF Atlas: {displayName} ({elapsed:F1}s)");
+                        nextProgressReportTime = now + ProgressReportIntervalSeconds;
                     }
-                    else
-                    {
-                        progress = Mathf.Clamp01((float)(elapsed / ProgressEstimateSeconds)) * 0.6f;
-                        description = $"Generating MTSDF Atlas: {displayName} ({elapsed:F1}s)";
-                    }
-                }
-                Progress.Report(progressId, progress, description);
 
-                if (Progress.GetStatus(progressId) == Progress.Status.Canceled)
+                    if (Progress.GetStatus(progressId) == Progress.Status.Canceled)
+                    {
+                        Debug.LogWarning("[Typography] Atlas generation cancelled");
+                        Finish(false, true);
+                        return;
+                    }
+
+                    if (process.HasExited)
+                    {
+                        // Flush asynchronous OutputDataReceived/ErrorDataReceived handlers.
+                        process.WaitForExit();
+                        var ok = process.ExitCode == 0 && File.Exists(outputPath);
+                        if (!ok)
+                        {
+                            Debug.LogError($"msdf-atlas-gen failed. Exit code: {process.ExitCode}");
+                            string stdout; string stderr;
+                            lock (outputLock)
+                            {
+                                stdout = stdoutBuf.ToString();
+                                stderr = stderrBuf.ToString();
+                            }
+                            if (!string.IsNullOrEmpty(stdout)) Debug.Log($"Output: {stdout}");
+                            if (!string.IsNullOrEmpty(stderr)) Debug.LogError($"Error: {stderr}");
+                        }
+                        Finish(ok, false);
+                        return;
+                    }
+
+                    if (!(elapsed > AtlasGenTimeoutSeconds))
+                        return;
+
+                    Debug.LogError("msdf-atlas-gen timed out");
+                    Finish(false, true);
+                }
+                catch (Exception e)
                 {
-                    EditorApplication.update -= tick;
-                    try { if (!process.HasExited) process.Kill(); } catch { }
-                    process.Dispose();
-                    Debug.LogWarning("[Typography] Atlas generation cancelled");
-                    onDone(false);
-                    return;
+                    Debug.LogError($"[Typography] Atlas process monitoring failed: {e}");
+                    Finish(false, true);
                 }
-
-                if (process.HasExited)
-                {
-                    EditorApplication.update -= tick;
-                    var ok = process.ExitCode == 0 && File.Exists(outputPath);
-                    if (!ok)
-                    {
-                        Debug.LogError($"msdf-atlas-gen failed. Exit code: {process.ExitCode}");
-                        var stdout = stdoutBuf.ToString();
-                        var stderr = stderrBuf.ToString();
-                        if (!string.IsNullOrEmpty(stdout)) Debug.Log($"Output: {stdout}");
-                        if (!string.IsNullOrEmpty(stderr)) Debug.LogError($"Error: {stderr}");
-                    }
-                    process.Dispose();
-                    onDone(ok);
-                    return;
-                }
-
-                if (!(elapsed > AtlasGenTimeoutSeconds))
-                    return;
-
-                EditorApplication.update -= tick;
-                try { process.Kill(); } catch { }
-                process.Dispose();
-                Debug.LogError("msdf-atlas-gen timed out");
-                onDone(false);
             };
 
             EditorApplication.update += tick;
+            cancelJob = () => Finish(false, true);
+            ActiveJobCancellations.Add(cancelJob);
             return;
 
-            void HandleLine(string line)
+            void Finish(bool success, bool terminate)
             {
-                if (line == null) return;
-                if (!line.StartsWith("PROGRESS:", StringComparison.Ordinal)) return;
-
-                var rest = line[9..].Trim();
-                var sp = rest.IndexOf(' ');
-                var token = sp > 0 ? rest[..sp] : rest;
-                if (!float.TryParse(token, System.Globalization.NumberStyles.Float,
-                        System.Globalization.CultureInfo.InvariantCulture, out var p)) return;
-
-                var desc = sp > 0 ? rest[(sp + 1)..] : null;
-                lock (pendingLock)
+                if (finished) return;
+                finished = true;
+                if (tick != null) EditorApplication.update -= tick;
+                if (cancelJob != null) ActiveJobCancellations.Remove(cancelJob);
+                if (terminate)
                 {
-                    pendingProgress = Mathf.Clamp01(p);
-                    pendingDescription = desc;
+                    TerminateAndDispose(process);
                 }
+                else
+                {
+                    try { process?.Dispose(); }
+                    catch { }
+                }
+                onDone?.Invoke(success);
+            }
+        }
+
+        private static void TerminateAndDispose(Process process)
+        {
+            if (process == null) return;
+            try
+            {
+                if (!process.HasExited)
+                {
+                    process.Kill();
+                    if (!process.WaitForExit(2000))
+                        Debug.LogWarning("[Typography] msdf-atlas-gen did not exit within 2 seconds after Kill");
+                }
+                else
+                {
+                    // Also waits for redirected asynchronous output handlers.
+                    process.WaitForExit();
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[Typography] Failed to terminate msdf-atlas-gen: {e.Message}");
+            }
+            finally
+            {
+                try { process.Dispose(); }
+                catch { }
             }
         }
         
-        // PNG → Texture2D → BC7 compress (Unity native ISPC encoder, ~1s for 4096²) → .asset.
+        // PNG → in-memory Texture2D → BC7 compress (Unity native ISPC encoder, ~1s for 4096²).
         // bc7enc inside msdf-atlas-gen was 3-10x slower; Unity's encoder pays back the
         // ~1s main-thread block with a much shorter overall wall-clock.
-        private static void BuildAtlasAsset(string tempPngFullPath, string assetPath,
-            AtlasMetadata metadata, int progressId, Action<string, AtlasMetadata> onComplete)
+        private static Texture2D BuildAtlasTexture(string tempPngFullPath, int progressId)
         {
             Progress.Report(progressId, 0.92f, "Loading PNG atlas...");
-            AssetPaths.EnsureDirectoryExists(assetPath);
 
             byte[] pngBytes;
             try { pngBytes = File.ReadAllBytes(tempPngFullPath); }
-            catch (Exception e) { Debug.LogError($"[Typography] Failed to read temp PNG: {e.Message}"); Fail(); return; }
+            catch (Exception e) { Debug.LogError($"[Typography] Failed to read temp PNG: {e.Message}"); return null; }
 
             // linearColor=true — MTSDF distance fields are not sRGB.
             var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
@@ -295,8 +444,7 @@ namespace Typography.Editor.Core
             {
                 Debug.LogError("[Typography] PNG decode failed");
                 UnityEngine.Object.DestroyImmediate(tex);
-                Fail();
-                return;
+                return null;
             }
 
             Progress.Report(progressId, 0.94f, "Compressing BC7...");
@@ -307,39 +455,29 @@ namespace Typography.Editor.Core
             tex.wrapMode = TextureWrapMode.Clamp;
             tex.anisoLevel = 0;
 
-            Progress.Report(progressId, 0.96f, "Saving atlas asset...");
-            var existing = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
-            if (existing != null)
-            {
-                EditorUtility.CopySerialized(tex, existing);
-                UnityEngine.Object.DestroyImmediate(tex);
-            }
-            else
-            {
-                AssetDatabase.CreateAsset(tex, assetPath);
-            }
-
-            try { File.Delete(tempPngFullPath); } catch { }
-
-            onComplete?.Invoke(assetPath, metadata);
-            return;
-
-            void Fail() { onComplete?.Invoke(null, default); }
+            Progress.Report(progressId, 0.96f, "Atlas prepared");
+            return tex;
         }
 
         private static AtlasMetadata ParseAtlasJson(string jsonPath, List<int> usedFontIndices)
         {
             var json = File.ReadAllText(jsonPath);
             var dto = JsonUtility.FromJson<AtlasJsonDto>(json);
+            var glyphCapacity = CountGlyphs(dto, usedFontIndices);
 
             var metadata = new AtlasMetadata
             {
-                PerFontMetrics = new Dictionary<int, FontMetrics>(),
-                Glyphs = new Dictionary<(string ch, int fontIdx), GlyphMetrics>(),
+                PerFontMetrics = new Dictionary<int, FontMetrics>(usedFontIndices?.Count ?? 0),
+                Glyphs = new Dictionary<(int codepoint, int fontIdx), GlyphMetrics>(glyphCapacity),
             };
 
             if (dto?.atlas != null)
             {
+                if (!string.IsNullOrEmpty(dto.atlas.yOrigin)
+                    && !dto.atlas.yOrigin.Equals("bottom", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException(
+                        $"msdf-atlas-gen reported yOrigin='{dto.atlas.yOrigin}', expected 'bottom'.");
+
                 metadata.Width = dto.atlas.width;
                 metadata.Height = dto.atlas.height;
                 metadata.DistanceRange = dto.atlas.distanceRange;
@@ -372,6 +510,20 @@ namespace Typography.Editor.Core
             return metadata;
         }
 
+        private static int CountGlyphs(AtlasJsonDto dto, List<int> usedFontIndices)
+        {
+            if (dto?.variants is not { Length: > 0 })
+                return dto?.glyphs?.Length ?? 0;
+
+            var count = 0;
+            var variantCount = usedFontIndices == null
+                ? 0
+                : Mathf.Min(dto.variants.Length, usedFontIndices.Count);
+            for (var i = 0; i < variantCount; i++)
+                count += dto.variants[i]?.glyphs?.Length ?? 0;
+            return count;
+        }
+
         private static FontMetrics ToFontMetrics(FontMetricsDto src) => new()
         {
             LineHeight = src.lineHeight,
@@ -379,7 +531,7 @@ namespace Typography.Editor.Core
             Descender = src.descender,
         };
 
-        private static void IngestGlyphs(GlyphDto[] src, int extFontIdx, Dictionary<(string ch, int fontIdx), GlyphMetrics> dst)
+        private static void IngestGlyphs(GlyphDto[] src, int extFontIdx, Dictionary<(int codepoint, int fontIdx), GlyphMetrics> dst)
         {
             foreach (var g in src)
             {
@@ -400,7 +552,7 @@ namespace Typography.Editor.Core
                     glyph.PlaneRight = g.planeBounds.right;
                     glyph.PlaneTop = g.planeBounds.top;
                 }
-                dst[(char.ConvertFromUtf32(g.unicode), extFontIdx)] = glyph;
+                dst[(g.unicode, extFontIdx)] = glyph;
             }
         }
 

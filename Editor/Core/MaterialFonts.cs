@@ -1,125 +1,183 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using UnityEditor;
 using UnityEngine;
 
 namespace Typography.Editor.Core
 {
+    public readonly struct FontEntry
+    {
+        public readonly string Guid;
+        public readonly Font Font;
+
+        public FontEntry(string guid, Font font)
+        {
+            Guid = guid;
+            Font = font;
+        }
+    }
+
+    public sealed class FontCatalog
+    {
+        private readonly Dictionary<string, int> _indices;
+
+        public readonly string RawTag;
+        public readonly FontEntry[] Entries;
+        public readonly string[] PopupOptions;
+        public readonly int[] PopupValues;
+        public readonly string[] PopupOptionsWithMissing;
+        public readonly int[] PopupValuesWithMissing;
+
+        public int Count => Entries.Length;
+        public bool HasAnyFont { get; }
+
+        public FontCatalog(string rawTag, FontEntry[] entries)
+        {
+            RawTag = rawTag;
+            Entries = entries;
+            _indices = new Dictionary<string, int>();
+            PopupOptions = new string[entries.Length + 1];
+            PopupValues = new int[entries.Length + 1];
+            PopupOptions[0] = "(None)";
+            PopupValues[0] = -1;
+            for (var i = 0; i < entries.Length; i++)
+            {
+                if (entries[i].Font != null
+                    && !string.IsNullOrEmpty(entries[i].Guid)
+                    && !_indices.ContainsKey(entries[i].Guid))
+                    _indices.Add(entries[i].Guid, i);
+                if (entries[i].Font != null)
+                    HasAnyFont = true;
+
+                PopupOptions[i + 1] = entries[i].Font != null ? entries[i].Font.name : "(missing)";
+                PopupValues[i + 1] = i;
+            }
+
+            PopupOptionsWithMissing = new string[PopupOptions.Length + 1];
+            PopupValuesWithMissing = new int[PopupValues.Length + 1];
+            PopupOptions.CopyTo(PopupOptionsWithMissing, 0);
+            PopupValues.CopyTo(PopupValuesWithMissing, 0);
+            PopupOptionsWithMissing[^1] = "(missing)";
+            PopupValuesWithMissing[^1] = -2;
+        }
+
+        public int IndexOfGuid(string guid)
+            => !string.IsNullOrEmpty(guid) && _indices.TryGetValue(guid, out var index) ? index : -1;
+
+        public Font[] CopyFonts()
+        {
+            var fonts = new Font[Entries.Length];
+            for (var i = 0; i < Entries.Length; i++)
+                fonts[i] = Entries[i].Font;
+            return fonts;
+        }
+    }
+
     public static class MaterialFonts
     {
         private const string FontsTag = "_Typography_Fonts";
         private const string LayerGuidPrefix = "_Typography_FontGuid_";
+        private static readonly FontCatalog EmptyCatalog = new("", new FontEntry[0]);
+        private static readonly string[] LayerGuidTags = BuildLayerGuidTags();
 
-        public static List<Font> GetFonts(Material mat)
+        private sealed class CachedCatalog
         {
-            var fonts = new List<Font>();
-            if (mat == null) return fonts;
-            var raw = mat.GetTag(FontsTag, false, "");
-            if (string.IsNullOrEmpty(raw)) return fonts;
+            public FontCatalog Catalog;
+        }
 
-            var sep = raw.IndexOf(':');
-            if (sep < 0 || !int.TryParse(raw[..sep], out var count) || count <= 0) return fonts;
+        private static ConditionalWeakTable<Material, CachedCatalog> CatalogCache = new();
 
-            var parts = raw[(sep + 1)..].Split(',');
-            for (var i = 0; i < count; i++)
-            {
-                var guid = i < parts.Length ? parts[i] : "";
-                if (string.IsNullOrEmpty(guid)) { fonts.Add(null); continue; }
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                fonts.Add(string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<Font>(path));
-            }
-            return fonts;
+        static MaterialFonts()
+        {
+            EditorApplication.projectChanged += ClearCatalogCache;
+        }
+
+        private static void ClearCatalogCache()
+            => CatalogCache = new ConditionalWeakTable<Material, CachedCatalog>();
+
+        public static FontCatalog GetCatalog(Material mat)
+        {
+            if (mat == null)
+                return EmptyCatalog;
+
+            var raw = GetFontsTagRaw(mat);
+            if (CatalogCache.TryGetValue(mat, out var cached)
+                && cached.Catalog.RawTag == raw)
+                return cached.Catalog;
+
+            var catalog = ParseCatalog(raw);
+            CatalogCache.Remove(mat);
+            CatalogCache.Add(mat, new CachedCatalog { Catalog = catalog });
+            return catalog;
         }
 
         public static string GetFontsTagRaw(Material mat)
             => mat == null ? "" : mat.GetTag(FontsTag, false, "");
 
-        public static void SetFonts(Material mat, List<Font> fonts)
+        public static void SetFonts(Material mat, IList<Font> fonts)
         {
             if (mat == null) return;
             Undo.RecordObject(mat, "Change Typography Fonts");
-            var guids = fonts.Select(f =>
-                f != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(f)) : "");
+            var guids = fonts.Select(font =>
+                font != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(font)) : "");
             mat.SetOverrideTag(FontsTag, $"{fonts.Count}:{string.Join(",", guids)}");
+            CatalogCache.Remove(mat);
             EditorUtility.SetDirty(mat);
         }
 
-        public static string GetLayerFontGuid(Material mat, string layerId)
-        {
-            return mat == null ? "" : mat.GetTag(LayerGuidPrefix + layerId, false, "");
-        }
+        public static string GetLayerFontGuid(Material mat, int layerId)
+            => mat == null ? "" : mat.GetTag(GetLayerGuidTag(layerId), false, "");
 
-        // GUID is the source of truth for which font a layer uses; _FontIndex{N} is derived
-        // and rewritten whenever the fonts list mutates so shader uniforms stay in sync.
-        public static void SetLayerFont(Material mat, string layerId, Font font, List<Font> fonts)
+        public static void SetLayerFont(Material mat, int layerId, Font font)
+            => SetLayerFont(mat, GetLayerGuidTag(layerId), font);
+
+        private static void SetLayerFont(Material mat, string tagName, Font font)
         {
             if (mat == null) return;
             Undo.RecordObject(mat, "Change Layer Font");
             var guid = font != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(font)) : "";
-            mat.SetOverrideTag(LayerGuidPrefix + layerId, guid);
-            var propName = $"_FontIndex{layerId}";
-            if (mat.HasProperty(propName))
-                mat.SetInt(propName, Mathf.Max(0, IndexOfFontGuid(fonts, guid)));
+            mat.SetOverrideTag(tagName, guid);
             EditorUtility.SetDirty(mat);
         }
 
-        public static int IndexOfFontGuid(List<Font> fonts, string guid)
+        private static string[] BuildLayerGuidTags()
         {
-            if (string.IsNullOrEmpty(guid)) return -1;
-            for (var i = 0; i < fonts.Count; i++)
-            {
-                if (fonts[i] == null) continue;
-                var path = AssetDatabase.GetAssetPath(fonts[i]);
-                if (!string.IsNullOrEmpty(path) && AssetDatabase.AssetPathToGUID(path) == guid)
-                    return i;
-            }
-            return -1;
+            var tags = new string[Pipeline.LayerCount];
+            for (var i = 0; i < tags.Length; i++)
+                tags[i] = LayerGuidPrefix + i;
+            return tags;
         }
 
-        // For layers without a GUID tag, derive one from the legacy _FontIndex{N} value against the current
-        // fonts list. Lets pre-GUID materials transition transparently on first open without an explicit
-        // migration step. Idempotent — already-tagged layers are skipped.
-        public static void BackfillAllLayerGuids(Material mat, List<Font> fonts)
+        private static string GetLayerGuidTag(int layerId)
+            => layerId >= 0 && layerId < LayerGuidTags.Length
+                ? LayerGuidTags[layerId]
+                : LayerGuidPrefix + layerId;
+
+        private static FontCatalog ParseCatalog(string raw)
         {
-            if (mat == null) return;
-            var dirty = false;
-            for (var i = 0; i < Pipeline.LayerCount; i++)
+            if (string.IsNullOrEmpty(raw))
+                return new FontCatalog(raw, new FontEntry[0]);
+
+            var separator = raw.IndexOf(':');
+            if (separator < 0 || !int.TryParse(raw[..separator], out var count) || count <= 0)
+                return new FontCatalog(raw, new FontEntry[0]);
+
+            var parts = raw[(separator + 1)..].Split(',');
+            var entries = new FontEntry[count];
+            for (var i = 0; i < count; i++)
             {
-                var layerId = i.ToString();
-                var existing = mat.GetTag(LayerGuidPrefix + layerId, false, "");
-                if (!string.IsNullOrEmpty(existing)) continue;
-
-                var propName = $"_FontIndex{layerId}";
-                if (!mat.HasProperty(propName)) continue;
-                var legacyIndex = mat.GetInt(propName);
-                if (legacyIndex < 0 || legacyIndex >= fonts.Count || fonts[legacyIndex] == null) continue;
-
-                var path = AssetDatabase.GetAssetPath(fonts[legacyIndex]);
-                if (string.IsNullOrEmpty(path)) continue;
-                var guid = AssetDatabase.AssetPathToGUID(path);
-                if (string.IsNullOrEmpty(guid)) continue;
-
-                mat.SetOverrideTag(LayerGuidPrefix + layerId, guid);
-                dirty = true;
+                var guid = i < parts.Length ? parts[i] : "";
+                Font font = null;
+                if (!string.IsNullOrEmpty(guid))
+                {
+                    var path = AssetDatabase.GUIDToAssetPath(guid);
+                    if (!string.IsNullOrEmpty(path))
+                        font = AssetDatabase.LoadAssetAtPath<Font>(path);
+                }
+                entries[i] = new FontEntry(guid, font);
             }
-            if (dirty) EditorUtility.SetDirty(mat);
-        }
-
-        // Recompute every layer's _FontIndex{N} from its stored GUID against the current fonts list.
-        // Call after any mutation to the fonts list (add / remove / slot reassignment).
-        public static void ResolveAllLayerIndices(Material mat)
-        {
-            if (mat == null) return;
-            var fonts = GetFonts(mat);
-            Undo.RecordObject(mat, "Resolve Font Indices");
-            for (var i = 0; i < Pipeline.LayerCount; i++)
-            {
-                var propName = $"_FontIndex{i}";
-                if (!mat.HasProperty(propName)) continue;
-                var guid = mat.GetTag(LayerGuidPrefix + i, false, "");
-                mat.SetInt(propName, Mathf.Max(0, IndexOfFontGuid(fonts, guid)));
-            }
-            EditorUtility.SetDirty(mat);
+            return new FontCatalog(raw, entries);
         }
     }
 }

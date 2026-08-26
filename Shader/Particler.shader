@@ -4,7 +4,7 @@ Shader "GekikaraStore/dev/Particler"
     Properties
     {
         [HideInInspector] shader_is_using_thry_editor("", Float) = 0
-        [HideInInspector] shader_master_label("<b><i><color=#858585>T</color><color=#9D9D9D>y</color><color=#B5B5B5>p</color><color=#CECECE>o</color><color=#E6E6E6>g</color><color=#FFFFFF>r</color><color=#E6E6E6>a</color><color=#CECECE>p</color><color=#B5B5B5>h</color><color=#9D9D9D>y</color></i></b>", Float) = 0
+        [HideInInspector] shader_master_label("<b><i><color=#858585>P</color><color=#A2A2A2>a</color><color=#BFBFBF>r</color><color=#DCDCDC>t</color><color=#FAFAFA>i</color><color=#DCDCDC>c</color><color=#BFBFBF>l</color><color=#A2A2A2>e</color><color=#858585>r</color></i></b>", Float) = 0
         [ThryShaderOptimizerLockButton] _ShaderOptimizerEnabled ("", Int) = 0
 
         [HideInInspector] m_start_camera_setting ("Camera Settings", Float) = 0
@@ -17,7 +17,7 @@ Shader "GekikaraStore/dev/Particler"
         [HideInInspector][ToggleUI] _Use ("", Float) = 0
         [HideInInspector] m_start_particle ("Particle--{reference_property:_Use}", Float) = 0
             [Enum(Screen, 0, World, 1)] _Space ("Space", Int) = 0
-            [StylizedLargeTexture] _MainTex ("Main Tex", 2D) = "white" {}
+            [StylizedLargeTexture][NoScaleOffset] _MainTex ("Main Tex", 2D) = "white" {}
 
             [HideInInspector] m_start_emission ("Emission", Float) = 0
                 _BirthRate ("Birth Rate", Float) = 2
@@ -35,7 +35,7 @@ Shader "GekikaraStore/dev/Particler"
             [HideInInspector] m_end_producer ("Producer", Float) = 0
 
             [HideInInspector] m_start_physics ("Physics", Float) = 0
-                [AnimationMode] _Animation ("Animation", Int) = 0
+                [TypographyAnimationMode] _Animation ("Animation", Int) = 0
                 _Velocity ("Velocity", Float) = 1
                 [Vector3] _ProducerVelocity ("Producer Velocity", Vector) = (0, 0, 0, 0)
                 _Gravity ("Gravity", Float) = 1
@@ -47,13 +47,13 @@ Shader "GekikaraStore/dev/Particler"
             [HideInInspector] m_end_physics ("Physics", Float) = 0
 
             [HideInInspector] m_start_particle_appearance ("Particle", Float) = 0
-                _Size ("Size", Float) = 0.1
-                [BakedCurve] _CurveSize ("Size Curve", Int) = 0
+                [Min(0)] _Size ("Size", Float) = 0.1
+                [TypographyBakedCurve] _CurveSize ("Size Curve", Int) = 0
                 [HideInInspector] _CurveDataSize_0 ("", Vector) = (1, 0, 0, 0)
                 [HideInInspector] _CurveDataSize_1 ("", Vector) = (0, 0, 0, 0)
                 _SizeVariation ("Size Variation", Range(0, 1)) = 0
                 _Stretch ("Motion Stretch", Float) = 0
-                [Gradient] _LifeRamp ("Life Ramp (RGBA)", 2D) = "white" {}
+                [Gradient][NoScaleOffset] _LifeRamp ("Life Ramp (RGBA)", 2D) = "white" {}
                 [HDR] _Tint ("Tint", Color) = (1, 1, 1, 1)
             [HideInInspector] m_end_particle_appearance ("Particle", Float) = 0
 
@@ -231,9 +231,7 @@ Shader "GekikaraStore/dev/Particler"
 
             struct appdata_particle
             {
-                float4 vertex : POSITION;    // xyz = random seed (baked in mesh)
-                float2 uv     : TEXCOORD0;   // x = (particle_id + 0.5)/65536, y = unused
-                float2 uv2    : TEXCOORD1;   // quad corner (0,0)-(1,1)
+                uint vid : SV_VertexID;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -241,18 +239,17 @@ Shader "GekikaraStore/dev/Particler"
             {
                 float4 vertex : SV_POSITION;
                 float2 uv     : TEXCOORD0;
-                nointerpolation uint2 packed : TEXCOORD1; // y: age(f16)
+                nointerpolation uint packed : TEXCOORD1;
                 nointerpolation half  fade   : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
             #define PARTICLE_CULL_VERTEX(o) { o.vertex = float4(0,0,-1,1); o.uv = 0; o.packed = 0; return o; }
 
-            // 8 deterministic floats from a 2D seed.
-            void rand8(float2 seed, out float r0, out float r1, out float r2, out float r3,
+            void rand8(uint seed, out float r0, out float r1, out float r2, out float r3,
                        out float r4, out float r5, out float r6, out float r7)
             {
-                uint h = pcg_hash(asuint(seed.x) ^ (asuint(seed.y) * 747796405u));
+                uint h = pcg_hash(seed);
                 const float inv = 1.0 / 4294967296.0;
                 r0 = float(h) * inv;
                 h ^= h >> 17; h *= 0xed5ad4bbu;
@@ -276,7 +273,7 @@ Shader "GekikaraStore/dev/Particler"
             // sample keeps the center particle at radius 0.
             inline float approx_cbrt(float x)
             {
-                return (x < 1e-12) ? 0.0 : asfloat(asint(x) / 3 + 0x2A555556);
+                return (x < 1e-12) ? 0.0 : asfloat(asuint(x) / 3u + 0x2A555556u);
             }
 
             // Uniform direction on the unit sphere from two seeds.
@@ -298,20 +295,18 @@ Shader "GekikaraStore/dev/Particler"
             // Per-particle speed multiplier for Explosive ('random speed').
             inline float rand_speed(float r) { return lerp(0.5, 1.5, r); }
 
-            // CCPW emission. Continuous: liveCount=round(rate*life), age cycles 0..1. Burst: progress.
-            float particle_age(ParticleLayer p, int id, float t, float seed_phase, out bool alive)
+            bool particle_is_alive(ParticleLayer p, int id, out float burst_age)
             {
-                alive = true;
-                if (p.emission_mode == 0) // Continuous
+                burst_age = 0.0;
+                if (p.emission_mode == 0)
                 {
                     int live = (int)round(clamp(p.birth_rate * p.longevity, 0.0, (float)p.max_particles));
-                    alive = id < live;
-                    return frac(t / p.longevity + seed_phase);
+                    return id < live;
                 }
                 float birth = ((float)id / max((float)p.max_particles - 1.0, 1.0)) * p.spawn_spread;
                 float a = (p.emit_progress - birth) / max(1.0 - p.spawn_spread, 1e-4);
-                alive = (a >= 0.0) && (a <= 1.0);
-                return saturate(a);
+                burst_age = saturate(a);
+                return (a >= 0.0) && (a <= 1.0);
             }
 
             // Explosive (mode 0): radial omnidirectional, random per-particle speed.
@@ -360,6 +355,7 @@ Shader "GekikaraStore/dev/Particler"
                                     float3 accel, float age, float age_time, float r3, float r5, float r6)
             {
                 int m = p.animation;
+                float3 result = spawn;
 
                 [branch]
                 if (m == 4) // Twirl
@@ -367,55 +363,58 @@ Shader "GekikaraStore/dev/Particler"
                     float3 perp = normalize(tangent * (r3 * 2.0 - 1.0) + bitangent * (r5 * 2.0 - 1.0) + 1e-4);
                     float k = lerp(0.2, 4.0, saturate(p.extra));
                     float theta = p.velocity * (1.0 - exp(-k * age_time)) / k;
-                    return spawn + rotate_around_axis(perp, axis, theta) * p.velocity * age_time
+                    result = spawn + rotate_around_axis(perp, axis, theta) * p.velocity * age_time
                                  + 0.5 * accel * age_time * age_time;
                 }
-                if (m == 5) // Twirly
+                else if (m == 5) // Twirly
                 {
                     float3 perp = normalize(tangent * (r3 * 2.0 - 1.0) + bitangent * (r5 * 2.0 - 1.0) + 1e-4);
                     float omega = p.extra_angle * DEG2_RAD;
                     float radius = p.velocity * age_time + p.extra;
-                    return spawn + rotate_around_axis(perp, axis, omega * age_time) * radius
+                    result = spawn + rotate_around_axis(perp, axis, omega * age_time) * radius
                                  + 0.5 * accel * age_time * age_time;
                 }
-                if (m == 6) // Vortex
+                else if (m == 6) // Vortex
                 {
                     float3 perp = normalize(tangent * (r3 * 2.0 - 1.0) + bitangent * (r5 * 2.0 - 1.0) + 1e-4);
                     float k = lerp(0.2, 4.0, saturate(p.extra));
                     float omega = max(p.extra_angle, 1.0) * DEG2_RAD;
                     float theta = omega * (1.0 - exp(-k * age_time)) / k;
                     float radius = p.velocity * (0.3 + age_time);
-                    return spawn + axis * (p.velocity * age_time)
+                    result = spawn + axis * (p.velocity * age_time)
                                  + rotate_around_axis(perp, axis, theta) * radius;
                 }
-                if (m == 7) // Fire (positive Gravity drives upward along axis)
+                else if (m == 7) // Fire (positive Gravity drives upward along axis)
                 {
                     float height = p.velocity * age_time + 0.5 * p.gravity * age_time * age_time;
                     float3 lateral = (tangent * sin(TWO_PI * age * 1.3 + r3 * TWO_PI)
                                     + bitangent * sin(TWO_PI * age * 0.9 + r5 * TWO_PI)) * p.extra;
-                    return spawn + axis * height + lateral;
+                    result = spawn + axis * height + lateral;
                 }
-
-                float3 v0;
-                [branch]
-                if (m == 1)       v0 = cone_jet_dir(axis, tangent, bitangent, saturate(p.extra) * HALF_PI, p.extra_angle * DEG2_RAD, r3, r5) * p.velocity;
-                else if (m == 2)  v0 = cone_shell_dir(axis, tangent, bitangent, p.extra_angle * DEG2_RAD, saturate(p.extra), r3, r5) * p.velocity;
-                else if (m == 3)  v0 = unit_sphere_dir(r3, r5) * p.velocity * rand_speed(r6) * (1.0 - saturate(p.extra) * 0.8);
-                else if (m == 8)  v0 = p.producer_velocity + (float3(r3, r5, r6) - 0.5) * (p.extra * p.velocity);
-                else if (m == 9)  v0 = unit_sphere_dir(r3, r5) * p.velocity;
-                else if (m == 10) v0 = axis * p.velocity;
-                else              v0 = explosive_v0(r3, r5, r6, p.velocity);
-
-                float3 pos = spawn + ballistic_trajectory(v0, accel, p.resistance, age_time);
-
-                [branch]
-                if (m == 9 || m == 10)
+                else
                 {
-                    float freq = lerp(0.5, 3.0, saturate(p.extra));
-                    float3 np = spawn * freq + age_time * 0.6 + float3(r3, r5, r6) * 7.0;
-                    pos += fbm3d_vec3(np, 3, 0.5, 2.0) * (p.velocity * age_time);
+                    float3 v0;
+                    [branch]
+                    if (m == 1)       v0 = cone_jet_dir(axis, tangent, bitangent, saturate(p.extra) * HALF_PI, p.extra_angle * DEG2_RAD, r3, r5) * p.velocity;
+                    else if (m == 2)  v0 = cone_shell_dir(axis, tangent, bitangent, p.extra_angle * DEG2_RAD, saturate(p.extra), r3, r5) * p.velocity;
+                    else if (m == 3)  v0 = unit_sphere_dir(r3, r5) * p.velocity * rand_speed(r6) * (1.0 - saturate(p.extra) * 0.8);
+                    else if (m == 8)  v0 = p.producer_velocity + (float3(r3, r5, r6) - 0.5) * (p.extra * p.velocity);
+                    else if (m == 9)  v0 = unit_sphere_dir(r3, r5) * p.velocity;
+                    else if (m == 10) v0 = axis * p.velocity;
+                    else              v0 = explosive_v0(r3, r5, r6, p.velocity);
+
+                    float3 pos = spawn + ballistic_trajectory(v0, accel, p.resistance, age_time);
+
+                    [branch]
+                    if (m == 9 || m == 10)
+                    {
+                        float freq = lerp(0.5, 3.0, saturate(p.extra));
+                        float3 np = spawn * freq + age_time * 0.6 + float3(r3, r5, r6) * 7.0;
+                        pos += fbm3d_vec3(np, 3, 0.5, 2.0) * (p.velocity * age_time);
+                    }
+                    result = pos;
                 }
-                return pos;
+                return result;
             }
 
             v2f vert(appdata_particle v)
@@ -433,31 +432,33 @@ Shader "GekikaraStore/dev/Particler"
                 if (p.use < 0.5)
                     PARTICLE_CULL_VERTEX(o);
 
-                int particle_id = (int)(v.uv.x * 65536.0 + 0.001);
+                int particle_id = (int)(v.vid >> 2);
                 if (particle_id >= p.max_particles)
                     PARTICLE_CULL_VERTEX(o);
 
-                float3 rnd_seed = v.vertex.xyz;
-                float2 corner   = v.uv2;
+                float burst_age;
+                if (!particle_is_alive(p, particle_id, burst_age))
+                    PARTICLE_CULL_VERTEX(o);
 
-                float seed_offset = (float)p.random_seed * 0.001;
-                float2 seed = float2(rnd_seed.x * 1000.0 + seed_offset,
-                                     rnd_seed.y * 1000.0 + particle_id * 0.001 + seed_offset);
+                uint local_id = v.vid & 3u;
+                float2 corner = float2((local_id >> 1) & 1u, local_id & 1u);
+                uint seed = (uint)particle_id ^ ((uint)p.random_seed * 747796405u);
                 float r0, r1, r2, r3, r4, r5, r6, r7;
                 rand8(seed, r0, r1, r2, r3, r4, r5, r6, r7);
-                float seed_phase = frac(r4 + r0 * 0.61803);
 
-                float t = _Time.y * p.sim_speed;
-                bool alive;
-                float age = particle_age(p, particle_id, t, seed_phase, alive);
-                if (!alive)
-                    PARTICLE_CULL_VERTEX(o);
+                float age = burst_age;
+                [branch]
+                if (p.emission_mode == 0)
+                {
+                    float t = _Time.y * p.sim_speed;
+                    age = frac(t / p.longevity + frac(r4 + r0 * 0.61803));
+                }
                 float age_time = age * p.longevity;
 
                 float3 spawn = producer_sample(p.producer_position, p.radius, r0, r1, r2);
 
                 float gv_len = length(p.gravity_vector);
-                float3 accel = (gv_len > 1e-5) ? p.gravity_vector * (p.gravity / gv_len) : float3(0, 0, 0);
+                float3 accel = (gv_len > 1e-5) ? p.gravity_vector * (p.gravity / max(gv_len, 1e-5)) : float3(0, 0, 0);
 
                 float3 axis = normalize(mul(rotation_matrix(p.direction_axis * DEG2_RAD), float3(0, 1, 0)));
                 float3 tangent = normalize(cross(axis, (abs(axis.y) < 0.99) ? float3(0, 1, 0) : float3(1, 0, 0)));
@@ -467,22 +468,38 @@ Shader "GekikaraStore/dev/Particler"
                 float3 pos = animate_particle(p, spawn, axis, tangent, bitangent, accel, motion_age, motion_time, r3, r5, r6);
 
                 FourierBasis size_fb = make_fourier_basis(age);
-                float size_t = max(0.0, eval_fourier(_CurveDataSize_0, _CurveDataSize_1, size_fb)) * p.size;
+                float size_t = max(0.0, eval_fourier(_CurveDataSize_0, _CurveDataSize_1, size_fb)) * max(p.size, 0.0);
                 float2 final_size = (size_t * (1.0 + (r7 - 0.5) * 2.0 * p.size_variation)).xx;
 
-                float3 cam_pos      = _CameraPosition.xyz * CM_TO_METER_SCALE;
-                float3x3 cam_rot_inv = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
-                float tan_half_fov  = tan(_CameraFOV * DEG2_RAD * 0.5);
-                #if defined(USING_STEREO_MATRICES)
-                    float aspect = VR_SCREEN_ASPECT;
-                #else
-                    float aspect = get_screen_aspect();
-                #endif
                 bool is_screen = (p.space == 0);
-                float3 bb_right = is_screen ? cam_rot_inv._m00_m01_m02 : UNITY_MATRIX_V._m00_m01_m02;
-                float3 bb_up    = is_screen ? cam_rot_inv._m10_m11_m12 : UNITY_MATRIX_V._m10_m11_m12;
-
-                float3 world_center = is_screen ? pos : mul(unity_ObjectToWorld, float4(pos, 1.0)).xyz;
+                float3 cam_pos = 0;
+                float3x3 cam_rot_inv = IDENTITY_MATRIX3;
+                float tan_half_fov = 1.0;
+                float aspect = 1.0;
+                float3 bb_right;
+                float3 bb_up;
+                float3 world_center;
+                [branch]
+                if (is_screen)
+                {
+                    cam_pos = _CameraPosition.xyz * CM_TO_METER_SCALE;
+                    cam_rot_inv = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
+                    tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
+                    #if defined(USING_STEREO_MATRICES)
+                        aspect = VR_SCREEN_ASPECT;
+                    #else
+                        aspect = get_screen_aspect();
+                    #endif
+                    bb_right = cam_rot_inv._m00_m01_m02;
+                    bb_up = cam_rot_inv._m10_m11_m12;
+                    world_center = pos;
+                }
+                else
+                {
+                    bb_right = UNITY_MATRIX_V._m00_m01_m02;
+                    bb_up = UNITY_MATRIX_V._m10_m11_m12;
+                    world_center = mul(unity_ObjectToWorld, float4(pos, 1.0)).xyz;
+                }
                 float2 quad_size = 0.01 * final_size;
 
                 float3 q_right = bb_right;
@@ -493,7 +510,12 @@ Shader "GekikaraStore/dev/Particler"
                     float dt = max(p.longevity * 0.02, 1e-3);
                     float at0 = max(motion_time - dt, 0.0);
                     float3 pos0 = animate_particle(p, spawn, axis, tangent, bitangent, accel, at0 / p.longevity, at0, r3, r5, r6);
-                    float3 wc0 = is_screen ? pos0 : mul(unity_ObjectToWorld, float4(pos0, 1.0)).xyz;
+                    float3 wc0;
+                    [branch]
+                    if (is_screen)
+                        wc0 = pos0;
+                    else
+                        wc0 = mul(unity_ObjectToWorld, float4(pos0, 1.0)).xyz;
                     float3 vel = (world_center - wc0) / dt;
                     float2 vel2 = float2(dot(vel, bb_right), dot(vel, bb_up));
                     float speed = length(vel2);
@@ -507,23 +529,22 @@ Shader "GekikaraStore/dev/Particler"
                     }
                 }
 
-                float cull_size = max(quad_size.x, quad_size.y) * 2.0;
-                bool culled = is_screen
-                    ? frustum_cull_screen(world_center, cull_size, cam_pos, cam_rot_inv, tan_half_fov, aspect)
-                    : frustum_cull_world(world_center, cull_size);
-                if (culled)
-                    PARTICLE_CULL_VERTEX(o);
-
                 float2 corner_offset = corner * 2.0 - 1.0;
                 float3 world_pos = world_center + q_right * (corner_offset.x * quad_size.x) + q_up * (corner_offset.y * quad_size.y);
-                o.vertex = is_screen
-                    ? project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect, _VRScreenDistance)
-                    : project_world_space(world_pos);
+                [branch]
+                if (is_screen)
+                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect, _VRScreenDistance);
+                else
+                    o.vertex = project_world_space(world_pos);
                 o.uv = corner;
 
-                float3 depth_ref = is_screen ? cam_pos : _WorldSpaceCameraPos;
-                float dist = length(world_center - depth_ref);
-                o.packed = uint2(f32tof16(dist), f32tof16(age));
+                float dist;
+                [branch]
+                if (is_screen)
+                    dist = length(world_center - cam_pos);
+                else
+                    dist = length(world_center - _WorldSpaceCameraPos);
+                o.packed = (f32tof16(dist) & 0xFFFFu) | ((f32tof16(age) & 0xFFFFu) << 16);
 
                 float fade_max = max(_FadeDistance, 1.0 + EPSILON);
                 float fade_dist = distance(get_camera_position(), mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz);
@@ -535,8 +556,8 @@ Shader "GekikaraStore/dev/Particler"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
 
-                half age   = (half)f16tof32(i.packed.y & 0xFFFFu);
-                half dist  = (half)f16tof32(i.packed.x & 0xFFFFu);
+                half dist = (half)f16tof32(i.packed & 0xFFFFu);
+                half age = (half)f16tof32((i.packed >> 16) & 0xFFFFu);
 
                 half4 ramp = tex2D(_LifeRamp, float2(age, 0.5));
                 half gate_a = ramp.a * i.fade * (half)_Tint.a;

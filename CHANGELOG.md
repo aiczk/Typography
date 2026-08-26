@@ -1,5 +1,42 @@
 # Changelog
 
+## [3.2.0] - 2026-08-26
+
+TypographyとImageryの表現を拡張し、生成処理と描画の安定性を改善したアップデートです。TypographyにSkew、ImageryにShatterを追加し、Transformによって画面内の文字が消える問題や、Typewriter・Path Shapeを組み合わせたときの位置ずれを修正しました。
+
+### Breaking Changes
+
+- **Typography meshの再生成**: 文字meshの形式を変更しました。既存のTypography materialをv3.2.0のshaderへ切り替えた後、materialごとにGenを実行してください。旧meshのままでは文字が正しく表示されません
+- **Imagery / Particler meshの差し替え**: MeshFilterに、v3.2.0同梱の `Imagery_Mesh.asset` / `Particler_Mesh.asset` をそれぞれ割り当て直してください。旧meshは自動的には置き換わりません
+
+### Added
+
+- **Typography Skew**: 各text layerにSkewを追加しました。文字を左右へ傾けられ、複数行やPath Shapeと組み合わせた場合もそれぞれの表示位置を基準に変形します
+- **Imagery Shatter**: 各Image layerに、画像を破片へ分割して飛散させるShatterを追加しました。Progress / Shard Count / Stagger / Fade / Origin / Distance / Rotation / Gravity / Seedで動きを調整できます
+- **ドキュメントサイト**: セットアップ、各機能、更新手順、トラブルシューティングを [typography.aiczk.com](https://typography.aiczk.com/) に公開しました
+
+### Changed
+
+- **Gen処理の安全性を改善**: Gen中にtext・font・Repeater Countが変更された場合は古い生成結果を破棄するようにしました。生成や保存に失敗した場合は以前のatlas・mesh・material設定を復元し、Typography専用ではないRendererのmeshは置き換えません
+- **Particler meshを軽量化**: 頂点に保存していた粒子情報をshader側で生成するようにし、同梱meshのデータ量を削減しました。この変更により、同じmaterial設定とRandom Seedでも粒子の配置パターンはv3.1.0と異なります
+- **ImageryのLock最適化**: Animatorから操作されず無効になっているImage layerを、Lock時にshaderから除去できるようにしました
+- **Imageryの画像サンプリングを統一**: すべてのImage layerをBilinear + Repeatでサンプリングするようにしました。Image 0のTexture Import Settingsが他のlayerの見え方へ影響しなくなります
+- 同梱のmsdf-atlas-genをv1.4.0へ更新しました
+
+### Fixed
+
+- RendererのTransformやRoot Transformの組み合わせによって、画面内にあるWorld空間の文字が消える問題を修正しました。Typography側の粗いフラスタムカリングを廃止しています（報告・原因調査: [@anatawa12](https://github.com/anatawa12), [#2](https://github.com/aiczk/Typography/issues/2), [#3](https://github.com/aiczk/Typography/pull/3)）
+- Typewriter / Scatterで回転とScaleを組み合わせたときに文字がlayer原点へ寄る問題と、Path Shape上でWord / Line単位のエフェクトの基準位置がずれる問題
+- TypewriterのWindowモードでDirectionがRight to Left / Center Outのとき、表示中の範囲が正しく中央へ配置されない問題
+- text末尾の改行が余分な空行として扱われ、Group By = LineやPath Shapeの配置へ影響する問題
+- UTF-16サロゲートペアで表される文字が、Gen時にatlasへ正しく含まれない問題
+- Fractal Noiseを適用した半透明の文字端が明るくなりすぎる問題
+- Curveの中心に保存値との不整合による微小なずれが発生する問題。中心をcurve dataから直接求めるようにしました
+- 旧バージョンを残したままインポートした場合や、他のassetと併用した場合に、カスタムインスペクタのdrawer名が競合する問題
+- すべてのImage layerを無効にしたImagery materialをLockすると、shaderのコンパイルエラーが発生する問題
+
+---
+
 ## [3.1.0] - 2026-06-24
 
 VRでの見え方を全面的に修正し、あわせてParticleシステムを刷新したアップデートです。Screen空間のテキスト・画像・パーティクルがVRでも自然に融像する正しい立体視になり、ParticleはAnimationモードを選ぶ新しい設定体系になりました。

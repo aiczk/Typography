@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Typography.Editor.Core;
 using UnityEditor;
 using UnityEditorInternal;
@@ -6,24 +7,25 @@ using UnityEngine;
 
 namespace Typography.Editor.Drawers
 {
-    public class FontsDrawer : MaterialPropertyDrawer
+    public class TypographyFontsDrawer : MaterialPropertyDrawer
     {
         private const float ElementHeight = 20f;
         private const float HeaderHeight = 18f;
         private const float FooterHeight = 20f;
         private const float Padding = 2f;
 
-        private static readonly Dictionary<string, ReorderableListState> StateCache = new();
+        private static readonly ConditionalWeakTable<Material, ReorderableListState> StateCache = new();
 
         private class ReorderableListState
         {
             public List<Font> Fonts;
             public ReorderableList List;
             public string RawTag;
+            public GUIContent Header;
         }
 
-        public FontsDrawer() { }
-        public FontsDrawer(string unused) { }
+        public TypographyFontsDrawer() { }
+        public TypographyFontsDrawer(string unused) { }
 
         public override float GetPropertyHeight(MaterialProperty prop, string label, MaterialEditor editor)
         {
@@ -53,12 +55,10 @@ namespace Typography.Editor.Drawers
             if (editor?.target is not Material mat)
                 return null;
 
-            var key = AssetPaths.GetMaterialKey(mat);
-
-            if (!StateCache.TryGetValue(key, out var state))
+            if (!StateCache.TryGetValue(mat, out var state))
             {
                 state = CreateState(mat);
-                StateCache[key] = state;
+                StateCache.Add(mat, state);
                 return state;
             }
 
@@ -72,25 +72,32 @@ namespace Typography.Editor.Drawers
             if (raw == state.RawTag)
                 return;
 
-            state.RawTag = raw;
+            var catalog = MaterialFonts.GetCatalog(mat);
+            state.RawTag = catalog.RawTag;
             state.Fonts.Clear();
-            state.Fonts.AddRange(MaterialFonts.GetFonts(mat));
+            foreach (var entry in catalog.Entries)
+                state.Fonts.Add(entry.Font);
+            UpdateHeader(state);
         }
 
         private ReorderableListState CreateState(Material mat)
         {
-            var fonts = MaterialFonts.GetFonts(mat);
-            MaterialFonts.BackfillAllLayerGuids(mat, fonts);
+            var catalog = MaterialFonts.GetCatalog(mat);
+            var fonts = new List<Font>(catalog.Count);
+            foreach (var entry in catalog.Entries)
+                fonts.Add(entry.Font);
             var state = new ReorderableListState
             {
                 Fonts = fonts,
-                RawTag = MaterialFonts.GetFontsTagRaw(mat)
+                RawTag = catalog.RawTag,
+                Header = new GUIContent(),
             };
+            UpdateHeader(state);
 
             state.List = new ReorderableList(
                 state.Fonts,
                 typeof(Font),
-                false,
+                true,
                 true,
                 true,
                 true
@@ -102,7 +109,7 @@ namespace Typography.Editor.Drawers
 
                 drawHeaderCallback = rect =>
                 {
-                    EditorGUI.LabelField(rect, $"Fonts ({state.Fonts.Count})");
+                    EditorGUI.LabelField(rect, state.Header);
                 },
 
                 drawElementCallback = (rect, index, _, _) =>
@@ -110,17 +117,13 @@ namespace Typography.Editor.Drawers
                     rect.y += Padding;
                     rect.height = ElementHeight - Padding * 2;
 
-                    var indexRect = new Rect(rect.x, rect.y, 20f, rect.height);
-                    EditorGUI.LabelField(indexRect, $"{index}:");
-
-                    var fontRect = new Rect(rect.x + 14f, rect.y, rect.width - 15f, rect.height);
                     EditorGUI.BeginChangeCheck();
-                    var newFont = (Font)EditorGUI.ObjectField(fontRect, state.Fonts[index], typeof(Font), false);
+                    var newFont = (Font)EditorGUI.ObjectField(rect, state.Fonts[index], typeof(Font), false);
                     if (EditorGUI.EndChangeCheck())
                     {
                         state.Fonts[index] = newFont;
                         MaterialFonts.SetFonts(mat, state.Fonts);
-                        MaterialFonts.ResolveAllLayerIndices(mat);
+                        state.RawTag = MaterialFonts.GetFontsTagRaw(mat);
                     }
                 },
 
@@ -128,7 +131,8 @@ namespace Typography.Editor.Drawers
                 {
                     state.Fonts.Add(null);
                     MaterialFonts.SetFonts(mat, state.Fonts);
-                    MaterialFonts.ResolveAllLayerIndices(mat);
+                    state.RawTag = MaterialFonts.GetFontsTagRaw(mat);
+                    UpdateHeader(state);
                 },
 
                 onRemoveCallback = list =>
@@ -138,7 +142,14 @@ namespace Typography.Editor.Drawers
 
                     state.Fonts.RemoveAt(list.index);
                     MaterialFonts.SetFonts(mat, state.Fonts);
-                    MaterialFonts.ResolveAllLayerIndices(mat);
+                    state.RawTag = MaterialFonts.GetFontsTagRaw(mat);
+                    UpdateHeader(state);
+                },
+
+                onReorderCallback = _ =>
+                {
+                    MaterialFonts.SetFonts(mat, state.Fonts);
+                    state.RawTag = MaterialFonts.GetFontsTagRaw(mat);
                 },
 
                 onCanRemoveCallback = _ => state.Fonts.Count > 0
@@ -147,12 +158,7 @@ namespace Typography.Editor.Drawers
             return state;
         }
 
-        public static List<Font> GetAllFonts(Material mat)
-        {
-            var fonts = MaterialFonts.GetFonts(mat);
-            while (fonts.Count > 0 && fonts[^1] == null)
-                fonts.RemoveAt(fonts.Count - 1);
-            return fonts;
-        }
+        private static void UpdateHeader(ReorderableListState state)
+            => state.Header.text = $"Fonts ({state.Fonts.Count})";
     }
 }

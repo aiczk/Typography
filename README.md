@@ -1,82 +1,48 @@
 # Typography
 
-Render text, images, and particles on a VRChat avatar. Three shaders (`Typography` / `Imagery` / `Particler`) controlled entirely through material properties — no C# scripts, Animator drives everything.
+A shader suite for rendering and animating text, images, and particles on VRChat avatars. Its material properties can be driven by Animator, with no runtime C# scripts.
 
 [![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3+-black.svg)](https://unity.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Japanese](README-JP.md) | [Changelog](CHANGELOG.md)
+[Documentation](https://typography.aiczk.com/) | [Releases](https://github.com/aiczk/Typography/releases) | [Changelog](CHANGELOG.md)
 
-## Performance
+## Included shaders
 
-Fragment shader instruction count vs. comparable libraries (Unity compiled shader stats, d3d11):
+| Shader | Purpose |
+| --- | --- |
+| **Typography** | Renders and animates up to 32 layers of text using generated font atlases and meshes. |
+| **Imagery** | Renders and animates up to 32 image layers. |
+| **Particler** | Renders GPU particles with controls modeled after After Effects CC Particle World. |
 
-|                | Math | Texture | Branch |
-|----------------|-----:|--------:|-------:|
-| **Typography** | **920** | **3** | **31** |
-| SSVFX          | 3,702 | 102 | 201 |
-| TexSvfx        | 5,585 | 210 | 255 |
+## Requirements
 
-Average frame cost:
+- Unity 2022.3 LTS or later
+- Built-in Render Pipeline (URP and HDRP are not supported)
+- [Thry Editor](https://github.com/Thryrallo/ThryEditor)
+- PC and PC VR; Quest standalone is not supported
 
-|                | Avg          | Ratio  |
-|----------------|-------------:|-------:|
-| **Typography** | **0.471 ms** | **1x** |
-| SSVFX          | 0.851 ms     | 1.8x   |
-| TexSvfx        | 6.094 ms     | 13.0x  |
-
-Numbers are for the text shader. Imagery and Particler render in separate draw calls.
+Generating Typography font atlases and meshes requires the Unity Editor on Windows. Generated materials can be displayed without running the generator.
 
 ## Installation
 
-Requires Unity 2022.3 LTS+, Built-in Render Pipeline, and [Thry Editor](https://github.com/Thryrallo/ThryEditor).
+1. Install [Thry Editor](https://github.com/Thryrallo/ThryEditor).
+2. Download the latest unitypackage from [Releases](https://github.com/aiczk/Typography/releases) and import it into your Unity project.
+3. Duplicate the sample material you want to use from `Prefab/`:
+   - `GekikaraStore_Typography.mat`
+   - `GekikaraStore_Imagery.mat`
+   - `GekikaraStore_Particler.mat`
 
-1. Import Thry Editor
-2. Import the Typography unitypackage
-3. Three sample materials appear under `Prefab/`:
-   - `GekikaraStore_Typography.mat` (text)
-   - `GekikaraStore_Imagery.mat` (image)
-   - `GekikaraStore_Particler.mat` (particle)
+## Getting started
 
-## Quick start
+Use a dedicated GameObject with a `MeshFilter` and `MeshRenderer` for each material.
 
-1. Duplicate `Prefab/GekikaraStore_Typography.mat` into your project and rename
-2. Assign it to a GameObject with `MeshFilter` + `MeshRenderer`
-3. Open the material inspector, add a Font asset under **Fonts**
-4. Open **Layer 0**, toggle **Use** on, type into **Text**
-5. Click **Gen** — the atlas and mesh generate and assign automatically
-6. Tweak effects (Typewriter, Outline, Fractal Noise, etc.)
+- **Typography:** Add a font to **Fonts**, enter text in a layer, click **Gen**, and enable the layer.
+- **Imagery:** Assign `Imagery_Mesh.asset`, select an image, and enable the layer.
+- **Particler:** Assign `Particler_Mesh.asset`, then enable and adjust its Emission, Producer, Physics, and Particle groups.
 
-Image and Particle work the same way — no Gen needed, they use the static meshes shipped with the package.
-
-## Effects
-
-Per layer (32 per material):
-
-- **Typewriter** — reveal characters sequentially or through a sliding window. Direction (LTR / RTL / Center Out), Group By (Character / Word / Line). In and Out phases each carry separate progress and transform offsets
-- **Centering** — keeps the visible portion centered while Typewriter is mid-animation
-- **Spacing** — letter spacing with Center / Left / Right anchor
-- **Scatter** — random or directional per-character displacement
-- **Repeater** — duplicate the layer 1–16 times with per-copy transform offsets
-- **Curve Path** — drive per-character X/Y/Z position with AnimationCurves
-- **Path Shape** — bend the text along Circle or Rectangle paths
-- **Shake** — random per-frame jitter
-- **Outline** — Outline (filled) or Stroke (outline only) mode with rounded corner option
-- **Fractal Noise** — color modulation through 6 noise types (Simplex / Flow / FBM / Turbulence / Ridged / Marble)
-
-## Limits
-
-- 255 characters per text layer (split longer text across multiple layers)
-- Material must be saved as an asset before pressing Gen
-- Adding or removing fonts requires re-Gen
-- Repeater count is animatable up to the baked maximum — set the max higher than the largest runtime value you intend to use
-- Built-in RP only (URP / HDRP not supported)
-- PC and PC VR (Index, Vive, Quest-Link, etc.) — Quest standalone is not a target
+See the [documentation](https://typography.aiczk.com/) for setup, animation, effects, updates, and troubleshooting.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-Dependencies:
-- [Thry Editor](https://github.com/Thryrallo/ThryEditor)
-- [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen) (vendored)
+Typography's original code is licensed under the [MIT License](LICENSE). Notices for bundled third-party components are provided in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).

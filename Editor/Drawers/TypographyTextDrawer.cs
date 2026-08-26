@@ -1,26 +1,26 @@
-using System.Collections.Generic;
 using Typography.Editor.Core;
 using UnityEditor;
 using UnityEngine;
 
 namespace Typography.Editor.Drawers
 {
-    public class TextDrawer : MaterialPropertyDrawer
+    public class TypographyTextDrawer : MaterialPropertyDrawer
     {
         private const string TagPrefix = "_Typography_Text_";
         private const int MinTextLines = 1;
         private const int MaxTextLines = 5;
+        private static readonly string[] TextTags = BuildTextTags();
 
         private static float RowHeight => EditorGUIUtility.singleLineHeight;
         private const float ButtonWidth = 50f;
 
-        public TextDrawer() { }
-        public TextDrawer(string unused) { }
+        public TypographyTextDrawer() { }
+        public TypographyTextDrawer(string unused) { }
 
         public override void OnGUI(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
         {
             var mat = (Material)prop.targets[0];
-            var id = GetIdFromPropertyName(prop.name);
+            var id = GetLayerIndexFromPropertyName(prop.name);
             DrawTextMode(position, mat, id, label);
         }
 
@@ -28,15 +28,15 @@ namespace Typography.Editor.Drawers
         {
             if (prop.targets.Length == 0 || prop.targets[0] is not Material mat)
                 return RowHeight * 2 + 2f;
-            var id = GetIdFromPropertyName(prop.name);
+            var id = GetLayerIndexFromPropertyName(prop.name);
             var text = GetText(mat, id);
             return RowHeight * GetVisibleLineCount(text) + RowHeight + 4f;
         }
 
-        private void DrawTextMode(Rect position, Material mat, string id, GUIContent label)
+        private void DrawTextMode(Rect position, Material mat, int id, GUIContent label)
         {
             var text = GetText(mat, id);
-            var fonts = FontsDrawer.GetAllFonts(mat);
+            var fonts = MaterialFonts.GetCatalog(mat);
             var busy = Pipeline.IsGenerating(mat);
 
             var textAreaHeight = RowHeight * GetVisibleLineCount(text);
@@ -55,10 +55,10 @@ namespace Typography.Editor.Drawers
                     SaveText(mat, id, newText);
             }
 
-            using (new EditorGUI.DisabledScope(fonts.Count == 0 || busy))
+            using (new EditorGUI.DisabledScope(!fonts.HasAnyFont || busy))
             {
                 if (GUI.Button(buttonRect, "Gen"))
-                    Pipeline.Generate(mat, fonts);
+                    Pipeline.Generate(mat);
             }
 
             var fontRect = new Rect(position.x, position.y + textAreaHeight + 2f, position.width, RowHeight);
@@ -74,95 +74,65 @@ namespace Typography.Editor.Drawers
             return Mathf.Clamp(lines, MinTextLines, MaxTextLines);
         }
 
-        private void DrawFontPopup(Rect position, Material mat, string id, List<Font> fonts)
+        private void DrawFontPopup(Rect position, Material mat, int id, FontCatalog fonts)
         {
-            var fontPropName = $"_FontIndex{id}";
-            if (!mat.HasProperty(fontPropName)) return;
-
             var currentGuid = MaterialFonts.GetLayerFontGuid(mat, id);
-            var currentIndex = MaterialFonts.IndexOfFontGuid(fonts, currentGuid);
+            var currentIndex = fonts.IndexOfGuid(currentGuid);
             var hasUnresolved = currentIndex < 0 && !string.IsNullOrEmpty(currentGuid);
+            var options = hasUnresolved ? fonts.PopupOptionsWithMissing : fonts.PopupOptions;
+            var values = hasUnresolved ? fonts.PopupValuesWithMissing : fonts.PopupValues;
 
-            var slotCount = fonts.Count == 0 ? 1 : fonts.Count;
-            var optionCount = slotCount + (hasUnresolved ? 1 : 0);
-            var options = new string[optionCount];
-            var values = new int[optionCount];
-
-            if (fonts.Count == 0)
-            {
-                options[0] = "(None)";
-                values[0] = -1;
-            }
-            else
-            {
-                for (var i = 0; i < fonts.Count; i++)
-                {
-                    options[i] = fonts[i] != null ? fonts[i].name : "(None)";
-                    values[i] = i;
-                }
-            }
-
-            if (hasUnresolved)
-            {
-                options[^1] = "(missing)";
-                values[^1] = -1;
-            }
-
-            var popupValue = currentIndex >= 0 ? currentIndex : -1;
+            var popupValue = currentIndex >= 0 ? currentIndex : hasUnresolved ? -2 : -1;
 
             EditorGUI.BeginChangeCheck();
             var newValue = EditorGUI.IntPopup(position, "Font", popupValue, options, values);
             if (!EditorGUI.EndChangeCheck()) return;
+            if (newValue == -1)
+            {
+                MaterialFonts.SetLayerFont(mat, id, null);
+                return;
+            }
             if (newValue < 0 || newValue >= fonts.Count) return;
 
-            MaterialFonts.SetLayerFont(mat, id, fonts[newValue], fonts);
+            MaterialFonts.SetLayerFont(mat, id, fonts.Entries[newValue].Font);
         }
 
         // Drawer must be applied to slot-suffixed properties; non-suffixed names fall back to slot 0 with a warning.
-        public static string GetIdFromPropertyName(string propName)
+        public static int GetLayerIndexFromPropertyName(string propName)
         {
             var i = propName.Length - 1;
-            while (i >= 0 && char.IsDigit(propName[i])) i--;
+            while (i >= 0 && propName[i] >= '0' && propName[i] <= '9') i--;
             if (i < propName.Length - 1)
-                return propName[(i + 1)..];
+            {
+                var value = 0;
+                for (var n = i + 1; n < propName.Length; n++)
+                    value = value * 10 + propName[n] - '0';
+                return value;
+            }
 
             Debug.LogWarning($"[Typography] Property '{propName}' has no numeric suffix; defaulting to slot 0. Was the drawer applied to the wrong property?");
-            return "0";
+            return 0;
         }
 
-        public static string GetText(Material mat, string id) => mat.GetTag(TagPrefix + id, false, "");
+        public static string GetText(Material mat, int id) => mat.GetTag(GetTextTag(id), false, "");
 
-        private static void SaveText(Material mat, string id, string text)
+        private static void SaveText(Material mat, int id, string text)
         {
             Undo.RecordObject(mat, "Change Text");
-            mat.SetOverrideTag(TagPrefix + id, text);
+            mat.SetOverrideTag(GetTextTag(id), text);
             EditorUtility.SetDirty(mat);
         }
 
-        public static List<string> GetAllTexts(Material mat)
+        private static string[] BuildTextTags()
         {
-            var texts = new List<string>();
-            var lastNonEmpty = -1;
-
-            for (var i = 0; i < Pipeline.LayerCount; i++)
-                if (!string.IsNullOrEmpty(GetText(mat, i.ToString())))
-                    lastNonEmpty = i;
-
-            for (var i = 0; i <= lastNonEmpty; i++)
-                texts.Add(GetText(mat, i.ToString()) ?? "");
-
-            return texts;
+            var tags = new string[Pipeline.LayerCount];
+            for (var i = 0; i < tags.Length; i++)
+                tags[i] = TagPrefix + i;
+            return tags;
         }
 
-        public static List<int> GetAllFontIndices(Material mat, int textCount)
-        {
-            var indices = new List<int>();
-            for (var i = 0; i < textCount; i++)
-            {
-                var propName = $"_FontIndex{i}";
-                indices.Add(mat.HasProperty(propName) ? mat.GetInt(propName) : 0);
-            }
-            return indices;
-        }
+        private static string GetTextTag(int id)
+            => id >= 0 && id < TextTags.Length ? TextTags[id] : TagPrefix + id;
+
     }
 }

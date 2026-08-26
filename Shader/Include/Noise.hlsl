@@ -1,6 +1,10 @@
 #ifndef TYPOGRAPHY_NOISE_INCLUDED
 #define TYPOGRAPHY_NOISE_INCLUDED
 
+// Portions of this file are based on PCG hash, Hash without Sine, and
+// simplex-noise implementations distributed under the MIT License.
+// See THIRD-PARTY-LICENSES.md for source links, copyright notices, and terms.
+
 // PCG Hash (Jarzynski & Olano, JCGT 2020)
 // Best balance of quality and performance for GPU rendering
 // ~3-4 cycles, passes PractRand statistical tests

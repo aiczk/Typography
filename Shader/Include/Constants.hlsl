@@ -19,22 +19,15 @@
 #define INV_LN2         1.4426950408889634
 
 // Half of standard gravity (m/s^2 / 2) - used in `pos = v0*t + 0.5*g*t^2`
-#define HALF_GRAVITY    4.905
 
 #define VR_SCREEN_ASPECT    (16.0 / 9.0)
 #define VR_REFERENCE_IPD    0.063
 // tan(30°): 60°-tall fixed virtual screen = desktop default-FOV framing 1:1. _CameraFOV is the single zoom knob.
 #define VR_SCREEN_HALF_TAN  0.5773503
 
-#define ATLAS_TEXTURE_SIZE      4096.0
 
 #define TEXT_GLYPH_SCALE        0.1
 #define CM_TO_METER_SCALE       0.01
-// Repeater copy count cap. Mirrors MeshBaker.RepeaterRange.
-// TEXCOORD3.x is baked as (repeater_idx + 0.5) / TEXT_REPEATER_RANGE so the shader
-// can decode without re-deriving R from the layer uniform.
-#define TEXT_REPEATER_RANGE       16.0
-
 // Per-vertex line / word index ranges. Mirrors MeshBaker.LineIdxRange / WordIdxRange.
 // NORMAL.xy bakes (line_idx + 0.5) / TEXT_LINE_IDX_RANGE and
 // (word_idx + 0.5) / TEXT_WORD_IDX_RANGE; the +0.001 in the decode rounds to int.
@@ -44,7 +37,6 @@
 #define PIVOT_SCALE_TEXT        TEXT_GLYPH_SCALE
 #define PIVOT_SCALE_IMAGE       0.1
 
-#define MARGIN_BASE_TEXT        (TEXT_GLYPH_SCALE * 0.5)
 #define MARGIN_BASE_IMAGE       (PIVOT_SCALE_IMAGE * 0.5)
 
 // Image quad half-extent in local space (10cm wide quad before scale/transform)
@@ -70,10 +62,10 @@
 #define TYPEWRITER_DIR_RTL          1
 #define TYPEWRITER_DIR_CENTER_OUT   2
 
-// Group By: which unit advances per progress step (analogous to Shake group_by).
-#define TYPEWRITER_GROUP_CHAR   0
-#define TYPEWRITER_GROUP_WORD   1
-#define TYPEWRITER_GROUP_LINE   2
+// Shared text group selectors.
+#define TEXT_GROUP_CHAR   0
+#define TEXT_GROUP_WORD   1
+#define TEXT_GROUP_LINE   2
 
 #define NOISE_MODE_SIMPLEX    0
 #define NOISE_MODE_FLOW       1
@@ -84,28 +76,30 @@
 
 // packed_info bit layout (VS→FS):
 //   bit 0:    outline_mode
-//   bit 1:    world_space
-//   bits 2-4: noise_mode
-//   bits 5-7: blend_mode
-//   bits 8-31: reserved
+//   bits 1-3: noise_mode
+//   bits 4-6: blend_mode
+//   bits 7-9: noise_octaves
+//   bits 10-25: opacity_mult (Float16)
+//   bits 26-31: reserved
 #define PACK_OUTLINE_MODE(x)    ((x) & 0x1u)
-#define PACK_WORLD_SPACE(x)     (((x) & 0x1u) << 1)
-#define PACK_NOISE_MODE(x)      (((x) & 0x7u) << 2)
-#define PACK_BLEND_MODE(x)      (((x) & 0x7u) << 5)
+#define PACK_NOISE_MODE(x)      (((x) & 0x7u) << 1)
+#define PACK_BLEND_MODE(x)      (((x) & 0x7u) << 4)
+#define PACK_NOISE_OCTAVES(x)   (((uint)(x) & 0x7u) << 7)
+#define PACK_OPACITY(x)         ((f32tof16(x) & 0xFFFFu) << 10)
 
 #define UNPACK_OUTLINE_MODE(p)  ((p) & 0x1u)
-#define UNPACK_WORLD_SPACE(p)   (((p) >> 1) & 0x1u)
-#define UNPACK_NOISE_MODE(p)    (((p) >> 2) & 0x7u)
-#define UNPACK_BLEND_MODE(p)    (((p) >> 5) & 0x7u)
+#define UNPACK_NOISE_MODE(p)    (((p) >> 1) & 0x7u)
+#define UNPACK_BLEND_MODE(p)    (((p) >> 4) & 0x7u)
+#define UNPACK_NOISE_OCTAVES(p) (((p) >> 7) & 0x7u)
+#define UNPACK_OPACITY(p)       f16tof32(((p) >> 10) & 0xFFFFu)
 
-// SM5.0 provides 16 TEXCOORD slots; text_v2f currently uses TEXCOORD0-5 (10 free).
+// SM5.0 provides 16 TEXCOORD slots; text_v2f currently uses TEXCOORD0-4 (11 free).
 //   TEXCOORD0: glyph_uv (float2, interpolated)
 //   TEXCOORD1: char_packed   (uint3 — packed_info, color.rg, color.ba)
 //   TEXCOORD2: outline_packed (uint3 — width/round, color.rg, color.ba)
-//   TEXCOORD3: noise_packed   (uint4 — params + color)
-//   TEXCOORD4: anim_packed    (uint — pack_f16x2(opacity, _))
-//   TEXCOORD5: grabPos        (float4 GrabPass UV for blend modes)
+//   TEXCOORD3: noise_packed   (uint4 — params + color; .w upper 16 bits free)
+//   TEXCOORD4: grabPos        (float4 GrabPass UV for blend modes)
 // Compression: pack_f16x2 (2 floats per uint), effect params + color combined,
-// 4 bit-fields packed into 8 bits inside packed_info.
+// discrete fields and Float16 opacity packed inside packed_info.
 
 #endif // TYPOGRAPHY_CONSTANTS_INCLUDED

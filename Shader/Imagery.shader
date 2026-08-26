@@ -4,7 +4,8 @@ Shader "GekikaraStore/dev/Imagery"
     Properties
     {
         [HideInInspector] shader_is_using_thry_editor("", Float) = 0
-        [HideInInspector] shader_master_label("<b><i><color=#858585>T</color><color=#9D9D9D>y</color><color=#B5B5B5>p</color><color=#CECECE>o</color><color=#E6E6E6>g</color><color=#FFFFFF>r</color><color=#E6E6E6>a</color><color=#CECECE>p</color><color=#B5B5B5>h</color><color=#9D9D9D>y</color></i></b>", Float) = 0
+        [HideInInspector] shader_master_label("<b><i><color=#858585>I</color><color=#ACACAC>m</color><color=#D3D3D3>a</color><color=#FAFAFA>g</color><color=#D3D3D3>e</color><color=#ACACAC>r</color><color=#858585>y</color></i></b>", Float) = 0
+        [HideInInspector] GeometryShader_Enabled ("", Float) = 1
         [ThryShaderOptimizerLockButton] _ShaderOptimizerEnabled ("", Int) = 0
 
         [HideInInspector] m_start_camera_setting ("Camera Settings", Float) = 0
@@ -42,7 +43,9 @@ Shader "GekikaraStore/dev/Imagery"
                         [HideInInspector] m_end_root4 ("Root 5", Float) = 0
         [HideInInspector] m_end_root_setting ("Root Transforms", Float) = 0
 
-        [HideInInspector][Toggle] _ImageUse0 ("", Float) = 0
+        // <<< AUTOGEN_IMAGE_LAYERS_BEGIN >>>
+        //ifex isNotAnimated(_ImageUse0) && _ImageUse0 == 0
+        [HideInInspector][ToggleUI] _ImageUse0 ("", Float) = 0
         [HideInInspector] m_start_image_pass0 (" --{reference_property:_ImageUse0}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace0 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex0 ("Root", Int) = 0
@@ -62,10 +65,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold0 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering0 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey0 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter0 ("Shatter", Float) = 0
+                _ImageShatterProgress0 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount0 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger0 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade0 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin0 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance0 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation0 ("Rotation", Float) = 360
+                _ImageShatterGravity0 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed0 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter0 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass0 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel0 ("Image 0", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel0 ("Image 0", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse1 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse1) && _ImageUse1 == 0
+        [HideInInspector][ToggleUI] _ImageUse1 ("", Float) = 0
         [HideInInspector] m_start_image_pass1 (" --{reference_property:_ImageUse1}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace1 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex1 ("Root", Int) = 0
@@ -85,10 +101,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold1 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering1 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey1 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter1 ("Shatter", Float) = 0
+                _ImageShatterProgress1 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount1 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger1 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade1 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin1 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance1 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation1 ("Rotation", Float) = 360
+                _ImageShatterGravity1 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed1 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter1 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass1 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel1 ("Image 1", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel1 ("Image 1", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse2 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse2) && _ImageUse2 == 0
+        [HideInInspector][ToggleUI] _ImageUse2 ("", Float) = 0
         [HideInInspector] m_start_image_pass2 (" --{reference_property:_ImageUse2}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace2 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex2 ("Root", Int) = 0
@@ -108,10 +137,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold2 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering2 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey2 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter2 ("Shatter", Float) = 0
+                _ImageShatterProgress2 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount2 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger2 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade2 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin2 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance2 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation2 ("Rotation", Float) = 360
+                _ImageShatterGravity2 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed2 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter2 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass2 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel2 ("Image 2", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel2 ("Image 2", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse3 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse3) && _ImageUse3 == 0
+        [HideInInspector][ToggleUI] _ImageUse3 ("", Float) = 0
         [HideInInspector] m_start_image_pass3 (" --{reference_property:_ImageUse3}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace3 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex3 ("Root", Int) = 0
@@ -131,10 +173,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold3 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering3 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey3 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter3 ("Shatter", Float) = 0
+                _ImageShatterProgress3 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount3 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger3 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade3 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin3 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance3 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation3 ("Rotation", Float) = 360
+                _ImageShatterGravity3 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed3 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter3 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass3 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel3 ("Image 3", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel3 ("Image 3", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse4 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse4) && _ImageUse4 == 0
+        [HideInInspector][ToggleUI] _ImageUse4 ("", Float) = 0
         [HideInInspector] m_start_image_pass4 (" --{reference_property:_ImageUse4}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace4 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex4 ("Root", Int) = 0
@@ -154,10 +209,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold4 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering4 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey4 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter4 ("Shatter", Float) = 0
+                _ImageShatterProgress4 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount4 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger4 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade4 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin4 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance4 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation4 ("Rotation", Float) = 360
+                _ImageShatterGravity4 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed4 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter4 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass4 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel4 ("Image 4", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel4 ("Image 4", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse5 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse5) && _ImageUse5 == 0
+        [HideInInspector][ToggleUI] _ImageUse5 ("", Float) = 0
         [HideInInspector] m_start_image_pass5 (" --{reference_property:_ImageUse5}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace5 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex5 ("Root", Int) = 0
@@ -177,10 +245,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold5 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering5 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey5 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter5 ("Shatter", Float) = 0
+                _ImageShatterProgress5 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount5 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger5 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade5 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin5 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance5 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation5 ("Rotation", Float) = 360
+                _ImageShatterGravity5 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed5 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter5 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass5 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel5 ("Image 5", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel5 ("Image 5", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse6 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse6) && _ImageUse6 == 0
+        [HideInInspector][ToggleUI] _ImageUse6 ("", Float) = 0
         [HideInInspector] m_start_image_pass6 (" --{reference_property:_ImageUse6}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace6 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex6 ("Root", Int) = 0
@@ -200,10 +281,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold6 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering6 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey6 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter6 ("Shatter", Float) = 0
+                _ImageShatterProgress6 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount6 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger6 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade6 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin6 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance6 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation6 ("Rotation", Float) = 360
+                _ImageShatterGravity6 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed6 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter6 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass6 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel6 ("Image 6", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel6 ("Image 6", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse7 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse7) && _ImageUse7 == 0
+        [HideInInspector][ToggleUI] _ImageUse7 ("", Float) = 0
         [HideInInspector] m_start_image_pass7 (" --{reference_property:_ImageUse7}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace7 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex7 ("Root", Int) = 0
@@ -223,10 +317,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold7 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering7 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey7 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter7 ("Shatter", Float) = 0
+                _ImageShatterProgress7 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount7 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger7 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade7 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin7 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance7 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation7 ("Rotation", Float) = 360
+                _ImageShatterGravity7 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed7 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter7 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass7 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel7 ("Image 7", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel7 ("Image 7", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse8 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse8) && _ImageUse8 == 0
+        [HideInInspector][ToggleUI] _ImageUse8 ("", Float) = 0
         [HideInInspector] m_start_image_pass8 (" --{reference_property:_ImageUse8}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace8 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex8 ("Root", Int) = 0
@@ -246,10 +353,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold8 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering8 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey8 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter8 ("Shatter", Float) = 0
+                _ImageShatterProgress8 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount8 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger8 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade8 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin8 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance8 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation8 ("Rotation", Float) = 360
+                _ImageShatterGravity8 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed8 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter8 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass8 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel8 ("Image 8", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel8 ("Image 8", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse9 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse9) && _ImageUse9 == 0
+        [HideInInspector][ToggleUI] _ImageUse9 ("", Float) = 0
         [HideInInspector] m_start_image_pass9 (" --{reference_property:_ImageUse9}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace9 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex9 ("Root", Int) = 0
@@ -269,10 +389,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold9 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering9 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey9 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter9 ("Shatter", Float) = 0
+                _ImageShatterProgress9 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount9 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger9 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade9 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin9 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance9 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation9 ("Rotation", Float) = 360
+                _ImageShatterGravity9 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed9 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter9 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass9 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel9 ("Image 9", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel9 ("Image 9", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse10 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse10) && _ImageUse10 == 0
+        [HideInInspector][ToggleUI] _ImageUse10 ("", Float) = 0
         [HideInInspector] m_start_image_pass10 (" --{reference_property:_ImageUse10}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace10 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex10 ("Root", Int) = 0
@@ -292,10 +425,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold10 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering10 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey10 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter10 ("Shatter", Float) = 0
+                _ImageShatterProgress10 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount10 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger10 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade10 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin10 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance10 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation10 ("Rotation", Float) = 360
+                _ImageShatterGravity10 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed10 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter10 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass10 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel10 ("Image 10", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel10 ("Image 10", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse11 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse11) && _ImageUse11 == 0
+        [HideInInspector][ToggleUI] _ImageUse11 ("", Float) = 0
         [HideInInspector] m_start_image_pass11 (" --{reference_property:_ImageUse11}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace11 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex11 ("Root", Int) = 0
@@ -315,10 +461,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold11 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering11 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey11 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter11 ("Shatter", Float) = 0
+                _ImageShatterProgress11 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount11 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger11 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade11 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin11 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance11 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation11 ("Rotation", Float) = 360
+                _ImageShatterGravity11 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed11 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter11 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass11 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel11 ("Image 11", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel11 ("Image 11", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse12 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse12) && _ImageUse12 == 0
+        [HideInInspector][ToggleUI] _ImageUse12 ("", Float) = 0
         [HideInInspector] m_start_image_pass12 (" --{reference_property:_ImageUse12}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace12 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex12 ("Root", Int) = 0
@@ -338,10 +497,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold12 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering12 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey12 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter12 ("Shatter", Float) = 0
+                _ImageShatterProgress12 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount12 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger12 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade12 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin12 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance12 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation12 ("Rotation", Float) = 360
+                _ImageShatterGravity12 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed12 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter12 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass12 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel12 ("Image 12", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel12 ("Image 12", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse13 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse13) && _ImageUse13 == 0
+        [HideInInspector][ToggleUI] _ImageUse13 ("", Float) = 0
         [HideInInspector] m_start_image_pass13 (" --{reference_property:_ImageUse13}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace13 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex13 ("Root", Int) = 0
@@ -361,10 +533,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold13 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering13 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey13 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter13 ("Shatter", Float) = 0
+                _ImageShatterProgress13 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount13 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger13 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade13 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin13 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance13 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation13 ("Rotation", Float) = 360
+                _ImageShatterGravity13 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed13 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter13 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass13 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel13 ("Image 13", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel13 ("Image 13", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse14 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse14) && _ImageUse14 == 0
+        [HideInInspector][ToggleUI] _ImageUse14 ("", Float) = 0
         [HideInInspector] m_start_image_pass14 (" --{reference_property:_ImageUse14}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace14 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex14 ("Root", Int) = 0
@@ -384,10 +569,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold14 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering14 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey14 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter14 ("Shatter", Float) = 0
+                _ImageShatterProgress14 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount14 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger14 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade14 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin14 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance14 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation14 ("Rotation", Float) = 360
+                _ImageShatterGravity14 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed14 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter14 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass14 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel14 ("Image 14", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel14 ("Image 14", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse15 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse15) && _ImageUse15 == 0
+        [HideInInspector][ToggleUI] _ImageUse15 ("", Float) = 0
         [HideInInspector] m_start_image_pass15 (" --{reference_property:_ImageUse15}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace15 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex15 ("Root", Int) = 0
@@ -407,10 +605,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold15 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering15 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey15 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter15 ("Shatter", Float) = 0
+                _ImageShatterProgress15 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount15 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger15 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade15 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin15 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance15 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation15 ("Rotation", Float) = 360
+                _ImageShatterGravity15 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed15 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter15 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass15 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel15 ("Image 15", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel15 ("Image 15", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse16 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse16) && _ImageUse16 == 0
+        [HideInInspector][ToggleUI] _ImageUse16 ("", Float) = 0
         [HideInInspector] m_start_image_pass16 (" --{reference_property:_ImageUse16}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace16 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex16 ("Root", Int) = 0
@@ -430,10 +641,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold16 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering16 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey16 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter16 ("Shatter", Float) = 0
+                _ImageShatterProgress16 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount16 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger16 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade16 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin16 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance16 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation16 ("Rotation", Float) = 360
+                _ImageShatterGravity16 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed16 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter16 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass16 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel16 ("Image 16", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel16 ("Image 16", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse17 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse17) && _ImageUse17 == 0
+        [HideInInspector][ToggleUI] _ImageUse17 ("", Float) = 0
         [HideInInspector] m_start_image_pass17 (" --{reference_property:_ImageUse17}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace17 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex17 ("Root", Int) = 0
@@ -453,10 +677,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold17 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering17 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey17 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter17 ("Shatter", Float) = 0
+                _ImageShatterProgress17 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount17 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger17 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade17 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin17 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance17 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation17 ("Rotation", Float) = 360
+                _ImageShatterGravity17 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed17 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter17 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass17 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel17 ("Image 17", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel17 ("Image 17", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse18 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse18) && _ImageUse18 == 0
+        [HideInInspector][ToggleUI] _ImageUse18 ("", Float) = 0
         [HideInInspector] m_start_image_pass18 (" --{reference_property:_ImageUse18}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace18 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex18 ("Root", Int) = 0
@@ -476,10 +713,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold18 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering18 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey18 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter18 ("Shatter", Float) = 0
+                _ImageShatterProgress18 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount18 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger18 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade18 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin18 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance18 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation18 ("Rotation", Float) = 360
+                _ImageShatterGravity18 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed18 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter18 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass18 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel18 ("Image 18", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel18 ("Image 18", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse19 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse19) && _ImageUse19 == 0
+        [HideInInspector][ToggleUI] _ImageUse19 ("", Float) = 0
         [HideInInspector] m_start_image_pass19 (" --{reference_property:_ImageUse19}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace19 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex19 ("Root", Int) = 0
@@ -499,10 +749,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold19 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering19 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey19 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter19 ("Shatter", Float) = 0
+                _ImageShatterProgress19 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount19 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger19 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade19 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin19 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance19 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation19 ("Rotation", Float) = 360
+                _ImageShatterGravity19 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed19 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter19 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass19 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel19 ("Image 19", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel19 ("Image 19", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse20 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse20) && _ImageUse20 == 0
+        [HideInInspector][ToggleUI] _ImageUse20 ("", Float) = 0
         [HideInInspector] m_start_image_pass20 (" --{reference_property:_ImageUse20}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace20 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex20 ("Root", Int) = 0
@@ -522,10 +785,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold20 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering20 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey20 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter20 ("Shatter", Float) = 0
+                _ImageShatterProgress20 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount20 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger20 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade20 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin20 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance20 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation20 ("Rotation", Float) = 360
+                _ImageShatterGravity20 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed20 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter20 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass20 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel20 ("Image 20", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel20 ("Image 20", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse21 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse21) && _ImageUse21 == 0
+        [HideInInspector][ToggleUI] _ImageUse21 ("", Float) = 0
         [HideInInspector] m_start_image_pass21 (" --{reference_property:_ImageUse21}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace21 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex21 ("Root", Int) = 0
@@ -545,10 +821,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold21 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering21 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey21 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter21 ("Shatter", Float) = 0
+                _ImageShatterProgress21 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount21 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger21 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade21 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin21 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance21 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation21 ("Rotation", Float) = 360
+                _ImageShatterGravity21 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed21 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter21 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass21 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel21 ("Image 21", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel21 ("Image 21", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse22 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse22) && _ImageUse22 == 0
+        [HideInInspector][ToggleUI] _ImageUse22 ("", Float) = 0
         [HideInInspector] m_start_image_pass22 (" --{reference_property:_ImageUse22}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace22 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex22 ("Root", Int) = 0
@@ -568,10 +857,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold22 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering22 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey22 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter22 ("Shatter", Float) = 0
+                _ImageShatterProgress22 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount22 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger22 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade22 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin22 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance22 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation22 ("Rotation", Float) = 360
+                _ImageShatterGravity22 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed22 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter22 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass22 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel22 ("Image 22", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel22 ("Image 22", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse23 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse23) && _ImageUse23 == 0
+        [HideInInspector][ToggleUI] _ImageUse23 ("", Float) = 0
         [HideInInspector] m_start_image_pass23 (" --{reference_property:_ImageUse23}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace23 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex23 ("Root", Int) = 0
@@ -591,10 +893,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold23 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering23 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey23 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter23 ("Shatter", Float) = 0
+                _ImageShatterProgress23 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount23 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger23 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade23 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin23 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance23 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation23 ("Rotation", Float) = 360
+                _ImageShatterGravity23 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed23 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter23 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass23 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel23 ("Image 23", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel23 ("Image 23", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse24 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse24) && _ImageUse24 == 0
+        [HideInInspector][ToggleUI] _ImageUse24 ("", Float) = 0
         [HideInInspector] m_start_image_pass24 (" --{reference_property:_ImageUse24}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace24 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex24 ("Root", Int) = 0
@@ -614,10 +929,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold24 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering24 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey24 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter24 ("Shatter", Float) = 0
+                _ImageShatterProgress24 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount24 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger24 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade24 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin24 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance24 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation24 ("Rotation", Float) = 360
+                _ImageShatterGravity24 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed24 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter24 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass24 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel24 ("Image 24", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel24 ("Image 24", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse25 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse25) && _ImageUse25 == 0
+        [HideInInspector][ToggleUI] _ImageUse25 ("", Float) = 0
         [HideInInspector] m_start_image_pass25 (" --{reference_property:_ImageUse25}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace25 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex25 ("Root", Int) = 0
@@ -637,10 +965,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold25 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering25 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey25 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter25 ("Shatter", Float) = 0
+                _ImageShatterProgress25 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount25 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger25 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade25 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin25 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance25 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation25 ("Rotation", Float) = 360
+                _ImageShatterGravity25 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed25 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter25 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass25 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel25 ("Image 25", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel25 ("Image 25", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse26 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse26) && _ImageUse26 == 0
+        [HideInInspector][ToggleUI] _ImageUse26 ("", Float) = 0
         [HideInInspector] m_start_image_pass26 (" --{reference_property:_ImageUse26}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace26 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex26 ("Root", Int) = 0
@@ -660,10 +1001,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold26 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering26 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey26 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter26 ("Shatter", Float) = 0
+                _ImageShatterProgress26 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount26 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger26 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade26 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin26 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance26 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation26 ("Rotation", Float) = 360
+                _ImageShatterGravity26 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed26 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter26 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass26 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel26 ("Image 26", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel26 ("Image 26", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse27 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse27) && _ImageUse27 == 0
+        [HideInInspector][ToggleUI] _ImageUse27 ("", Float) = 0
         [HideInInspector] m_start_image_pass27 (" --{reference_property:_ImageUse27}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace27 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex27 ("Root", Int) = 0
@@ -683,10 +1037,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold27 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering27 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey27 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter27 ("Shatter", Float) = 0
+                _ImageShatterProgress27 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount27 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger27 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade27 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin27 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance27 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation27 ("Rotation", Float) = 360
+                _ImageShatterGravity27 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed27 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter27 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass27 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel27 ("Image 27", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel27 ("Image 27", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse28 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse28) && _ImageUse28 == 0
+        [HideInInspector][ToggleUI] _ImageUse28 ("", Float) = 0
         [HideInInspector] m_start_image_pass28 (" --{reference_property:_ImageUse28}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace28 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex28 ("Root", Int) = 0
@@ -706,10 +1073,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold28 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering28 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey28 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter28 ("Shatter", Float) = 0
+                _ImageShatterProgress28 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount28 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger28 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade28 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin28 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance28 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation28 ("Rotation", Float) = 360
+                _ImageShatterGravity28 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed28 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter28 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass28 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel28 ("Image 28", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel28 ("Image 28", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse29 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse29) && _ImageUse29 == 0
+        [HideInInspector][ToggleUI] _ImageUse29 ("", Float) = 0
         [HideInInspector] m_start_image_pass29 (" --{reference_property:_ImageUse29}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace29 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex29 ("Root", Int) = 0
@@ -729,10 +1109,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold29 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering29 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey29 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter29 ("Shatter", Float) = 0
+                _ImageShatterProgress29 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount29 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger29 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade29 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin29 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance29 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation29 ("Rotation", Float) = 360
+                _ImageShatterGravity29 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed29 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter29 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass29 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel29 ("Image 29", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel29 ("Image 29", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse30 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse30) && _ImageUse30 == 0
+        [HideInInspector][ToggleUI] _ImageUse30 ("", Float) = 0
         [HideInInspector] m_start_image_pass30 (" --{reference_property:_ImageUse30}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace30 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex30 ("Root", Int) = 0
@@ -752,10 +1145,23 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold30 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering30 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey30 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter30 ("Shatter", Float) = 0
+                _ImageShatterProgress30 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount30 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger30 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade30 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin30 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance30 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation30 ("Rotation", Float) = 360
+                _ImageShatterGravity30 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed30 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter30 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass30 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel30 ("Image 30", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel30 ("Image 30", Int) = 0
+        //endex
 
-        [HideInInspector][Toggle] _ImageUse31 ("", Float) = 0
+        //ifex isNotAnimated(_ImageUse31) && _ImageUse31 == 0
+        [HideInInspector][ToggleUI] _ImageUse31 ("", Float) = 0
         [HideInInspector] m_start_image_pass31 (" --{reference_property:_ImageUse31}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace31 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex31 ("Root", Int) = 0
@@ -775,8 +1181,21 @@ Shader "GekikaraStore/dev/Imagery"
                 _ImageChromaThreshold31 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering31 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey31 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_shatter31 ("Shatter", Float) = 0
+                _ImageShatterProgress31 ("Progress", Range(0, 1)) = 0
+                [IntRange] _ImageShatterShardCount31 ("Shard Count", Range(2, 64)) = 32
+                _ImageShatterStagger31 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterFade31 ("Fade", Range(0, 1)) = 1
+                [Vector2] _ImageShatterOrigin31 ("Origin", Vector) = (0.5, 0.5, 0, 0)
+                [Vector3] _ImageShatterDistance31 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
+                _ImageShatterRotation31 ("Rotation", Float) = 360
+                _ImageShatterGravity31 ("Gravity", Float) = 0
+                [IntRange] _ImageShatterSeed31 ("Seed", Range(0, 255)) = 0
+            [HideInInspector] m_end_shatter31 ("Shatter", Float) = 0
         [HideInInspector] m_end_image_pass31 ("", Float) = 0
-        [DynamicThryLabel] _ImageLabel31 ("Image 31", Int) = 0
+        [TypographyDynamicThryLabel] _ImageLabel31 ("Image 31", Int) = 0
+        //endex
+        // <<< AUTOGEN_IMAGE_LAYERS_END >>>
 
 
         [HideInInspector] m_start_rendering_settings ("Rendering Settings", Float) = 0
@@ -797,9 +1216,6 @@ Shader "GekikaraStore/dev/Imagery"
                 [Enum(UnityEngine.Rendering.StencilOp)] _ImageStencilFail ("Fail", Float) = 0
                 [Enum(UnityEngine.Rendering.StencilOp)] _ImageStencilZFail ("ZFail", Float) = 0
             [HideInInspector] m_end_stencil_settings ("Stencil", Float) = 0
-
-            [HideInInspector] m_start_utility_settings ("Utility", Float) = 0
-            [HideInInspector] m_end_utility_settings ("Utility", Float) = 0
         [HideInInspector] m_end_rendering_settings ("Rendering Settings", Float) = 0
     }
 
@@ -841,6 +1257,8 @@ Shader "GekikaraStore/dev/Imagery"
 
             CGPROGRAM
             #pragma vertex vert
+            #pragma geometry geom
+            #pragma require geometry
             #pragma fragment frag
             #pragma target 4.5
             #pragma multi_compile_instancing
@@ -877,6 +1295,176 @@ Shader "GekikaraStore/dev/Imagery"
             #include "Include/Core.hlsl"
             #include "Include/LayerMacros.hlsl"
 
+            #define IMAGE_SHATTER_MAX_SHARDS 64
+            #define IMAGE_SHATTER_MAX_CANDIDATES 16
+            #define IMAGE_SHATTER_SHARD_ID_MASK 0x3fu
+            #define IMAGE_SHATTER_CANDIDATE_COUNT_SHIFT 6u
+            #define IMAGE_SHATTER_INTACT_META 0x800u
+            #define IMAGE_SHATTER_ALPHA_SHIFT 12u
+            #define IMAGE_SHATTER_ALPHA_MASK 0xffffu
+            #define IMAGE_SHATTER_SEED_SHIFT 21u
+            #define IMAGE_SHATTER_SEED_MASK 0xffu
+            #define IMAGE_SHATTER_GRID_TRIANGLES 32u
+            #define IMAGE_SHATTER_PATTERN_JITTER 0.5
+
+            struct ImageShatterSettings
+            {
+                float progress;
+                float shard_count;
+                float4 origin;
+                float3 distance;
+                float rotation;
+                float gravity;
+                float stagger;
+                float fade;
+                float seed;
+            };
+
+            struct ImageShatterMotion
+            {
+                float3 axis;
+                float sine;
+                float cosine;
+                float3 displacement;
+                float alpha;
+                float3 pivot;
+            };
+
+            inline uint image_shatter_pcg_next(inout uint state)
+            {
+                state = state * 747796405u + 2891336453u;
+                uint word = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
+                return (word >> 22u) ^ word;
+            }
+
+            inline float image_shatter_pcg_float(inout uint state)
+            {
+                return (float)(image_shatter_pcg_next(state) >> 8u) * (1.0 / 16777216.0);
+            }
+
+            inline uint image_shatter_random_state(int shard_id, uint stream, int effect_seed)
+            {
+                return (uint)shard_id * 0x9e3779b9u
+                     + (uint)effect_seed * 0x85ebca6bu
+                     + stream * 0xc2b2ae35u;
+            }
+
+            inline float2 image_shatter_seed(int shard_id, int effect_seed)
+            {
+                float index = (float)shard_id + (float)effect_seed * 37.0;
+                float2 sequence = frac(0.5 + (index + 1.0) * float2(0.754877666, 0.569840296));
+                uint random_state = image_shatter_random_state(shard_id, 0u, effect_seed);
+                float jitter_x = image_shatter_pcg_float(random_state);
+                float jitter_y = image_shatter_pcg_float(random_state);
+                float2 jitter = (float2(jitter_x, jitter_y) - 0.5)
+                    * IMAGE_SHATTER_PATTERN_JITTER;
+                return saturate(sequence + jitter);
+            }
+
+            inline float3 image_shatter_rotate_axis_angle(
+                float3 value,
+                float3 axis,
+                float sine,
+                float cosine)
+            {
+                return value * cosine
+                     + cross(axis, value) * sine
+                     + axis * dot(axis, value) * (1.0 - cosine);
+            }
+
+            inline uint image_shatter_pack_candidate_ids(int a, int b, int c, int d)
+            {
+                return ((uint)a & 0xffu)
+                     | (((uint)b & 0xffu) << 8u)
+                     | (((uint)c & 0xffu) << 16u)
+                     | (((uint)d & 0xffu) << 24u);
+            }
+
+            inline int image_shatter_unpack_candidate_id(uint4 packed_ids, int index)
+            {
+                uint packed = packed_ids[index >> 2];
+                return (int)((packed >> ((index & 3) * 8)) & 0xffu);
+            }
+
+            inline int image_shatter_nearest(
+                float2 uv,
+                int shard_count,
+                int effect_seed,
+                out float2 seed,
+                out float distance_squared)
+            {
+                int nearest = 0;
+                seed = image_shatter_seed(0, effect_seed);
+                float2 first_delta = uv - seed;
+                distance_squared = dot(first_delta, first_delta);
+
+                [loop]
+                for (int i = 1; i < IMAGE_SHATTER_MAX_SHARDS; i++)
+                {
+                    if (i >= shard_count)
+                        break;
+
+                    float2 candidate = image_shatter_seed(i, effect_seed);
+                    float2 candidate_delta = uv - candidate;
+                    float candidate_distance_squared = dot(candidate_delta, candidate_delta);
+                    if (candidate_distance_squared < distance_squared)
+                    {
+                        distance_squared = candidate_distance_squared;
+                        nearest = i;
+                        seed = candidate;
+                    }
+                }
+
+                return nearest;
+            }
+
+            inline ImageShatterMotion image_shatter_evaluate(
+                int shard_id,
+                float2 seed_uv,
+                int effect_seed,
+                ImageShatterSettings settings)
+            {
+                uint random_state = image_shatter_random_state(shard_id, 1u, effect_seed);
+                float2 radial = seed_uv - settings.origin.xy;
+                float radial_length = length(radial);
+                float2 direction = radial_length > 0.0001
+                    ? radial / radial_length
+                    : float2(0.0, 1.0);
+
+                float delay = image_shatter_pcg_float(random_state) * settings.stagger;
+                float progress = saturate(
+                    (settings.progress - delay)
+                    / max(1.0 - settings.stagger, 0.0001));
+                float remaining = 1.0 - progress;
+                float burst = 1.0 - remaining * remaining * remaining;
+
+                float axis_x = image_shatter_pcg_float(random_state);
+                float axis_y = image_shatter_pcg_float(random_state);
+                float axis_z = image_shatter_pcg_float(random_state);
+                float3 random_axis = normalize(float3(axis_x, axis_y, axis_z) * 2.0 - 1.0);
+                float signed_rotation = (image_shatter_pcg_float(random_state) * 2.0 - 1.0)
+                                      * radians(settings.rotation) * burst;
+                float distance_variation = lerp(0.7, 1.3, image_shatter_pcg_float(random_state));
+                float depth_direction = image_shatter_pcg_float(random_state) * 2.0 - 1.0;
+                float3 displacement = float3(direction, depth_direction)
+                    * settings.distance
+                    * distance_variation
+                    * burst;
+                displacement.y -= settings.gravity * progress * progress;
+
+                ImageShatterMotion motion = (ImageShatterMotion)0;
+                motion.axis = random_axis;
+                sincos(signed_rotation, motion.sine, motion.cosine);
+                motion.displacement = displacement;
+                float fade_progress = settings.fade > 0.0
+                    ? saturate((progress - (1.0 - settings.fade)) / settings.fade)
+                    : 0.0;
+                motion.alpha = 1.0 - fade_progress;
+                motion.pivot = float3(seed_uv - 0.5, 0.0);
+                return motion;
+            }
+
+
             struct ImageLayer
             {
                 float use;
@@ -887,291 +1475,710 @@ Shader "GekikaraStore/dev/Imagery"
                 float4 texture_st;
                 float4 chroma_key;
                 float chroma_threshold, chroma_feathering;
+                ImageShatterSettings shatter;
             };
 
-            DEFINE_IMAGE_LAYER_UNIFORMS(0);
-            DEFINE_IMAGE_LAYER_UNIFORMS(1);
-            DEFINE_IMAGE_LAYER_UNIFORMS(2);
-            DEFINE_IMAGE_LAYER_UNIFORMS(3);
-            DEFINE_IMAGE_LAYER_UNIFORMS(4);
-            DEFINE_IMAGE_LAYER_UNIFORMS(5);
-            DEFINE_IMAGE_LAYER_UNIFORMS(6);
-            DEFINE_IMAGE_LAYER_UNIFORMS(7);
-            DEFINE_IMAGE_LAYER_UNIFORMS(8);
-            DEFINE_IMAGE_LAYER_UNIFORMS(9);
-            DEFINE_IMAGE_LAYER_UNIFORMS(10);
-            DEFINE_IMAGE_LAYER_UNIFORMS(11);
-            DEFINE_IMAGE_LAYER_UNIFORMS(12);
-            DEFINE_IMAGE_LAYER_UNIFORMS(13);
-            DEFINE_IMAGE_LAYER_UNIFORMS(14);
-            DEFINE_IMAGE_LAYER_UNIFORMS(15);
-            DEFINE_IMAGE_LAYER_UNIFORMS(16);
-            DEFINE_IMAGE_LAYER_UNIFORMS(17);
-            DEFINE_IMAGE_LAYER_UNIFORMS(18);
-            DEFINE_IMAGE_LAYER_UNIFORMS(19);
-            DEFINE_IMAGE_LAYER_UNIFORMS(20);
-            DEFINE_IMAGE_LAYER_UNIFORMS(21);
-            DEFINE_IMAGE_LAYER_UNIFORMS(22);
-            DEFINE_IMAGE_LAYER_UNIFORMS(23);
-            DEFINE_IMAGE_LAYER_UNIFORMS(24);
-            DEFINE_IMAGE_LAYER_UNIFORMS(25);
-            DEFINE_IMAGE_LAYER_UNIFORMS(26);
-            DEFINE_IMAGE_LAYER_UNIFORMS(27);
-            DEFINE_IMAGE_LAYER_UNIFORMS(28);
-            DEFINE_IMAGE_LAYER_UNIFORMS(29);
-            DEFINE_IMAGE_LAYER_UNIFORMS(30);
-            DEFINE_IMAGE_LAYER_UNIFORMS(31);
-
-            // 32 textures share a single sampler (sampler_ImageTexture0).
-            Texture2D _ImageTexture0, _ImageTexture1, _ImageTexture2, _ImageTexture3;
-            Texture2D _ImageTexture4, _ImageTexture5, _ImageTexture6, _ImageTexture7;
-            Texture2D _ImageTexture8, _ImageTexture9, _ImageTexture10, _ImageTexture11;
-            Texture2D _ImageTexture12, _ImageTexture13, _ImageTexture14, _ImageTexture15;
-            Texture2D _ImageTexture16, _ImageTexture17, _ImageTexture18, _ImageTexture19;
-            Texture2D _ImageTexture20, _ImageTexture21, _ImageTexture22, _ImageTexture23;
-            Texture2D _ImageTexture24, _ImageTexture25, _ImageTexture26, _ImageTexture27;
-            Texture2D _ImageTexture28, _ImageTexture29, _ImageTexture30, _ImageTexture31;
-            SamplerState sampler_ImageTexture0;
+            #include "Include/ImageLayerBindings.hlsl"
 
             struct appdata_image
             {
                 float4 vertex : POSITION;
-                float2 uv  : TEXCOORD0;
-                float2 uv2 : TEXCOORD1;
+                uint vid : SV_VertexID;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct image_v2g
+            {
+                float4 vertex : SV_POSITION;
+                float2 cell_uv : TEXCOORD0;
+                nointerpolation uint image_id : TEXCOORD1;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             struct v2f
             {
                 float4 vertex : SV_POSITION;
                 float2 image_uv : TEXCOORD0;
-                nointerpolation uint2 color_packed  : TEXCOORD1;
-                nointerpolation uint  fade_id       : TEXCOORD2;
+                nointerpolation uint2 color_packed : TEXCOORD1;
+                nointerpolation uint fade_id : TEXCOORD2;
                 nointerpolation uint2 chroma_packed : TEXCOORD3;
-                nointerpolation uint  chroma_extra  : TEXCOORD4;
+                nointerpolation uint chroma_extra : TEXCOORD4;
+                float2 cell_uv : TEXCOORD5;
+                nointerpolation uint4 candidate_ids : TEXCOORD6;
+                nointerpolation uint shard_meta : TEXCOORD7;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            // Positive-modulo wrap so negative `tile` (Animator-driven negative
-            // flipbook_speed) doesn't sample a negative cell.
             inline float2 flipbook_uv(float2 uv, float cols, float rows, float tile)
             {
                 float total = max(cols * rows, 1.0);
-                tile = floor(tile - total * floor(tile / total));   // positive fmod
-                float col = tile - cols * floor(tile / cols);       // positive fmod
+                tile = floor(tile - total * floor(tile / total));
+                float col = tile - cols * floor(tile / cols);
                 float row = rows - 1.0 - floor(tile / cols);
                 return (uv + float2(col, row)) / float2(cols, rows);
             }
 
-                        DEFINE_IMAGE_LAYER_LOADER(0)
-            DEFINE_IMAGE_LAYER_LOADER(1)
-            DEFINE_IMAGE_LAYER_LOADER(2)
-            DEFINE_IMAGE_LAYER_LOADER(3)
-            DEFINE_IMAGE_LAYER_LOADER(4)
-            DEFINE_IMAGE_LAYER_LOADER(5)
-            DEFINE_IMAGE_LAYER_LOADER(6)
-            DEFINE_IMAGE_LAYER_LOADER(7)
-            DEFINE_IMAGE_LAYER_LOADER(8)
-            DEFINE_IMAGE_LAYER_LOADER(9)
-            DEFINE_IMAGE_LAYER_LOADER(10)
-            DEFINE_IMAGE_LAYER_LOADER(11)
-            DEFINE_IMAGE_LAYER_LOADER(12)
-            DEFINE_IMAGE_LAYER_LOADER(13)
-            DEFINE_IMAGE_LAYER_LOADER(14)
-            DEFINE_IMAGE_LAYER_LOADER(15)
-            DEFINE_IMAGE_LAYER_LOADER(16)
-            DEFINE_IMAGE_LAYER_LOADER(17)
-            DEFINE_IMAGE_LAYER_LOADER(18)
-            DEFINE_IMAGE_LAYER_LOADER(19)
-            DEFINE_IMAGE_LAYER_LOADER(20)
-            DEFINE_IMAGE_LAYER_LOADER(21)
-            DEFINE_IMAGE_LAYER_LOADER(22)
-            DEFINE_IMAGE_LAYER_LOADER(23)
-            DEFINE_IMAGE_LAYER_LOADER(24)
-            DEFINE_IMAGE_LAYER_LOADER(25)
-            DEFINE_IMAGE_LAYER_LOADER(26)
-            DEFINE_IMAGE_LAYER_LOADER(27)
-            DEFINE_IMAGE_LAYER_LOADER(28)
-            DEFINE_IMAGE_LAYER_LOADER(29)
-            DEFINE_IMAGE_LAYER_LOADER(30)
-            DEFINE_IMAGE_LAYER_LOADER(31)
-
-            v2f vert(appdata_image v)
+            inline ImageLayer load_image_layer_by_id(uint image_id)
             {
-                v2f o;
-                UNITY_SETUP_INSTANCE_ID(v);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-
-                o.vertex        = float4(0, 0, -1, 1);
-                o.image_uv      = float2(0, 0);
-                o.color_packed  = uint2(0, 0);
-                o.fade_id       = 0;
-                o.chroma_packed = uint2(0, 0);
-                o.chroma_extra  = 0;
-
-                uint image_id = (uint)(v.uv.x * 32.0 + 0.001);
-
                 ImageLayer L = (ImageLayer)0;
                 [forcecase] switch(image_id)
                 {
+                    // <<< AUTOGEN_IMAGE_DISPATCH_BEGIN >>>
+                    //ifex isNotAnimated(_ImageUse0) && _ImageUse0 == 0
                     DISPATCH_IMAGE_LAYER_CASE(0)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse1) && _ImageUse1 == 0
                     DISPATCH_IMAGE_LAYER_CASE(1)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse2) && _ImageUse2 == 0
                     DISPATCH_IMAGE_LAYER_CASE(2)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse3) && _ImageUse3 == 0
                     DISPATCH_IMAGE_LAYER_CASE(3)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse4) && _ImageUse4 == 0
                     DISPATCH_IMAGE_LAYER_CASE(4)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse5) && _ImageUse5 == 0
                     DISPATCH_IMAGE_LAYER_CASE(5)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse6) && _ImageUse6 == 0
                     DISPATCH_IMAGE_LAYER_CASE(6)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse7) && _ImageUse7 == 0
                     DISPATCH_IMAGE_LAYER_CASE(7)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse8) && _ImageUse8 == 0
                     DISPATCH_IMAGE_LAYER_CASE(8)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse9) && _ImageUse9 == 0
                     DISPATCH_IMAGE_LAYER_CASE(9)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse10) && _ImageUse10 == 0
                     DISPATCH_IMAGE_LAYER_CASE(10)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse11) && _ImageUse11 == 0
                     DISPATCH_IMAGE_LAYER_CASE(11)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse12) && _ImageUse12 == 0
                     DISPATCH_IMAGE_LAYER_CASE(12)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse13) && _ImageUse13 == 0
                     DISPATCH_IMAGE_LAYER_CASE(13)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse14) && _ImageUse14 == 0
                     DISPATCH_IMAGE_LAYER_CASE(14)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse15) && _ImageUse15 == 0
                     DISPATCH_IMAGE_LAYER_CASE(15)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse16) && _ImageUse16 == 0
                     DISPATCH_IMAGE_LAYER_CASE(16)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse17) && _ImageUse17 == 0
                     DISPATCH_IMAGE_LAYER_CASE(17)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse18) && _ImageUse18 == 0
                     DISPATCH_IMAGE_LAYER_CASE(18)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse19) && _ImageUse19 == 0
                     DISPATCH_IMAGE_LAYER_CASE(19)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse20) && _ImageUse20 == 0
                     DISPATCH_IMAGE_LAYER_CASE(20)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse21) && _ImageUse21 == 0
                     DISPATCH_IMAGE_LAYER_CASE(21)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse22) && _ImageUse22 == 0
                     DISPATCH_IMAGE_LAYER_CASE(22)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse23) && _ImageUse23 == 0
                     DISPATCH_IMAGE_LAYER_CASE(23)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse24) && _ImageUse24 == 0
                     DISPATCH_IMAGE_LAYER_CASE(24)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse25) && _ImageUse25 == 0
                     DISPATCH_IMAGE_LAYER_CASE(25)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse26) && _ImageUse26 == 0
                     DISPATCH_IMAGE_LAYER_CASE(26)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse27) && _ImageUse27 == 0
                     DISPATCH_IMAGE_LAYER_CASE(27)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse28) && _ImageUse28 == 0
                     DISPATCH_IMAGE_LAYER_CASE(28)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse29) && _ImageUse29 == 0
                     DISPATCH_IMAGE_LAYER_CASE(29)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse30) && _ImageUse30 == 0
                     DISPATCH_IMAGE_LAYER_CASE(30)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse31) && _ImageUse31 == 0
                     DISPATCH_IMAGE_LAYER_CASE(31)
+                    //endex
+                    // <<< AUTOGEN_IMAGE_DISPATCH_END >>>
+                    default: break;
                 }
+                return L;
+            }
 
-                if (L.use < 0.5) return o;
+            inline float4 project_image_position(
+                float3 normalized_local,
+                ImageLayer L,
+                float3x3 rs,
+                float3 pivot,
+                float3 translation,
+                float3x3 root_mat,
+                float3 root_pos,
+                float3 cam_pos,
+                float3x3 cam_rot_inv,
+                float tan_half_fov,
+                float aspect)
+            {
+                float3 local_pos = normalized_local * (IMAGE_QUAD_HALF * 2.0);
+                float3 world_pos = mul(rs, local_pos - pivot) + translation;
+                world_pos = apply_root_transform(world_pos, L.root_index, root_mat, root_pos);
+                float4 pos = (float4)0;
+                if (L.world_space == 1)
+                    pos = project_world_space(mul(unity_ObjectToWorld, float4(world_pos, 1.0)).xyz);
+                else
+                    pos = project_custom_camera(
+                        world_pos,
+                        cam_pos,
+                        cam_rot_inv,
+                        tan_half_fov,
+                        aspect,
+                        _VRScreenDistance);
+                return pos;
+            }
 
-                float3   cam_pos      = _CameraPosition.xyz * CM_TO_METER_SCALE;
-                float3x3 cam_rot_inv  = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
-                float    tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
+            inline bool cull_intact_image(
+                ImageLayer L,
+                float3x3 rs,
+                float3 pivot,
+                float3 translation,
+                float3x3 root_mat,
+                float3 root_pos,
+                float3 cam_pos,
+                float3x3 cam_rot_inv,
+                float tan_half_fov,
+                float aspect)
+            {
+                float3 center_world = mul(rs, -pivot) + translation;
+                center_world = apply_root_transform(
+                    center_world,
+                    L.root_index,
+                    root_mat,
+                    root_pos);
+                float scale_xy = max(abs(L.scale.x), abs(L.scale.y));
+                float margin = (MARGIN_BASE_IMAGE * 2.0
+                             + length(float2(IMAGE_QUAD_HALF, IMAGE_QUAD_HALF)))
+                             * scale_xy
+                             * max_axis_scale_3x3(root_mat);
+                if (L.world_space == 0)
+                {
+                    return frustum_cull_screen(
+                        center_world,
+                        margin,
+                        cam_pos,
+                        cam_rot_inv,
+                        tan_half_fov,
+                        aspect);
+                }
+                float3 cull_world = mul(
+                    unity_ObjectToWorld,
+                    float4(center_world, 1.0)).xyz;
+                float world_margin = margin * max_axis_scale_4x4(unity_ObjectToWorld);
+                return frustum_cull_world(cull_world, world_margin);
+            }
+
+            image_v2g vert(appdata_image v)
+            {
+                image_v2g o = (image_v2g)0;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                UNITY_TRANSFER_INSTANCE_ID(v, o);
+                o.vertex = v.vertex;
+                o.cell_uv = v.vertex.xy + 0.5;
+                o.image_id = v.vid / 25u;
+                return o;
+            }
+
+            [maxvertexcount(48)]
+            void geom(
+                triangle image_v2g input[3],
+                uint primitive_id : SV_PrimitiveID,
+                inout TriangleStream<v2f> stream)
+            {
+                UNITY_SETUP_INSTANCE_ID(input[0]);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input[0]);
+
+                uint image_id = input[0].image_id;
+                ImageLayer L = load_image_layer_by_id(image_id);
+                if (L.use < 0.5)
+                    return;
+
+                bool intact = L.shatter.progress <= 0.0;
+                if (!intact && L.shatter.progress >= 1.0 && L.shatter.fade > 0.0)
+                    return;
+
+                uint local_primitive_id = primitive_id & (IMAGE_SHATTER_GRID_TRIANGLES - 1u);
+                if (intact && local_primitive_id != 0u)
+                    return;
+
+                float3 cam_pos = _CameraPosition.xyz * CM_TO_METER_SCALE;
+                float3x3 cam_rot_inv = transpose(
+                    rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
+                float tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
                 #if defined(USING_STEREO_MATRICES)
                     float aspect = VR_SCREEN_ASPECT;
                 #else
                     float aspect = get_screen_aspect();
                 #endif
 
-                // Pivot semantics aligned with Text.
-                float3   t     = L.position.xyz * CM_TO_METER_SCALE;
-                float3   pivot = L.pivot.xyz * PIVOT_SCALE_IMAGE;
-                float3x3 rot   = has_rotation(L.rotation.xyz)
-                                 ? rotation_matrix(L.rotation.xyz * DEG2_RAD)
-                                 : IDENTITY_MATRIX3;
-                float3x3 rs    = build_rotation_scale_matrix(rot, L.scale.xyz);
+                float3 translation = L.position.xyz * CM_TO_METER_SCALE;
+                float3 pivot = L.pivot.xyz * PIVOT_SCALE_IMAGE;
+                float3x3 rot = has_rotation(L.rotation.xyz)
+                    ? rotation_matrix(L.rotation.xyz * DEG2_RAD)
+                    : IDENTITY_MATRIX3;
+                float3x3 rs = build_rotation_scale_matrix(rot, L.scale.xyz);
 
-                float3x3 root_mat; float3 root_pos;
+                float3x3 root_mat;
+                float3 root_pos;
                 GET_ROOT_TRANSFORM(L.root_index, root_mat, root_pos)
 
-                // Cull once at the layer's center so all 4 corners share the result.
-                // Per-corner culling sent some quad vertices to (0,0,-1,1) and others
-                // to real positions, exploding the triangle.
-                {
-                    float3 center_world = mul(rs, -pivot) + t;
-                    center_world = apply_root_transform(center_world, L.root_index, root_mat, root_pos);
-
-                    // Margin must cover the rotated quad's bounding sphere; using a
-                    // simple max-extent under-counts diagonally rotated quads, so
-                    // include the corner length explicitly.
-                    float scale_xy = max(L.scale.x, L.scale.y);
-                    float margin = MARGIN_BASE_IMAGE * scale_xy * 2.0
-                                 + length(float2(IMAGE_QUAD_HALF, IMAGE_QUAD_HALF)) * scale_xy;
-                    bool culled = (L.world_space == 0)
-                        ? frustum_cull_screen(center_world, margin, cam_pos, cam_rot_inv, tan_half_fov, aspect)
-                        : frustum_cull_world(center_world, margin);
-                    if (culled) return o;
-                }
-
-                // Text-style quad expansion: corner in unrotated local frame.
-                float2 corner_uv = v.uv2;
-                float2 corner_xy = (corner_uv - 0.5) * 2.0 * IMAGE_QUAD_HALF;
-                float3 local_pos = float3(corner_xy, 0);
-                float3 world_pos = mul(rs, local_pos - pivot) + t;
-                world_pos = apply_root_transform(world_pos, L.root_index, root_mat, root_pos);
-
-                if (L.world_space == 1)
-                    o.vertex = project_world_space(mul(unity_ObjectToWorld, float4(world_pos, 1.0)).xyz);
-                else
-                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect, _VRScreenDistance);
+                if (intact && cull_intact_image(
+                    L,
+                    rs,
+                    pivot,
+                    translation,
+                    root_mat,
+                    root_pos,
+                    cam_pos,
+                    cam_rot_inv,
+                    tan_half_fov,
+                    aspect))
+                    return;
 
                 float fade_max = max(_FadeDistance, 1.0 + EPSILON);
-                float dist = distance(get_camera_position(), mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz);
-                float fade = saturate(1.0 - (dist - 1.0) / (fade_max - 1.0));
+                float dist = distance(
+                    get_camera_position(),
+                    mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz);
+                float layer_fade = saturate(
+                    1.0 - (dist - 1.0) / (fade_max - 1.0));
 
-                o.color_packed = pack_f16x4(L.color);
-                o.fade_id      = f32tof16(fade) | ((image_id & 0x1Fu) << 16);
-
-                float tile = _Time.y * L.flipbook_speed;
-                o.image_uv = flipbook_uv(corner_uv, L.flipbook_cols, L.flipbook_rows, tile);
-                o.image_uv = o.image_uv * L.texture_st.xy + L.texture_st.zw * _Time.y;
-
-                o.chroma_packed = uint2(
+                v2f base_output = (v2f)0;
+                base_output.color_packed = pack_f16x4(L.color);
+                base_output.fade_id = f32tof16(layer_fade)
+                    | ((image_id & 0x1Fu) << 16);
+                base_output.chroma_packed = uint2(
                     pack_f16x2(L.chroma_key.r, L.chroma_key.g),
                     pack_f16x2(L.chroma_key.b, L.chroma_threshold));
-                o.chroma_extra = f32tof16(L.chroma_feathering);
+                base_output.chroma_extra = f32tof16(L.chroma_feathering);
+                base_output.shard_meta = IMAGE_SHATTER_INTACT_META;
 
-                return o;
+                float tile = _Time.y * L.flipbook_speed;
+                if (intact)
+                {
+                    [unroll]
+                    for (int vertex_id = 0; vertex_id < 4; vertex_id++)
+                    {
+                        float2 uv = float2(
+                            vertex_id >= 2 ? 1.0 : 0.0,
+                            vertex_id & 1);
+                        v2f o = base_output;
+                        o.vertex = project_image_position(
+                            float3(uv - 0.5, 0.0),
+                            L,
+                            rs,
+                            pivot,
+                            translation,
+                            root_mat,
+                            root_pos,
+                            cam_pos,
+                            cam_rot_inv,
+                            tan_half_fov,
+                            aspect);
+                        o.cell_uv = uv;
+                        o.image_uv = flipbook_uv(
+                            uv,
+                            L.flipbook_cols,
+                            L.flipbook_rows,
+                            tile);
+                        o.image_uv = o.image_uv * L.texture_st.xy
+                            + L.texture_st.zw * _Time.y;
+                        UNITY_TRANSFER_VERTEX_OUTPUT_STEREO(input[0], o);
+                        stream.Append(o);
+                    }
+                    stream.RestartStrip();
+                    return;
+                }
+
+                int shard_count = clamp(
+                    (int)round(L.shatter.shard_count),
+                    2,
+                    IMAGE_SHATTER_MAX_SHARDS);
+                int effect_seed = (int)floor(L.shatter.seed);
+                base_output.fade_id |= ((uint)effect_seed & IMAGE_SHATTER_SEED_MASK)
+                    << IMAGE_SHATTER_SEED_SHIFT;
+                float2 triangle_uv = (
+                    input[0].cell_uv
+                    + input[1].cell_uv
+                    + input[2].cell_uv) / 3.0;
+                float2 nearest_seed;
+                float nearest_distance_squared;
+                int nearest_id = image_shatter_nearest(
+                    triangle_uv,
+                    shard_count,
+                    effect_seed,
+                    nearest_seed,
+                    nearest_distance_squared);
+
+                float triangle_radius_squared = 0.0;
+                [unroll]
+                for (int vertex_id = 0; vertex_id < 3; vertex_id++)
+                {
+                    float2 from_center = input[vertex_id].cell_uv - triangle_uv;
+                    triangle_radius_squared = max(
+                        triangle_radius_squared,
+                        dot(from_center, from_center));
+                }
+
+                float candidate_radius = sqrt(nearest_distance_squared)
+                    + sqrt(triangle_radius_squared) * 2.0
+                    + 0.00001;
+                float candidate_radius_squared = candidate_radius * candidate_radius;
+                int candidate_ids[IMAGE_SHATTER_MAX_CANDIDATES];
+                float candidate_distances[IMAGE_SHATTER_MAX_CANDIDATES];
+                int candidate_count = 0;
+                int nearest_candidate_index = 0;
+
+                [unroll]
+                for (int slot = 0;
+                    slot < IMAGE_SHATTER_MAX_CANDIDATES;
+                    slot++)
+                {
+                    candidate_ids[slot] = 0;
+                    candidate_distances[slot] = 1e20;
+                }
+
+                [loop]
+                for (int shard_id = 0;
+                    shard_id < IMAGE_SHATTER_MAX_SHARDS;
+                    shard_id++)
+                {
+                    if (shard_id >= shard_count)
+                        break;
+
+                    float2 seed_uv = shard_id == nearest_id
+                        ? nearest_seed
+                        : image_shatter_seed(shard_id, effect_seed);
+                    float distance_squared = shard_id == nearest_id
+                        ? nearest_distance_squared
+                        : dot(seed_uv - triangle_uv, seed_uv - triangle_uv);
+                    if (distance_squared > candidate_radius_squared)
+                        continue;
+
+                    if (candidate_count < IMAGE_SHATTER_MAX_CANDIDATES)
+                    {
+                        if (shard_id == nearest_id)
+                            nearest_candidate_index = candidate_count;
+                        candidate_ids[candidate_count] = shard_id;
+                        candidate_distances[candidate_count] = distance_squared;
+                        candidate_count++;
+                        continue;
+                    }
+
+                    int farthest = 0;
+                    float farthest_distance = candidate_distances[0];
+                    [unroll]
+                    for (int probe = 1;
+                        probe < IMAGE_SHATTER_MAX_CANDIDATES;
+                        probe++)
+                    {
+                        if (candidate_distances[probe] > farthest_distance)
+                        {
+                            farthest = probe;
+                            farthest_distance = candidate_distances[probe];
+                        }
+                    }
+
+                    if (distance_squared < farthest_distance)
+                    {
+                        if (shard_id == nearest_id)
+                            nearest_candidate_index = farthest;
+                        candidate_ids[farthest] = shard_id;
+                        candidate_distances[farthest] = distance_squared;
+                    }
+                }
+
+                int first_candidate_id = candidate_ids[0];
+                candidate_ids[0] = candidate_ids[nearest_candidate_index];
+                candidate_ids[nearest_candidate_index] = first_candidate_id;
+
+                uint4 packed_candidate_ids = uint4(
+                    image_shatter_pack_candidate_ids(
+                        candidate_ids[0],
+                        candidate_ids[1],
+                        candidate_ids[2],
+                        candidate_ids[3]),
+                    image_shatter_pack_candidate_ids(
+                        candidate_ids[4],
+                        candidate_ids[5],
+                        candidate_ids[6],
+                        candidate_ids[7]),
+                    image_shatter_pack_candidate_ids(
+                        candidate_ids[8],
+                        candidate_ids[9],
+                        candidate_ids[10],
+                        candidate_ids[11]),
+                    image_shatter_pack_candidate_ids(
+                        candidate_ids[12],
+                        candidate_ids[13],
+                        candidate_ids[14],
+                        candidate_ids[15]));
+
+                [loop]
+                for (int candidate = 0;
+                    candidate < IMAGE_SHATTER_MAX_CANDIDATES;
+                    candidate++)
+                {
+                    if (candidate >= candidate_count)
+                        break;
+
+                    int shard_id = candidate_ids[candidate];
+                    float2 seed_uv = shard_id == nearest_id
+                        ? nearest_seed
+                        : image_shatter_seed(shard_id, effect_seed);
+                    ImageShatterMotion motion = image_shatter_evaluate(
+                        shard_id,
+                        seed_uv,
+                        effect_seed,
+                        L.shatter);
+                    uint packed_alpha = (uint)round(saturate(motion.alpha) * 65535.0);
+                    uint shard_meta = (
+                        (uint)shard_id & IMAGE_SHATTER_SHARD_ID_MASK)
+                        | ((uint)candidate_count
+                            << IMAGE_SHATTER_CANDIDATE_COUNT_SHIFT)
+                        | (packed_alpha << IMAGE_SHATTER_ALPHA_SHIFT);
+
+                    [unroll]
+                    for (int vertex_id = 0; vertex_id < 3; vertex_id++)
+                    {
+                        float3 local = input[vertex_id].vertex.xyz
+                            - motion.pivot;
+                        local = image_shatter_rotate_axis_angle(
+                            local,
+                            motion.axis,
+                            motion.sine,
+                            motion.cosine);
+                        local += motion.pivot + motion.displacement;
+
+                        float2 uv = input[vertex_id].cell_uv;
+                        v2f o = base_output;
+                        o.vertex = project_image_position(
+                            local,
+                            L,
+                            rs,
+                            pivot,
+                            translation,
+                            root_mat,
+                            root_pos,
+                            cam_pos,
+                            cam_rot_inv,
+                            tan_half_fov,
+                            aspect);
+                        o.cell_uv = uv;
+                        o.image_uv = flipbook_uv(
+                            uv,
+                            L.flipbook_cols,
+                            L.flipbook_rows,
+                            tile);
+                        o.image_uv = o.image_uv * L.texture_st.xy
+                            + L.texture_st.zw * _Time.y;
+                        o.candidate_ids = packed_candidate_ids;
+                        o.shard_meta = shard_meta;
+                        UNITY_TRANSFER_VERTEX_OUTPUT_STEREO(input[0], o);
+                        stream.Append(o);
+                    }
+                    stream.RestartStrip();
+                }
             }
-
             half4 frag(v2f i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
 
                 float fade     = f16tof32(i.fade_id & 0xFFFFu);
                 uint  image_id = (i.fade_id >> 16) & 0x1Fu;
+                float shatter_alpha = 1.0;
+                if ((i.shard_meta & IMAGE_SHATTER_INTACT_META) == 0u)
+                {
+                    int effect_seed = (int)(
+                        (i.fade_id >> IMAGE_SHATTER_SEED_SHIFT)
+                        & IMAGE_SHATTER_SEED_MASK);
+                    int shard_id = (int)(
+                        i.shard_meta & IMAGE_SHATTER_SHARD_ID_MASK);
+                    int candidate_count = (int)((
+                        i.shard_meta >> IMAGE_SHATTER_CANDIDATE_COUNT_SHIFT)
+                        & 0x1fu);
+                    float2 assigned_seed = image_shatter_seed(
+                        shard_id,
+                        effect_seed);
+                    float2 assigned_delta = i.cell_uv - assigned_seed;
+                    float assigned_distance = dot(
+                        assigned_delta,
+                        assigned_delta);
+
+                    [loop]
+                    for (int candidate = 0;
+                        candidate < IMAGE_SHATTER_MAX_CANDIDATES;
+                        candidate++)
+                    {
+                        if (candidate >= candidate_count)
+                            break;
+
+                        int candidate_id = image_shatter_unpack_candidate_id(
+                            i.candidate_ids,
+                            candidate);
+                        if (candidate_id == shard_id)
+                            continue;
+
+                        float2 candidate_seed = image_shatter_seed(
+                            candidate_id,
+                            effect_seed);
+                        float2 candidate_delta = i.cell_uv - candidate_seed;
+                        float candidate_distance = dot(
+                            candidate_delta,
+                            candidate_delta);
+                        if (candidate_distance < assigned_distance
+                            || (candidate_distance == assigned_distance
+                                && candidate_id < shard_id))
+                            clip(-1.0);
+                    }
+
+                    shatter_alpha = ((
+                        i.shard_meta >> IMAGE_SHATTER_ALPHA_SHIFT)
+                        & IMAGE_SHATTER_ALPHA_MASK)
+                        * (1.0 / 65535.0);
+                }
+
 
                 float4 color = unpack_f16x4(i.color_packed);
 
-                float4 image_color;
+                float4 image_color = float4(1, 1, 1, 1);
                 [forcecase] switch(image_id)
                 {
-                    SAMPLE_IMAGE_TEXTURE_CASE(0, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(1, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(2, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(3, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(4, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(5, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(6, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(7, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(8, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(9, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(10, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(11, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(12, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(13, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(14, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(15, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(16, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(17, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(18, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(19, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(20, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(21, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(22, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(23, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(24, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(25, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(26, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(27, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(28, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(29, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(30, i.image_uv)
-                    SAMPLE_IMAGE_TEXTURE_CASE(31, i.image_uv)
-                    default: image_color = _ImageTexture31.Sample(sampler_ImageTexture0, i.image_uv); break;
+                    // <<< AUTOGEN_IMAGE_TEXTURE_BEGIN >>>
+                    //ifex isNotAnimated(_ImageUse0) && _ImageUse0 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(0, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse1) && _ImageUse1 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(1, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse2) && _ImageUse2 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(2, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse3) && _ImageUse3 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(3, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse4) && _ImageUse4 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(4, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse5) && _ImageUse5 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(5, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse6) && _ImageUse6 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(6, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse7) && _ImageUse7 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(7, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse8) && _ImageUse8 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(8, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse9) && _ImageUse9 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(9, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse10) && _ImageUse10 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(10, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse11) && _ImageUse11 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(11, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse12) && _ImageUse12 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(12, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse13) && _ImageUse13 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(13, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse14) && _ImageUse14 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(14, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse15) && _ImageUse15 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(15, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse16) && _ImageUse16 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(16, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse17) && _ImageUse17 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(17, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse18) && _ImageUse18 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(18, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse19) && _ImageUse19 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(19, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse20) && _ImageUse20 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(20, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse21) && _ImageUse21 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(21, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse22) && _ImageUse22 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(22, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse23) && _ImageUse23 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(23, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse24) && _ImageUse24 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(24, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse25) && _ImageUse25 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(25, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse26) && _ImageUse26 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(26, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse27) && _ImageUse27 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(27, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse28) && _ImageUse28 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(28, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse29) && _ImageUse29 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(29, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse30) && _ImageUse30 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(30, i.image_uv)
+                    //endex
+                    //ifex isNotAnimated(_ImageUse31) && _ImageUse31 == 0
+                    DISPATCH_IMAGE_TEXTURE_CASE(31, i.image_uv)
+                    //endex
+                    // <<< AUTOGEN_IMAGE_TEXTURE_END >>>
+                    default: image_color = float4(1, 1, 1, 1); break;
                 }
 
                 float2 rg = unpack_f16x2(i.chroma_packed.x);
                 float2 bt = unpack_f16x2(i.chroma_packed.y);
                 float3 key_color  = float3(rg.x, rg.y, bt.x);
                 float  cutoff     = bt.y;
-                float  feathering = f16tof32(i.chroma_extra);
+                float  feathering = f16tof32(i.chroma_extra & 0xFFFFu);
                 if (cutoff >= 0.001)
                 {
                     float3 diff = image_color.rgb - key_color;
@@ -1180,7 +2187,7 @@ Shader "GekikaraStore/dev/Imagery"
                 }
 
                 float4 final_color = image_color * color;
-                final_color.a *= fade;
+                final_color.a *= fade * shatter_alpha;
                 clip(final_color.a - _AlphaCutoff);
 
                 return half4(final_color.rgb * final_color.a, final_color.a);

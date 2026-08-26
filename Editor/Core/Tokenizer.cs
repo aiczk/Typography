@@ -1,81 +1,104 @@
+using System;
 using System.Collections.Generic;
 
 namespace Typography.Editor.Core
 {
-    public struct ElementInfo
+    public readonly struct ElementInfo
     {
-        public string Element;
-        public int WordIdx;
+        public readonly int Codepoint;
+        public readonly int WordIdx;
+
+        public ElementInfo(int codepoint, int wordIdx)
+        {
+            Codepoint = codepoint;
+            WordIdx = wordIdx;
+        }
     }
 
-    // Codepoint-level extraction with manual surrogate-pair handling.
-    // msdf-atlas-gen bakes glyphs per Unicode codepoint, so grapheme-cluster
-    // aggregation (StringInfo) would create lookup keys the atlas can't satisfy.
-    // System.Text.Rune is unavailable in Unity Mono, so we walk chars and pair
-    // high+low surrogates manually.
+    public sealed class ParsedLine
+    {
+        public readonly List<ElementInfo> Elements;
+        public readonly int WordCount;
+
+        public ParsedLine(List<ElementInfo> elements, int wordCount)
+        {
+            Elements = elements;
+            WordCount = wordCount;
+        }
+    }
+
+    public sealed class ParsedText
+    {
+        public readonly List<ParsedLine> Lines;
+        public readonly int ElementCount;
+
+        public int LineCount => Lines.Count;
+
+        public ParsedText(List<ParsedLine> lines, int elementCount)
+        {
+            Lines = lines;
+            ElementCount = elementCount;
+        }
+    }
+
     public static class Tokenizer
     {
-        public static List<string> ExtractElements(string text)
+        public static ParsedText Parse(string text)
         {
-            var elements = new List<string>();
-            if (string.IsNullOrEmpty(text)) return elements;
+            var lines = new List<ParsedLine>();
+            if (string.IsNullOrEmpty(text))
+                return new ParsedText(lines, 0);
+
+            var elements = new List<ElementInfo>(Math.Min(text.Length, 255));
+            var elementCount = 0;
+            var wordIdx = 0;
+            var previousWasWhitespace = true;
+            var sawWord = false;
             for (var i = 0; i < text.Length; i++)
             {
                 var c = text[i];
+                if (c == '\r')
+                    continue;
+                if (c == '\n')
+                {
+                    lines.Add(new ParsedLine(elements, sawWord ? wordIdx + 1 : 0));
+                    elements = new List<ElementInfo>();
+                    wordIdx = 0;
+                    previousWasWhitespace = true;
+                    sawWord = false;
+                    continue;
+                }
+
+                int codepoint;
                 if (char.IsHighSurrogate(c) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
                 {
-                    elements.Add(text.Substring(i, 2));
+                    codepoint = char.ConvertToUtf32(c, text[i + 1]);
                     i++;
                 }
-                else if (!char.IsControl(c) && !char.IsSurrogate(c))
+                else if (char.IsControl(c) || char.IsSurrogate(c))
                 {
-                    elements.Add(c.ToString());
+                    continue;
                 }
-            }
-            return elements;
-        }
-
-        public static List<string> ExtractUniqueElements(string text)
-        {
-            var seen = new HashSet<string>();
-            var unique = new List<string>();
-            foreach (var e in ExtractElements(text))
-                if (seen.Add(e)) unique.Add(e);
-            return unique;
-        }
-
-        public static int CountElementsInText(string text)
-        {
-            if (string.IsNullOrEmpty(text)) return 0;
-            var n = 0;
-            foreach (var line in text.Split('\n'))
-                n += ExtractElements(line).Count;
-            return n;
-        }
-
-        public static List<ElementInfo> ExtractElementsWithMetadata(string line)
-        {
-            var raw = ExtractElements(line);
-            var infos = new List<ElementInfo>(raw.Count);
-
-            var wordIdx = 0;
-            var prevWasWhitespace = true;
-            // sawWord (not infos.Count>0): leading whitespace must not bump the first real
-            // word to index 1 — only whitespace->word transitions after word 0 advance.
-            var sawWord = false;
-
-            foreach (var e in raw)
-            {
-                var isWs = e.Length > 0 && char.IsWhiteSpace(e[0]);
-                if (!isWs)
+                else
                 {
-                    if (prevWasWhitespace && sawWord) wordIdx++;
+                    codepoint = c;
+                }
+
+                var isWhitespace = codepoint <= char.MaxValue && char.IsWhiteSpace((char)codepoint);
+                if (!isWhitespace)
+                {
+                    if (previousWasWhitespace && sawWord)
+                        wordIdx++;
                     sawWord = true;
                 }
-                infos.Add(new ElementInfo { Element = e, WordIdx = wordIdx });
-                prevWasWhitespace = isWs;
+                elements.Add(new ElementInfo(codepoint, wordIdx));
+                previousWasWhitespace = isWhitespace;
+                elementCount++;
             }
-            return infos;
+
+            if (elements.Count > 0)
+                lines.Add(new ParsedLine(elements, sawWord ? wordIdx + 1 : 0));
+            return new ParsedText(lines, elementCount);
         }
     }
 }

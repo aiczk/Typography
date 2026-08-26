@@ -5,7 +5,7 @@ namespace Typography.Editor.Drawers
 {
     // Unity's inline [Enum(name,value,...)] drawer caps at 7 pairs; the 11 CCPW
     // animation modes exceed it. This IntPopup has no such limit.
-    public class AnimationModeDrawer : MaterialPropertyDrawer
+    public class TypographyAnimationModeDrawer : MaterialPropertyDrawer
     {
         private static readonly string[] Options =
         {
@@ -14,8 +14,8 @@ namespace Typography.Editor.Drawers
         };
         private static readonly int[] Values = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
-        public AnimationModeDrawer() { }
-        public AnimationModeDrawer(string unused) { }
+        public TypographyAnimationModeDrawer() { }
+        public TypographyAnimationModeDrawer(string unused) { }
 
         public override void OnGUI(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
         {

@@ -6,8 +6,6 @@ Shader "GekikaraStore/dev/Typography"
         [HideInInspector] shader_is_using_thry_editor("", Float) = 0
         [HideInInspector] shader_master_label("<b><i><color=#858585>T</color><color=#9D9D9D>y</color><color=#B5B5B5>p</color><color=#CECECE>o</color><color=#E6E6E6>g</color><color=#FFFFFF>r</color><color=#E6E6E6>a</color><color=#CECECE>p</color><color=#B5B5B5>h</color><color=#9D9D9D>y</color></i></b>", Float) = 0
         [ThryShaderOptimizerLockButton] _ShaderOptimizerEnabled ("", Int) = 0
-        [HideInInspector] _TextBlendPassUse ("", Int) = 0
-
         [HideInInspector] m_start_camera_setting ("Camera Settings", Float) = 0
             [Vector3] _CameraPosition ("Position", Vector) = (0, 0, -50, 0)
             [Vector3] _CameraRotation ("Rotation", Vector) = (0, 0, 0, 0)
@@ -43,23 +41,21 @@ Shader "GekikaraStore/dev/Typography"
                         [HideInInspector] m_end_root4 ("Root 5", Float) = 0
         [HideInInspector] m_end_root_setting ("Root Transforms", Float) = 0
 
-        [Fonts] _Fonts ("Fonts", Int) = 0
+        [TypographyFonts] _Fonts ("Fonts", Int) = 0
 
         // <<< AUTOGEN_LAYERS_BEGIN >>>
         //ifex isNotAnimated(_Use0) && _Use0 == 0
-        [HideInInspector][Toggle] _Use0 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use0 ("", Float) = 0
         [HideInInspector] m_start_text_pass0 (" --{reference_property:_Use0}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace0 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex0 ("Root", Int) = 0
-            [Text] _TextInput0 ("Text", Int) = 0
-            [HideInInspector] _FontIndex0 ("Font", Int) = 0
+            [TypographyText] _TextInput0 ("Text", Int) = 0
             [HDR] _TextColor0 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode0 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode0 ("Blend Mode", Int) = 0
             [Vector3] _Position0 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation0 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale0 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot0 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator0 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter0 ("Typewriter", Float) = 0
@@ -126,21 +122,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater0 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path0 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX0 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX0 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX0_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX0_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY0 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY0 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY0_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY0_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ0 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ0 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ0_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ0_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity0 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset0 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed0 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation0 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter0 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path0 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew0 ("Skew", Float) = 0
+                    _Skew0 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew0 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape0 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode0 ("Mode", Int) = 0
@@ -175,23 +174,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect0 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass0 ("", Float) = 0
         [HideInInspector] _LayerTotals0 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel0 ("Text 0", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel0 ("Text 0", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use1) && _Use1 == 0
-        [HideInInspector][Toggle] _Use1 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use1 ("", Float) = 0
         [HideInInspector] m_start_text_pass1 (" --{reference_property:_Use1}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace1 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex1 ("Root", Int) = 0
-            [Text] _TextInput1 ("Text", Int) = 0
-            [HideInInspector] _FontIndex1 ("Font", Int) = 0
+            [TypographyText] _TextInput1 ("Text", Int) = 0
             [HDR] _TextColor1 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode1 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode1 ("Blend Mode", Int) = 0
             [Vector3] _Position1 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation1 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale1 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot1 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator1 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter1 ("Typewriter", Float) = 0
@@ -258,21 +255,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater1 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path1 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX1 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX1 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX1_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX1_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY1 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY1 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY1_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY1_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ1 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ1 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ1_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ1_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity1 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset1 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed1 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation1 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter1 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path1 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew1 ("Skew", Float) = 0
+                    _Skew1 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew1 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape1 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode1 ("Mode", Int) = 0
@@ -307,23 +307,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect1 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass1 ("", Float) = 0
         [HideInInspector] _LayerTotals1 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel1 ("Text 1", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel1 ("Text 1", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use2) && _Use2 == 0
-        [HideInInspector][Toggle] _Use2 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use2 ("", Float) = 0
         [HideInInspector] m_start_text_pass2 (" --{reference_property:_Use2}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace2 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex2 ("Root", Int) = 0
-            [Text] _TextInput2 ("Text", Int) = 0
-            [HideInInspector] _FontIndex2 ("Font", Int) = 0
+            [TypographyText] _TextInput2 ("Text", Int) = 0
             [HDR] _TextColor2 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode2 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode2 ("Blend Mode", Int) = 0
             [Vector3] _Position2 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation2 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale2 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot2 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator2 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter2 ("Typewriter", Float) = 0
@@ -390,21 +388,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater2 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path2 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX2 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX2 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX2_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX2_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY2 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY2 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY2_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY2_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ2 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ2 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ2_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ2_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity2 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset2 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed2 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation2 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter2 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path2 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew2 ("Skew", Float) = 0
+                    _Skew2 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew2 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape2 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode2 ("Mode", Int) = 0
@@ -439,23 +440,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect2 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass2 ("", Float) = 0
         [HideInInspector] _LayerTotals2 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel2 ("Text 2", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel2 ("Text 2", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use3) && _Use3 == 0
-        [HideInInspector][Toggle] _Use3 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use3 ("", Float) = 0
         [HideInInspector] m_start_text_pass3 (" --{reference_property:_Use3}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace3 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex3 ("Root", Int) = 0
-            [Text] _TextInput3 ("Text", Int) = 0
-            [HideInInspector] _FontIndex3 ("Font", Int) = 0
+            [TypographyText] _TextInput3 ("Text", Int) = 0
             [HDR] _TextColor3 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode3 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode3 ("Blend Mode", Int) = 0
             [Vector3] _Position3 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation3 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale3 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot3 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator3 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter3 ("Typewriter", Float) = 0
@@ -522,21 +521,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater3 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path3 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX3 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX3 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX3_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX3_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY3 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY3 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY3_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY3_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ3 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ3 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ3_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ3_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity3 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset3 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed3 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation3 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter3 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path3 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew3 ("Skew", Float) = 0
+                    _Skew3 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew3 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape3 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode3 ("Mode", Int) = 0
@@ -571,23 +573,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect3 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass3 ("", Float) = 0
         [HideInInspector] _LayerTotals3 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel3 ("Text 3", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel3 ("Text 3", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use4) && _Use4 == 0
-        [HideInInspector][Toggle] _Use4 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use4 ("", Float) = 0
         [HideInInspector] m_start_text_pass4 (" --{reference_property:_Use4}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace4 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex4 ("Root", Int) = 0
-            [Text] _TextInput4 ("Text", Int) = 0
-            [HideInInspector] _FontIndex4 ("Font", Int) = 0
+            [TypographyText] _TextInput4 ("Text", Int) = 0
             [HDR] _TextColor4 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode4 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode4 ("Blend Mode", Int) = 0
             [Vector3] _Position4 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation4 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale4 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot4 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator4 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter4 ("Typewriter", Float) = 0
@@ -654,21 +654,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater4 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path4 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX4 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX4 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX4_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX4_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY4 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY4 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY4_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY4_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ4 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ4 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ4_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ4_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity4 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset4 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed4 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation4 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter4 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path4 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew4 ("Skew", Float) = 0
+                    _Skew4 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew4 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape4 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode4 ("Mode", Int) = 0
@@ -703,23 +706,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect4 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass4 ("", Float) = 0
         [HideInInspector] _LayerTotals4 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel4 ("Text 4", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel4 ("Text 4", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use5) && _Use5 == 0
-        [HideInInspector][Toggle] _Use5 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use5 ("", Float) = 0
         [HideInInspector] m_start_text_pass5 (" --{reference_property:_Use5}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace5 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex5 ("Root", Int) = 0
-            [Text] _TextInput5 ("Text", Int) = 0
-            [HideInInspector] _FontIndex5 ("Font", Int) = 0
+            [TypographyText] _TextInput5 ("Text", Int) = 0
             [HDR] _TextColor5 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode5 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode5 ("Blend Mode", Int) = 0
             [Vector3] _Position5 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation5 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale5 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot5 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator5 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter5 ("Typewriter", Float) = 0
@@ -786,21 +787,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater5 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path5 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX5 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX5 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX5_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX5_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY5 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY5 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY5_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY5_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ5 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ5 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ5_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ5_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity5 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset5 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed5 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation5 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter5 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path5 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew5 ("Skew", Float) = 0
+                    _Skew5 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew5 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape5 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode5 ("Mode", Int) = 0
@@ -835,23 +839,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect5 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass5 ("", Float) = 0
         [HideInInspector] _LayerTotals5 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel5 ("Text 5", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel5 ("Text 5", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use6) && _Use6 == 0
-        [HideInInspector][Toggle] _Use6 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use6 ("", Float) = 0
         [HideInInspector] m_start_text_pass6 (" --{reference_property:_Use6}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace6 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex6 ("Root", Int) = 0
-            [Text] _TextInput6 ("Text", Int) = 0
-            [HideInInspector] _FontIndex6 ("Font", Int) = 0
+            [TypographyText] _TextInput6 ("Text", Int) = 0
             [HDR] _TextColor6 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode6 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode6 ("Blend Mode", Int) = 0
             [Vector3] _Position6 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation6 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale6 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot6 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator6 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter6 ("Typewriter", Float) = 0
@@ -918,21 +920,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater6 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path6 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX6 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX6 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX6_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX6_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY6 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY6 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY6_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY6_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ6 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ6 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ6_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ6_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity6 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset6 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed6 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation6 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter6 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path6 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew6 ("Skew", Float) = 0
+                    _Skew6 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew6 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape6 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode6 ("Mode", Int) = 0
@@ -967,23 +972,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect6 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass6 ("", Float) = 0
         [HideInInspector] _LayerTotals6 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel6 ("Text 6", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel6 ("Text 6", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use7) && _Use7 == 0
-        [HideInInspector][Toggle] _Use7 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use7 ("", Float) = 0
         [HideInInspector] m_start_text_pass7 (" --{reference_property:_Use7}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace7 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex7 ("Root", Int) = 0
-            [Text] _TextInput7 ("Text", Int) = 0
-            [HideInInspector] _FontIndex7 ("Font", Int) = 0
+            [TypographyText] _TextInput7 ("Text", Int) = 0
             [HDR] _TextColor7 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode7 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode7 ("Blend Mode", Int) = 0
             [Vector3] _Position7 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation7 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale7 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot7 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator7 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter7 ("Typewriter", Float) = 0
@@ -1050,21 +1053,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater7 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path7 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX7 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX7 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX7_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX7_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY7 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY7 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY7_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY7_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ7 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ7 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ7_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ7_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity7 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset7 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed7 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation7 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter7 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path7 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew7 ("Skew", Float) = 0
+                    _Skew7 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew7 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape7 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode7 ("Mode", Int) = 0
@@ -1099,23 +1105,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect7 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass7 ("", Float) = 0
         [HideInInspector] _LayerTotals7 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel7 ("Text 7", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel7 ("Text 7", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use8) && _Use8 == 0
-        [HideInInspector][Toggle] _Use8 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use8 ("", Float) = 0
         [HideInInspector] m_start_text_pass8 (" --{reference_property:_Use8}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace8 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex8 ("Root", Int) = 0
-            [Text] _TextInput8 ("Text", Int) = 0
-            [HideInInspector] _FontIndex8 ("Font", Int) = 0
+            [TypographyText] _TextInput8 ("Text", Int) = 0
             [HDR] _TextColor8 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode8 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode8 ("Blend Mode", Int) = 0
             [Vector3] _Position8 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation8 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale8 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot8 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator8 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter8 ("Typewriter", Float) = 0
@@ -1182,21 +1186,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater8 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path8 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX8 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX8 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX8_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX8_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY8 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY8 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY8_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY8_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ8 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ8 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ8_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ8_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity8 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset8 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed8 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation8 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter8 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path8 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew8 ("Skew", Float) = 0
+                    _Skew8 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew8 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape8 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode8 ("Mode", Int) = 0
@@ -1231,23 +1238,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect8 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass8 ("", Float) = 0
         [HideInInspector] _LayerTotals8 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel8 ("Text 8", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel8 ("Text 8", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use9) && _Use9 == 0
-        [HideInInspector][Toggle] _Use9 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use9 ("", Float) = 0
         [HideInInspector] m_start_text_pass9 (" --{reference_property:_Use9}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace9 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex9 ("Root", Int) = 0
-            [Text] _TextInput9 ("Text", Int) = 0
-            [HideInInspector] _FontIndex9 ("Font", Int) = 0
+            [TypographyText] _TextInput9 ("Text", Int) = 0
             [HDR] _TextColor9 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode9 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode9 ("Blend Mode", Int) = 0
             [Vector3] _Position9 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation9 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale9 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot9 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator9 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter9 ("Typewriter", Float) = 0
@@ -1314,21 +1319,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater9 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path9 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX9 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX9 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX9_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX9_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY9 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY9 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY9_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY9_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ9 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ9 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ9_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ9_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity9 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset9 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed9 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation9 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter9 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path9 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew9 ("Skew", Float) = 0
+                    _Skew9 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew9 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape9 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode9 ("Mode", Int) = 0
@@ -1363,23 +1371,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect9 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass9 ("", Float) = 0
         [HideInInspector] _LayerTotals9 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel9 ("Text 9", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel9 ("Text 9", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use10) && _Use10 == 0
-        [HideInInspector][Toggle] _Use10 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use10 ("", Float) = 0
         [HideInInspector] m_start_text_pass10 (" --{reference_property:_Use10}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace10 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex10 ("Root", Int) = 0
-            [Text] _TextInput10 ("Text", Int) = 0
-            [HideInInspector] _FontIndex10 ("Font", Int) = 0
+            [TypographyText] _TextInput10 ("Text", Int) = 0
             [HDR] _TextColor10 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode10 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode10 ("Blend Mode", Int) = 0
             [Vector3] _Position10 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation10 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale10 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot10 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator10 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter10 ("Typewriter", Float) = 0
@@ -1446,21 +1452,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater10 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path10 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX10 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX10 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX10_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX10_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY10 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY10 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY10_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY10_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ10 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ10 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ10_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ10_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity10 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset10 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed10 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation10 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter10 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path10 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew10 ("Skew", Float) = 0
+                    _Skew10 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew10 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape10 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode10 ("Mode", Int) = 0
@@ -1495,23 +1504,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect10 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass10 ("", Float) = 0
         [HideInInspector] _LayerTotals10 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel10 ("Text 10", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel10 ("Text 10", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use11) && _Use11 == 0
-        [HideInInspector][Toggle] _Use11 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use11 ("", Float) = 0
         [HideInInspector] m_start_text_pass11 (" --{reference_property:_Use11}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace11 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex11 ("Root", Int) = 0
-            [Text] _TextInput11 ("Text", Int) = 0
-            [HideInInspector] _FontIndex11 ("Font", Int) = 0
+            [TypographyText] _TextInput11 ("Text", Int) = 0
             [HDR] _TextColor11 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode11 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode11 ("Blend Mode", Int) = 0
             [Vector3] _Position11 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation11 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale11 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot11 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator11 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter11 ("Typewriter", Float) = 0
@@ -1578,21 +1585,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater11 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path11 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX11 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX11 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX11_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX11_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY11 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY11 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY11_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY11_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ11 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ11 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ11_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ11_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity11 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset11 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed11 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation11 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter11 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path11 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew11 ("Skew", Float) = 0
+                    _Skew11 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew11 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape11 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode11 ("Mode", Int) = 0
@@ -1627,23 +1637,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect11 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass11 ("", Float) = 0
         [HideInInspector] _LayerTotals11 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel11 ("Text 11", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel11 ("Text 11", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use12) && _Use12 == 0
-        [HideInInspector][Toggle] _Use12 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use12 ("", Float) = 0
         [HideInInspector] m_start_text_pass12 (" --{reference_property:_Use12}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace12 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex12 ("Root", Int) = 0
-            [Text] _TextInput12 ("Text", Int) = 0
-            [HideInInspector] _FontIndex12 ("Font", Int) = 0
+            [TypographyText] _TextInput12 ("Text", Int) = 0
             [HDR] _TextColor12 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode12 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode12 ("Blend Mode", Int) = 0
             [Vector3] _Position12 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation12 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale12 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot12 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator12 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter12 ("Typewriter", Float) = 0
@@ -1710,21 +1718,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater12 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path12 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX12 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX12 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX12_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX12_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY12 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY12 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY12_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY12_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ12 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ12 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ12_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ12_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity12 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset12 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed12 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation12 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter12 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path12 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew12 ("Skew", Float) = 0
+                    _Skew12 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew12 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape12 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode12 ("Mode", Int) = 0
@@ -1759,23 +1770,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect12 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass12 ("", Float) = 0
         [HideInInspector] _LayerTotals12 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel12 ("Text 12", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel12 ("Text 12", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use13) && _Use13 == 0
-        [HideInInspector][Toggle] _Use13 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use13 ("", Float) = 0
         [HideInInspector] m_start_text_pass13 (" --{reference_property:_Use13}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace13 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex13 ("Root", Int) = 0
-            [Text] _TextInput13 ("Text", Int) = 0
-            [HideInInspector] _FontIndex13 ("Font", Int) = 0
+            [TypographyText] _TextInput13 ("Text", Int) = 0
             [HDR] _TextColor13 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode13 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode13 ("Blend Mode", Int) = 0
             [Vector3] _Position13 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation13 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale13 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot13 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator13 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter13 ("Typewriter", Float) = 0
@@ -1842,21 +1851,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater13 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path13 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX13 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX13 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX13_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX13_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY13 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY13 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY13_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY13_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ13 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ13 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ13_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ13_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity13 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset13 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed13 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation13 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter13 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path13 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew13 ("Skew", Float) = 0
+                    _Skew13 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew13 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape13 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode13 ("Mode", Int) = 0
@@ -1891,23 +1903,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect13 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass13 ("", Float) = 0
         [HideInInspector] _LayerTotals13 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel13 ("Text 13", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel13 ("Text 13", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use14) && _Use14 == 0
-        [HideInInspector][Toggle] _Use14 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use14 ("", Float) = 0
         [HideInInspector] m_start_text_pass14 (" --{reference_property:_Use14}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace14 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex14 ("Root", Int) = 0
-            [Text] _TextInput14 ("Text", Int) = 0
-            [HideInInspector] _FontIndex14 ("Font", Int) = 0
+            [TypographyText] _TextInput14 ("Text", Int) = 0
             [HDR] _TextColor14 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode14 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode14 ("Blend Mode", Int) = 0
             [Vector3] _Position14 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation14 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale14 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot14 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator14 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter14 ("Typewriter", Float) = 0
@@ -1974,21 +1984,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater14 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path14 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX14 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX14 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX14_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX14_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY14 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY14 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY14_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY14_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ14 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ14 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ14_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ14_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity14 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset14 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed14 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation14 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter14 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path14 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew14 ("Skew", Float) = 0
+                    _Skew14 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew14 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape14 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode14 ("Mode", Int) = 0
@@ -2023,23 +2036,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect14 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass14 ("", Float) = 0
         [HideInInspector] _LayerTotals14 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel14 ("Text 14", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel14 ("Text 14", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use15) && _Use15 == 0
-        [HideInInspector][Toggle] _Use15 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use15 ("", Float) = 0
         [HideInInspector] m_start_text_pass15 (" --{reference_property:_Use15}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace15 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex15 ("Root", Int) = 0
-            [Text] _TextInput15 ("Text", Int) = 0
-            [HideInInspector] _FontIndex15 ("Font", Int) = 0
+            [TypographyText] _TextInput15 ("Text", Int) = 0
             [HDR] _TextColor15 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode15 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode15 ("Blend Mode", Int) = 0
             [Vector3] _Position15 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation15 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale15 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot15 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator15 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter15 ("Typewriter", Float) = 0
@@ -2106,21 +2117,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater15 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path15 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX15 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX15 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX15_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX15_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY15 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY15 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY15_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY15_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ15 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ15 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ15_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ15_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity15 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset15 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed15 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation15 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter15 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path15 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew15 ("Skew", Float) = 0
+                    _Skew15 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew15 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape15 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode15 ("Mode", Int) = 0
@@ -2155,23 +2169,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect15 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass15 ("", Float) = 0
         [HideInInspector] _LayerTotals15 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel15 ("Text 15", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel15 ("Text 15", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use16) && _Use16 == 0
-        [HideInInspector][Toggle] _Use16 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use16 ("", Float) = 0
         [HideInInspector] m_start_text_pass16 (" --{reference_property:_Use16}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace16 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex16 ("Root", Int) = 0
-            [Text] _TextInput16 ("Text", Int) = 0
-            [HideInInspector] _FontIndex16 ("Font", Int) = 0
+            [TypographyText] _TextInput16 ("Text", Int) = 0
             [HDR] _TextColor16 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode16 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode16 ("Blend Mode", Int) = 0
             [Vector3] _Position16 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation16 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale16 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot16 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator16 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter16 ("Typewriter", Float) = 0
@@ -2238,21 +2250,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater16 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path16 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX16 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX16 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX16_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX16_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY16 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY16 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY16_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY16_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ16 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ16 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ16_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ16_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity16 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset16 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed16 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation16 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter16 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path16 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew16 ("Skew", Float) = 0
+                    _Skew16 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew16 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape16 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode16 ("Mode", Int) = 0
@@ -2287,23 +2302,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect16 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass16 ("", Float) = 0
         [HideInInspector] _LayerTotals16 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel16 ("Text 16", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel16 ("Text 16", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use17) && _Use17 == 0
-        [HideInInspector][Toggle] _Use17 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use17 ("", Float) = 0
         [HideInInspector] m_start_text_pass17 (" --{reference_property:_Use17}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace17 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex17 ("Root", Int) = 0
-            [Text] _TextInput17 ("Text", Int) = 0
-            [HideInInspector] _FontIndex17 ("Font", Int) = 0
+            [TypographyText] _TextInput17 ("Text", Int) = 0
             [HDR] _TextColor17 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode17 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode17 ("Blend Mode", Int) = 0
             [Vector3] _Position17 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation17 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale17 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot17 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator17 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter17 ("Typewriter", Float) = 0
@@ -2370,21 +2383,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater17 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path17 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX17 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX17 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX17_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX17_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY17 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY17 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY17_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY17_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ17 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ17 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ17_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ17_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity17 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset17 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed17 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation17 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter17 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path17 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew17 ("Skew", Float) = 0
+                    _Skew17 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew17 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape17 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode17 ("Mode", Int) = 0
@@ -2419,23 +2435,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect17 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass17 ("", Float) = 0
         [HideInInspector] _LayerTotals17 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel17 ("Text 17", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel17 ("Text 17", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use18) && _Use18 == 0
-        [HideInInspector][Toggle] _Use18 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use18 ("", Float) = 0
         [HideInInspector] m_start_text_pass18 (" --{reference_property:_Use18}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace18 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex18 ("Root", Int) = 0
-            [Text] _TextInput18 ("Text", Int) = 0
-            [HideInInspector] _FontIndex18 ("Font", Int) = 0
+            [TypographyText] _TextInput18 ("Text", Int) = 0
             [HDR] _TextColor18 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode18 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode18 ("Blend Mode", Int) = 0
             [Vector3] _Position18 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation18 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale18 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot18 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator18 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter18 ("Typewriter", Float) = 0
@@ -2502,21 +2516,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater18 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path18 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX18 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX18 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX18_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX18_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY18 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY18 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY18_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY18_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ18 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ18 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ18_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ18_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity18 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset18 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed18 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation18 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter18 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path18 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew18 ("Skew", Float) = 0
+                    _Skew18 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew18 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape18 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode18 ("Mode", Int) = 0
@@ -2551,23 +2568,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect18 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass18 ("", Float) = 0
         [HideInInspector] _LayerTotals18 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel18 ("Text 18", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel18 ("Text 18", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use19) && _Use19 == 0
-        [HideInInspector][Toggle] _Use19 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use19 ("", Float) = 0
         [HideInInspector] m_start_text_pass19 (" --{reference_property:_Use19}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace19 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex19 ("Root", Int) = 0
-            [Text] _TextInput19 ("Text", Int) = 0
-            [HideInInspector] _FontIndex19 ("Font", Int) = 0
+            [TypographyText] _TextInput19 ("Text", Int) = 0
             [HDR] _TextColor19 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode19 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode19 ("Blend Mode", Int) = 0
             [Vector3] _Position19 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation19 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale19 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot19 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator19 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter19 ("Typewriter", Float) = 0
@@ -2634,21 +2649,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater19 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path19 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX19 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX19 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX19_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX19_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY19 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY19 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY19_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY19_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ19 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ19 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ19_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ19_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity19 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset19 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed19 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation19 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter19 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path19 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew19 ("Skew", Float) = 0
+                    _Skew19 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew19 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape19 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode19 ("Mode", Int) = 0
@@ -2683,23 +2701,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect19 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass19 ("", Float) = 0
         [HideInInspector] _LayerTotals19 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel19 ("Text 19", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel19 ("Text 19", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use20) && _Use20 == 0
-        [HideInInspector][Toggle] _Use20 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use20 ("", Float) = 0
         [HideInInspector] m_start_text_pass20 (" --{reference_property:_Use20}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace20 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex20 ("Root", Int) = 0
-            [Text] _TextInput20 ("Text", Int) = 0
-            [HideInInspector] _FontIndex20 ("Font", Int) = 0
+            [TypographyText] _TextInput20 ("Text", Int) = 0
             [HDR] _TextColor20 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode20 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode20 ("Blend Mode", Int) = 0
             [Vector3] _Position20 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation20 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale20 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot20 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator20 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter20 ("Typewriter", Float) = 0
@@ -2766,21 +2782,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater20 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path20 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX20 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX20 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX20_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX20_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY20 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY20 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY20_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY20_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ20 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ20 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ20_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ20_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity20 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset20 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed20 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation20 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter20 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path20 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew20 ("Skew", Float) = 0
+                    _Skew20 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew20 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape20 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode20 ("Mode", Int) = 0
@@ -2815,23 +2834,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect20 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass20 ("", Float) = 0
         [HideInInspector] _LayerTotals20 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel20 ("Text 20", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel20 ("Text 20", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use21) && _Use21 == 0
-        [HideInInspector][Toggle] _Use21 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use21 ("", Float) = 0
         [HideInInspector] m_start_text_pass21 (" --{reference_property:_Use21}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace21 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex21 ("Root", Int) = 0
-            [Text] _TextInput21 ("Text", Int) = 0
-            [HideInInspector] _FontIndex21 ("Font", Int) = 0
+            [TypographyText] _TextInput21 ("Text", Int) = 0
             [HDR] _TextColor21 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode21 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode21 ("Blend Mode", Int) = 0
             [Vector3] _Position21 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation21 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale21 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot21 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator21 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter21 ("Typewriter", Float) = 0
@@ -2898,21 +2915,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater21 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path21 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX21 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX21 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX21_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX21_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY21 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY21 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY21_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY21_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ21 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ21 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ21_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ21_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity21 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset21 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed21 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation21 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter21 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path21 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew21 ("Skew", Float) = 0
+                    _Skew21 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew21 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape21 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode21 ("Mode", Int) = 0
@@ -2947,23 +2967,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect21 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass21 ("", Float) = 0
         [HideInInspector] _LayerTotals21 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel21 ("Text 21", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel21 ("Text 21", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use22) && _Use22 == 0
-        [HideInInspector][Toggle] _Use22 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use22 ("", Float) = 0
         [HideInInspector] m_start_text_pass22 (" --{reference_property:_Use22}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace22 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex22 ("Root", Int) = 0
-            [Text] _TextInput22 ("Text", Int) = 0
-            [HideInInspector] _FontIndex22 ("Font", Int) = 0
+            [TypographyText] _TextInput22 ("Text", Int) = 0
             [HDR] _TextColor22 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode22 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode22 ("Blend Mode", Int) = 0
             [Vector3] _Position22 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation22 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale22 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot22 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator22 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter22 ("Typewriter", Float) = 0
@@ -3030,21 +3048,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater22 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path22 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX22 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX22 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX22_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX22_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY22 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY22 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY22_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY22_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ22 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ22 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ22_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ22_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity22 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset22 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed22 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation22 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter22 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path22 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew22 ("Skew", Float) = 0
+                    _Skew22 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew22 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape22 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode22 ("Mode", Int) = 0
@@ -3079,23 +3100,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect22 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass22 ("", Float) = 0
         [HideInInspector] _LayerTotals22 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel22 ("Text 22", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel22 ("Text 22", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use23) && _Use23 == 0
-        [HideInInspector][Toggle] _Use23 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use23 ("", Float) = 0
         [HideInInspector] m_start_text_pass23 (" --{reference_property:_Use23}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace23 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex23 ("Root", Int) = 0
-            [Text] _TextInput23 ("Text", Int) = 0
-            [HideInInspector] _FontIndex23 ("Font", Int) = 0
+            [TypographyText] _TextInput23 ("Text", Int) = 0
             [HDR] _TextColor23 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode23 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode23 ("Blend Mode", Int) = 0
             [Vector3] _Position23 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation23 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale23 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot23 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator23 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter23 ("Typewriter", Float) = 0
@@ -3162,21 +3181,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater23 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path23 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX23 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX23 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX23_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX23_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY23 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY23 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY23_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY23_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ23 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ23 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ23_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ23_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity23 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset23 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed23 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation23 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter23 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path23 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew23 ("Skew", Float) = 0
+                    _Skew23 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew23 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape23 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode23 ("Mode", Int) = 0
@@ -3211,23 +3233,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect23 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass23 ("", Float) = 0
         [HideInInspector] _LayerTotals23 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel23 ("Text 23", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel23 ("Text 23", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use24) && _Use24 == 0
-        [HideInInspector][Toggle] _Use24 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use24 ("", Float) = 0
         [HideInInspector] m_start_text_pass24 (" --{reference_property:_Use24}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace24 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex24 ("Root", Int) = 0
-            [Text] _TextInput24 ("Text", Int) = 0
-            [HideInInspector] _FontIndex24 ("Font", Int) = 0
+            [TypographyText] _TextInput24 ("Text", Int) = 0
             [HDR] _TextColor24 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode24 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode24 ("Blend Mode", Int) = 0
             [Vector3] _Position24 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation24 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale24 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot24 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator24 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter24 ("Typewriter", Float) = 0
@@ -3294,21 +3314,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater24 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path24 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX24 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX24 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX24_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX24_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY24 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY24 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY24_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY24_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ24 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ24 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ24_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ24_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity24 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset24 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed24 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation24 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter24 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path24 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew24 ("Skew", Float) = 0
+                    _Skew24 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew24 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape24 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode24 ("Mode", Int) = 0
@@ -3343,23 +3366,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect24 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass24 ("", Float) = 0
         [HideInInspector] _LayerTotals24 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel24 ("Text 24", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel24 ("Text 24", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use25) && _Use25 == 0
-        [HideInInspector][Toggle] _Use25 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use25 ("", Float) = 0
         [HideInInspector] m_start_text_pass25 (" --{reference_property:_Use25}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace25 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex25 ("Root", Int) = 0
-            [Text] _TextInput25 ("Text", Int) = 0
-            [HideInInspector] _FontIndex25 ("Font", Int) = 0
+            [TypographyText] _TextInput25 ("Text", Int) = 0
             [HDR] _TextColor25 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode25 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode25 ("Blend Mode", Int) = 0
             [Vector3] _Position25 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation25 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale25 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot25 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator25 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter25 ("Typewriter", Float) = 0
@@ -3426,21 +3447,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater25 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path25 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX25 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX25 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX25_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX25_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY25 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY25 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY25_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY25_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ25 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ25 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ25_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ25_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity25 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset25 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed25 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation25 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter25 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path25 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew25 ("Skew", Float) = 0
+                    _Skew25 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew25 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape25 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode25 ("Mode", Int) = 0
@@ -3475,23 +3499,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect25 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass25 ("", Float) = 0
         [HideInInspector] _LayerTotals25 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel25 ("Text 25", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel25 ("Text 25", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use26) && _Use26 == 0
-        [HideInInspector][Toggle] _Use26 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use26 ("", Float) = 0
         [HideInInspector] m_start_text_pass26 (" --{reference_property:_Use26}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace26 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex26 ("Root", Int) = 0
-            [Text] _TextInput26 ("Text", Int) = 0
-            [HideInInspector] _FontIndex26 ("Font", Int) = 0
+            [TypographyText] _TextInput26 ("Text", Int) = 0
             [HDR] _TextColor26 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode26 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode26 ("Blend Mode", Int) = 0
             [Vector3] _Position26 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation26 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale26 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot26 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator26 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter26 ("Typewriter", Float) = 0
@@ -3558,21 +3580,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater26 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path26 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX26 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX26 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX26_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX26_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY26 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY26 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY26_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY26_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ26 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ26 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ26_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ26_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity26 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset26 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed26 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation26 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter26 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path26 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew26 ("Skew", Float) = 0
+                    _Skew26 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew26 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape26 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode26 ("Mode", Int) = 0
@@ -3607,23 +3632,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect26 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass26 ("", Float) = 0
         [HideInInspector] _LayerTotals26 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel26 ("Text 26", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel26 ("Text 26", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use27) && _Use27 == 0
-        [HideInInspector][Toggle] _Use27 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use27 ("", Float) = 0
         [HideInInspector] m_start_text_pass27 (" --{reference_property:_Use27}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace27 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex27 ("Root", Int) = 0
-            [Text] _TextInput27 ("Text", Int) = 0
-            [HideInInspector] _FontIndex27 ("Font", Int) = 0
+            [TypographyText] _TextInput27 ("Text", Int) = 0
             [HDR] _TextColor27 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode27 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode27 ("Blend Mode", Int) = 0
             [Vector3] _Position27 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation27 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale27 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot27 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator27 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter27 ("Typewriter", Float) = 0
@@ -3690,21 +3713,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater27 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path27 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX27 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX27 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX27_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX27_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY27 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY27 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY27_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY27_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ27 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ27 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ27_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ27_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity27 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset27 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed27 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation27 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter27 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path27 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew27 ("Skew", Float) = 0
+                    _Skew27 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew27 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape27 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode27 ("Mode", Int) = 0
@@ -3739,23 +3765,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect27 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass27 ("", Float) = 0
         [HideInInspector] _LayerTotals27 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel27 ("Text 27", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel27 ("Text 27", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use28) && _Use28 == 0
-        [HideInInspector][Toggle] _Use28 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use28 ("", Float) = 0
         [HideInInspector] m_start_text_pass28 (" --{reference_property:_Use28}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace28 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex28 ("Root", Int) = 0
-            [Text] _TextInput28 ("Text", Int) = 0
-            [HideInInspector] _FontIndex28 ("Font", Int) = 0
+            [TypographyText] _TextInput28 ("Text", Int) = 0
             [HDR] _TextColor28 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode28 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode28 ("Blend Mode", Int) = 0
             [Vector3] _Position28 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation28 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale28 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot28 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator28 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter28 ("Typewriter", Float) = 0
@@ -3822,21 +3846,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater28 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path28 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX28 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX28 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX28_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX28_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY28 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY28 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY28_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY28_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ28 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ28 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ28_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ28_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity28 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset28 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed28 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation28 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter28 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path28 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew28 ("Skew", Float) = 0
+                    _Skew28 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew28 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape28 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode28 ("Mode", Int) = 0
@@ -3871,23 +3898,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect28 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass28 ("", Float) = 0
         [HideInInspector] _LayerTotals28 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel28 ("Text 28", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel28 ("Text 28", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use29) && _Use29 == 0
-        [HideInInspector][Toggle] _Use29 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use29 ("", Float) = 0
         [HideInInspector] m_start_text_pass29 (" --{reference_property:_Use29}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace29 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex29 ("Root", Int) = 0
-            [Text] _TextInput29 ("Text", Int) = 0
-            [HideInInspector] _FontIndex29 ("Font", Int) = 0
+            [TypographyText] _TextInput29 ("Text", Int) = 0
             [HDR] _TextColor29 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode29 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode29 ("Blend Mode", Int) = 0
             [Vector3] _Position29 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation29 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale29 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot29 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator29 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter29 ("Typewriter", Float) = 0
@@ -3954,21 +3979,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater29 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path29 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX29 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX29 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX29_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX29_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY29 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY29 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY29_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY29_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ29 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ29 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ29_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ29_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity29 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset29 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed29 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation29 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter29 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path29 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew29 ("Skew", Float) = 0
+                    _Skew29 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew29 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape29 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode29 ("Mode", Int) = 0
@@ -4003,23 +4031,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect29 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass29 ("", Float) = 0
         [HideInInspector] _LayerTotals29 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel29 ("Text 29", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel29 ("Text 29", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use30) && _Use30 == 0
-        [HideInInspector][Toggle] _Use30 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use30 ("", Float) = 0
         [HideInInspector] m_start_text_pass30 (" --{reference_property:_Use30}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace30 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex30 ("Root", Int) = 0
-            [Text] _TextInput30 ("Text", Int) = 0
-            [HideInInspector] _FontIndex30 ("Font", Int) = 0
+            [TypographyText] _TextInput30 ("Text", Int) = 0
             [HDR] _TextColor30 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode30 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode30 ("Blend Mode", Int) = 0
             [Vector3] _Position30 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation30 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale30 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot30 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator30 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter30 ("Typewriter", Float) = 0
@@ -4086,21 +4112,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater30 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path30 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX30 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX30 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX30_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX30_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY30 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY30 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY30_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY30_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ30 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ30 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ30_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ30_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity30 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset30 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed30 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation30 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter30 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path30 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew30 ("Skew", Float) = 0
+                    _Skew30 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew30 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape30 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode30 ("Mode", Int) = 0
@@ -4135,23 +4164,21 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect30 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass30 ("", Float) = 0
         [HideInInspector] _LayerTotals30 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel30 ("Text 30", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel30 ("Text 30", Int) = 0
         //endex
 
         //ifex isNotAnimated(_Use31) && _Use31 == 0
-        [HideInInspector][Toggle] _Use31 ("", Float) = 0
+        [HideInInspector][ToggleUI] _Use31 ("", Float) = 0
         [HideInInspector] m_start_text_pass31 (" --{reference_property:_Use31}", Float) = 0
             [Enum(Screen, 0, World, 1)] _WorldSpace31 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _RootIndex31 ("Root", Int) = 0
-            [Text] _TextInput31 ("Text", Int) = 0
-            [HideInInspector] _FontIndex31 ("Font", Int) = 0
+            [TypographyText] _TextInput31 ("Text", Int) = 0
             [HDR] _TextColor31 ("Color", Color) = (1, 1, 1, 1)
-            [BlendMode] _BlendMode31 ("Blend Mode", Int) = 0
+            [TypographyBlendMode] _BlendMode31 ("Blend Mode", Int) = 0
             [Vector3] _Position31 ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _Rotation31 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _Scale31 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _Pivot31 ("Pivot", Vector) = (0, 0, 0, 0)
-            [Space(8)]
 
             [HideInInspector] m_start_animator31 ("Animator", Float) = 0
                 [HideInInspector] m_start_typewriter31 ("Typewriter", Float) = 0
@@ -4218,21 +4245,24 @@ Shader "GekikaraStore/dev/Typography"
                 [HideInInspector] m_end_repeater31 ("Repeater", Float) = 0
 
                 [HideInInspector] m_start_curve_path31 ("Curve Path", Float) = 0
-                    [BakedCurve]_CurveX31 ("X Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveX31 ("X Curve", Int) = 0
                     [HideInInspector]_CurveDataX31_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataX31_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveY31 ("Y Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveY31 ("Y Curve", Int) = 0
                     [HideInInspector]_CurveDataY31_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataY31_1 ("", Vector) = (0, 0, 0, 0)
-                    [BakedCurve]_CurveZ31 ("Z Curve", Int) = 0
+                    [TypographyBakedCurve]_CurveZ31 ("Z Curve", Int) = 0
                     [HideInInspector]_CurveDataZ31_0 ("", Vector) = (0, 0, 0, 0)
                     [HideInInspector]_CurveDataZ31_1 ("", Vector) = (0, 0, 0, 0)
                     _CurveIntensity31 ("Intensity", Range(0, 1)) = 0
                     _CurveOffset31 ("Offset", Range(0, 1)) = 0
                     _CurveSpeed31 ("Speed", Range(-1, 1)) = 0
                     _CurveRotation31 ("Rotation", Range(0, 1)) = 0
-                    [HideInInspector]_CurveCenter31 ("", Vector) = (-1, -1, -1, 0)
                 [HideInInspector] m_end_curve_path31 ("Curve Path", Float) = 0
+
+                [HideInInspector] m_start_skew31 ("Skew", Float) = 0
+                    _Skew31 ("Skew", Range(-45, 45)) = 0
+                [HideInInspector] m_end_skew31 ("Skew", Float) = 0
 
                 [HideInInspector] m_start_path_shape31 ("Path Shape", Float) = 0
                     [Enum(Off, 0, Circle, 1, Rectangle, 2)] _PathShapeMode31 ("Mode", Int) = 0
@@ -4267,7 +4297,7 @@ Shader "GekikaraStore/dev/Typography"
             [HideInInspector] m_end_effect31 ("Effector", Float) = 0
         [HideInInspector] m_end_text_pass31 ("", Float) = 0
         [HideInInspector] _LayerTotals31 ("", Vector) = (0, 0, 0, 0)
-        [DynamicThryLabel] _TextLabel31 ("Text 31", Int) = 0
+        [TypographyDynamicThryLabel] _TextLabel31 ("Text 31", Int) = 0
         //endex
         // <<< AUTOGEN_LAYERS_END >>>
 
@@ -4283,9 +4313,9 @@ Shader "GekikaraStore/dev/Typography"
             _FadeDistance ("Fade Distance", Float) = 100
 
             [HideInInspector] m_start_stencil_settings ("Stencil", Float) = 0
-                _TextStencilRef ("Reference", Range(0, 255)) = 0
-                _TextStencilReadMask ("Read Mask", Range(0, 255)) = 255
-                _TextStencilWriteMask ("Write Mask", Range(0, 255)) = 255
+                [IntRange] _TextStencilRef ("Reference", Range(0, 255)) = 0
+                [IntRange] _TextStencilReadMask ("Read Mask", Range(0, 255)) = 255
+                [IntRange] _TextStencilWriteMask ("Write Mask", Range(0, 255)) = 255
                 [Enum(UnityEngine.Rendering.CompareFunction)] _TextStencilComp ("Compare", Float) = 8
                 [Enum(UnityEngine.Rendering.StencilOp)] _TextStencilPass ("Pass", Float) = 0
                 [Enum(UnityEngine.Rendering.StencilOp)] _TextStencilFail ("Fail", Float) = 0
@@ -4322,7 +4352,10 @@ Shader "GekikaraStore/dev/Typography"
             "VRCFallback" = "Hidden"
         }
 
-        //ifex _TextBlendPassUse == 0
+        // Strip GrabPass only when every layer is guaranteed unable to request
+        // a non-Normal blend. Reading the source properties here avoids a stale
+        // derived material flag after Paste, Reset, Undo, or animation tagging.
+        //ifex ((isNotAnimated(_Use0) && _Use0 == 0) || (isNotAnimated(_BlendMode0) && _BlendMode0 == 0)) && ((isNotAnimated(_Use1) && _Use1 == 0) || (isNotAnimated(_BlendMode1) && _BlendMode1 == 0)) && ((isNotAnimated(_Use2) && _Use2 == 0) || (isNotAnimated(_BlendMode2) && _BlendMode2 == 0)) && ((isNotAnimated(_Use3) && _Use3 == 0) || (isNotAnimated(_BlendMode3) && _BlendMode3 == 0)) && ((isNotAnimated(_Use4) && _Use4 == 0) || (isNotAnimated(_BlendMode4) && _BlendMode4 == 0)) && ((isNotAnimated(_Use5) && _Use5 == 0) || (isNotAnimated(_BlendMode5) && _BlendMode5 == 0)) && ((isNotAnimated(_Use6) && _Use6 == 0) || (isNotAnimated(_BlendMode6) && _BlendMode6 == 0)) && ((isNotAnimated(_Use7) && _Use7 == 0) || (isNotAnimated(_BlendMode7) && _BlendMode7 == 0)) && ((isNotAnimated(_Use8) && _Use8 == 0) || (isNotAnimated(_BlendMode8) && _BlendMode8 == 0)) && ((isNotAnimated(_Use9) && _Use9 == 0) || (isNotAnimated(_BlendMode9) && _BlendMode9 == 0)) && ((isNotAnimated(_Use10) && _Use10 == 0) || (isNotAnimated(_BlendMode10) && _BlendMode10 == 0)) && ((isNotAnimated(_Use11) && _Use11 == 0) || (isNotAnimated(_BlendMode11) && _BlendMode11 == 0)) && ((isNotAnimated(_Use12) && _Use12 == 0) || (isNotAnimated(_BlendMode12) && _BlendMode12 == 0)) && ((isNotAnimated(_Use13) && _Use13 == 0) || (isNotAnimated(_BlendMode13) && _BlendMode13 == 0)) && ((isNotAnimated(_Use14) && _Use14 == 0) || (isNotAnimated(_BlendMode14) && _BlendMode14 == 0)) && ((isNotAnimated(_Use15) && _Use15 == 0) || (isNotAnimated(_BlendMode15) && _BlendMode15 == 0)) && ((isNotAnimated(_Use16) && _Use16 == 0) || (isNotAnimated(_BlendMode16) && _BlendMode16 == 0)) && ((isNotAnimated(_Use17) && _Use17 == 0) || (isNotAnimated(_BlendMode17) && _BlendMode17 == 0)) && ((isNotAnimated(_Use18) && _Use18 == 0) || (isNotAnimated(_BlendMode18) && _BlendMode18 == 0)) && ((isNotAnimated(_Use19) && _Use19 == 0) || (isNotAnimated(_BlendMode19) && _BlendMode19 == 0)) && ((isNotAnimated(_Use20) && _Use20 == 0) || (isNotAnimated(_BlendMode20) && _BlendMode20 == 0)) && ((isNotAnimated(_Use21) && _Use21 == 0) || (isNotAnimated(_BlendMode21) && _BlendMode21 == 0)) && ((isNotAnimated(_Use22) && _Use22 == 0) || (isNotAnimated(_BlendMode22) && _BlendMode22 == 0)) && ((isNotAnimated(_Use23) && _Use23 == 0) || (isNotAnimated(_BlendMode23) && _BlendMode23 == 0)) && ((isNotAnimated(_Use24) && _Use24 == 0) || (isNotAnimated(_BlendMode24) && _BlendMode24 == 0)) && ((isNotAnimated(_Use25) && _Use25 == 0) || (isNotAnimated(_BlendMode25) && _BlendMode25 == 0)) && ((isNotAnimated(_Use26) && _Use26 == 0) || (isNotAnimated(_BlendMode26) && _BlendMode26 == 0)) && ((isNotAnimated(_Use27) && _Use27 == 0) || (isNotAnimated(_BlendMode27) && _BlendMode27 == 0)) && ((isNotAnimated(_Use28) && _Use28 == 0) || (isNotAnimated(_BlendMode28) && _BlendMode28 == 0)) && ((isNotAnimated(_Use29) && _Use29 == 0) || (isNotAnimated(_BlendMode29) && _BlendMode29 == 0)) && ((isNotAnimated(_Use30) && _Use30 == 0) || (isNotAnimated(_BlendMode30) && _BlendMode30 == 0)) && ((isNotAnimated(_Use31) && _Use31 == 0) || (isNotAnimated(_BlendMode31) && _BlendMode31 == 0))
         GrabPass { "_TextGrabTexture" }
         //endex
 
@@ -4383,6 +4416,7 @@ Shader "GekikaraStore/dev/Typography"
             float4 _RootScale4;
 
             #include "Include/Constants.hlsl"
+            #include "Include/TextGroup.hlsl"
             #include "Include/Core.hlsl"
             #include "Include/Noise.hlsl"
             #include "Include/Curve.hlsl"
@@ -4396,7 +4430,8 @@ Shader "GekikaraStore/dev/Typography"
             struct WindowComponent { int hide, visible, animating; };
             struct TypewriterComponent { int mode, direction, group_by, centering; float smoothness, center_smooth; TypewriterPhase in_phase; TypewriterPhase out_phase; WindowComponent window; };
             struct SpacingComponent { float spacing; int anchor; };
-            struct CurveComponent { float4 x_0, x_1, y_0, y_1, z_0, z_1; float intensity, offset, speed, rotation; float4 center; };
+            struct SkewComponent { float angle; };
+            struct CurveComponent { float4 x_0, x_1, y_0, y_1, z_0, z_1; float intensity, offset, speed, rotation; };
             struct PathShapeComponent { int mode; float offset, speed, rotation, standing; float4 size; };
             struct ShakeComponent { float intensity, frequency; int group_by; };
             struct ScatterComponent { int direction, group_by; float progress, fade; float3 distance, rotation, scale; };
@@ -4424,6 +4459,7 @@ Shader "GekikaraStore/dev/Typography"
                 AppearanceComponent appearance;
                 TypewriterComponent typewriter;
                 SpacingComponent spacing;
+                SkewComponent skew;
                 CurveComponent curve;
                 PathShapeComponent path_shape;
                 ShakeComponent shake;
@@ -4435,212 +4471,15 @@ Shader "GekikaraStore/dev/Typography"
             };
 
             #include "Include/LayerMacros.hlsl"
-
-            // Per-layer uniforms — modify field set in Include/LayerMacros.hlsl
-            //ifex isNotAnimated(_Use0) && _Use0 == 0
-            DEFINE_LAYER_UNIFORMS(0);
-            //endex
-            //ifex isNotAnimated(_Use1) && _Use1 == 0
-            DEFINE_LAYER_UNIFORMS(1);
-            //endex
-            //ifex isNotAnimated(_Use2) && _Use2 == 0
-            DEFINE_LAYER_UNIFORMS(2);
-            //endex
-            //ifex isNotAnimated(_Use3) && _Use3 == 0
-            DEFINE_LAYER_UNIFORMS(3);
-            //endex
-            //ifex isNotAnimated(_Use4) && _Use4 == 0
-            DEFINE_LAYER_UNIFORMS(4);
-            //endex
-            //ifex isNotAnimated(_Use5) && _Use5 == 0
-            DEFINE_LAYER_UNIFORMS(5);
-            //endex
-            //ifex isNotAnimated(_Use6) && _Use6 == 0
-            DEFINE_LAYER_UNIFORMS(6);
-            //endex
-            //ifex isNotAnimated(_Use7) && _Use7 == 0
-            DEFINE_LAYER_UNIFORMS(7);
-            //endex
-            //ifex isNotAnimated(_Use8) && _Use8 == 0
-            DEFINE_LAYER_UNIFORMS(8);
-            //endex
-            //ifex isNotAnimated(_Use9) && _Use9 == 0
-            DEFINE_LAYER_UNIFORMS(9);
-            //endex
-            //ifex isNotAnimated(_Use10) && _Use10 == 0
-            DEFINE_LAYER_UNIFORMS(10);
-            //endex
-            //ifex isNotAnimated(_Use11) && _Use11 == 0
-            DEFINE_LAYER_UNIFORMS(11);
-            //endex
-            //ifex isNotAnimated(_Use12) && _Use12 == 0
-            DEFINE_LAYER_UNIFORMS(12);
-            //endex
-            //ifex isNotAnimated(_Use13) && _Use13 == 0
-            DEFINE_LAYER_UNIFORMS(13);
-            //endex
-            //ifex isNotAnimated(_Use14) && _Use14 == 0
-            DEFINE_LAYER_UNIFORMS(14);
-            //endex
-            //ifex isNotAnimated(_Use15) && _Use15 == 0
-            DEFINE_LAYER_UNIFORMS(15);
-            //endex
-            //ifex isNotAnimated(_Use16) && _Use16 == 0
-            DEFINE_LAYER_UNIFORMS(16);
-            //endex
-            //ifex isNotAnimated(_Use17) && _Use17 == 0
-            DEFINE_LAYER_UNIFORMS(17);
-            //endex
-            //ifex isNotAnimated(_Use18) && _Use18 == 0
-            DEFINE_LAYER_UNIFORMS(18);
-            //endex
-            //ifex isNotAnimated(_Use19) && _Use19 == 0
-            DEFINE_LAYER_UNIFORMS(19);
-            //endex
-            //ifex isNotAnimated(_Use20) && _Use20 == 0
-            DEFINE_LAYER_UNIFORMS(20);
-            //endex
-            //ifex isNotAnimated(_Use21) && _Use21 == 0
-            DEFINE_LAYER_UNIFORMS(21);
-            //endex
-            //ifex isNotAnimated(_Use22) && _Use22 == 0
-            DEFINE_LAYER_UNIFORMS(22);
-            //endex
-            //ifex isNotAnimated(_Use23) && _Use23 == 0
-            DEFINE_LAYER_UNIFORMS(23);
-            //endex
-            //ifex isNotAnimated(_Use24) && _Use24 == 0
-            DEFINE_LAYER_UNIFORMS(24);
-            //endex
-            //ifex isNotAnimated(_Use25) && _Use25 == 0
-            DEFINE_LAYER_UNIFORMS(25);
-            //endex
-            //ifex isNotAnimated(_Use26) && _Use26 == 0
-            DEFINE_LAYER_UNIFORMS(26);
-            //endex
-            //ifex isNotAnimated(_Use27) && _Use27 == 0
-            DEFINE_LAYER_UNIFORMS(27);
-            //endex
-            //ifex isNotAnimated(_Use28) && _Use28 == 0
-            DEFINE_LAYER_UNIFORMS(28);
-            //endex
-            //ifex isNotAnimated(_Use29) && _Use29 == 0
-            DEFINE_LAYER_UNIFORMS(29);
-            //endex
-            //ifex isNotAnimated(_Use30) && _Use30 == 0
-            DEFINE_LAYER_UNIFORMS(30);
-            //endex
-            //ifex isNotAnimated(_Use31) && _Use31 == 0
-            DEFINE_LAYER_UNIFORMS(31);
-            //endex
-
-            //ifex isNotAnimated(_Use0) && _Use0 == 0
-            DEFINE_LAYER_LOADER(0)
-            //endex
-            //ifex isNotAnimated(_Use1) && _Use1 == 0
-            DEFINE_LAYER_LOADER(1)
-            //endex
-            //ifex isNotAnimated(_Use2) && _Use2 == 0
-            DEFINE_LAYER_LOADER(2)
-            //endex
-            //ifex isNotAnimated(_Use3) && _Use3 == 0
-            DEFINE_LAYER_LOADER(3)
-            //endex
-            //ifex isNotAnimated(_Use4) && _Use4 == 0
-            DEFINE_LAYER_LOADER(4)
-            //endex
-            //ifex isNotAnimated(_Use5) && _Use5 == 0
-            DEFINE_LAYER_LOADER(5)
-            //endex
-            //ifex isNotAnimated(_Use6) && _Use6 == 0
-            DEFINE_LAYER_LOADER(6)
-            //endex
-            //ifex isNotAnimated(_Use7) && _Use7 == 0
-            DEFINE_LAYER_LOADER(7)
-            //endex
-            //ifex isNotAnimated(_Use8) && _Use8 == 0
-            DEFINE_LAYER_LOADER(8)
-            //endex
-            //ifex isNotAnimated(_Use9) && _Use9 == 0
-            DEFINE_LAYER_LOADER(9)
-            //endex
-            //ifex isNotAnimated(_Use10) && _Use10 == 0
-            DEFINE_LAYER_LOADER(10)
-            //endex
-            //ifex isNotAnimated(_Use11) && _Use11 == 0
-            DEFINE_LAYER_LOADER(11)
-            //endex
-            //ifex isNotAnimated(_Use12) && _Use12 == 0
-            DEFINE_LAYER_LOADER(12)
-            //endex
-            //ifex isNotAnimated(_Use13) && _Use13 == 0
-            DEFINE_LAYER_LOADER(13)
-            //endex
-            //ifex isNotAnimated(_Use14) && _Use14 == 0
-            DEFINE_LAYER_LOADER(14)
-            //endex
-            //ifex isNotAnimated(_Use15) && _Use15 == 0
-            DEFINE_LAYER_LOADER(15)
-            //endex
-            //ifex isNotAnimated(_Use16) && _Use16 == 0
-            DEFINE_LAYER_LOADER(16)
-            //endex
-            //ifex isNotAnimated(_Use17) && _Use17 == 0
-            DEFINE_LAYER_LOADER(17)
-            //endex
-            //ifex isNotAnimated(_Use18) && _Use18 == 0
-            DEFINE_LAYER_LOADER(18)
-            //endex
-            //ifex isNotAnimated(_Use19) && _Use19 == 0
-            DEFINE_LAYER_LOADER(19)
-            //endex
-            //ifex isNotAnimated(_Use20) && _Use20 == 0
-            DEFINE_LAYER_LOADER(20)
-            //endex
-            //ifex isNotAnimated(_Use21) && _Use21 == 0
-            DEFINE_LAYER_LOADER(21)
-            //endex
-            //ifex isNotAnimated(_Use22) && _Use22 == 0
-            DEFINE_LAYER_LOADER(22)
-            //endex
-            //ifex isNotAnimated(_Use23) && _Use23 == 0
-            DEFINE_LAYER_LOADER(23)
-            //endex
-            //ifex isNotAnimated(_Use24) && _Use24 == 0
-            DEFINE_LAYER_LOADER(24)
-            //endex
-            //ifex isNotAnimated(_Use25) && _Use25 == 0
-            DEFINE_LAYER_LOADER(25)
-            //endex
-            //ifex isNotAnimated(_Use26) && _Use26 == 0
-            DEFINE_LAYER_LOADER(26)
-            //endex
-            //ifex isNotAnimated(_Use27) && _Use27 == 0
-            DEFINE_LAYER_LOADER(27)
-            //endex
-            //ifex isNotAnimated(_Use28) && _Use28 == 0
-            DEFINE_LAYER_LOADER(28)
-            //endex
-            //ifex isNotAnimated(_Use29) && _Use29 == 0
-            DEFINE_LAYER_LOADER(29)
-            //endex
-            //ifex isNotAnimated(_Use30) && _Use30 == 0
-            DEFINE_LAYER_LOADER(30)
-            //endex
-            //ifex isNotAnimated(_Use31) && _Use31 == 0
-            DEFINE_LAYER_LOADER(31)
-            //endex
+            #include "Include/TextLayerBindings.hlsl"
 
             struct appdata_text
             {
                 float4 vertex : POSITION;
-                float3 normal : NORMAL;       // ((line_idx+0.5)/TEXT_LINE_IDX_RANGE, (word_idx+0.5)/TEXT_WORD_IDX_RANGE, baked_line_width_em)
+                float4 normal : NORMAL;       // ((line_idx+0.5)/TEXT_LINE_IDX_RANGE, (word_idx+0.5)/TEXT_WORD_IDX_RANGE, baked_line_width_em, _)
                 float4 tangent : TANGENT;     // (atlas_u, atlas_v, atlas_w, atlas_h)
-                float4 color : COLOR;         // Color32: (char_pos, text_id, char_count, _) — byte-encoded
-                float2 uv : TEXCOORD0;        // (em_x, em_y) per vertex
-                float2 uv3 : TEXCOORD2;       // (em_center_x, em_center_y)
-                float2 uv4 : TEXCOORD3;       // ((repeater_idx + 0.5) / REPEATER_RANGE, cumAdvance × TEXT_GLYPH_SCALE)
-                float3 uv5 : TEXCOORD4;       // (word_center_x, line_center_x, line_center_y)
+                float4 color : COLOR;
+                float4 uv : TEXCOORD0;
                 uint vid : SV_VertexID;       // corner derived as ((vid >> 1) & 1, vid & 1)
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -4652,8 +4491,7 @@ Shader "GekikaraStore/dev/Typography"
                 nointerpolation uint3 char_packed : TEXCOORD1;     // (packed_info, color.rg, color.ba)
                 nointerpolation uint3 outline_packed : TEXCOORD2;  // (width/round, color.rg, color.ba)
                 nointerpolation uint4 noise_packed : TEXCOORD3;
-                nointerpolation float opacity_mult : TEXCOORD4;
-                float4 grabPos : TEXCOORD5;
+                float4 grabPos : TEXCOORD4;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -4668,7 +4506,6 @@ Shader "GekikaraStore/dev/Typography"
                 o.char_packed = uint3(0, pack_f16x2(1, 1), pack_f16x2(1, 1));
                 o.outline_packed = uint3(0, 0, 0);
                 o.noise_packed = uint4(0, 0, 0, 0);
-                o.opacity_mult = 0;
                 o.grabPos = float4(0, 0, 0, 1);
 
                 // COLOR carries (char_pos, text_id, char_count, _) as Color32 bytes.
@@ -4682,6 +4519,7 @@ Shader "GekikaraStore/dev/Typography"
                 TextLayer layer = (TextLayer)0;
                 [forcecase] switch(text_id)
                 {
+                    // <<< AUTOGEN_TEXT_DISPATCH_BEGIN >>>
                     //ifex isNotAnimated(_Use0) && _Use0 == 0
                     DISPATCH_LAYER_CASE(0)
                     //endex
@@ -4778,6 +4616,7 @@ Shader "GekikaraStore/dev/Typography"
                     //ifex isNotAnimated(_Use31) && _Use31 == 0
                     DISPATCH_LAYER_CASE(31)
                     //endex
+                    // <<< AUTOGEN_TEXT_DISPATCH_END >>>
                     default: return o;
                 }
 
@@ -4787,66 +4626,17 @@ Shader "GekikaraStore/dev/Typography"
                 uint word_count = (uint)layer.layout.word_count;
                 uint line_count = (uint)layer.layout.line_count;
 
-                int repeater_idx = (int)(v.uv4.x * TEXT_REPEATER_RANGE + 0.001);
-                // Mesh always carries TEXT_REPEATER_RANGE copies per glyph; cull excess at runtime.
+                int repeater_idx = (int)(v.color.a * 255.0 + 0.5);
                 if (repeater_idx >= layer.repeater.count) return o;
-                float idx_f = (float)repeater_idx;
 
-                float3 abs_pos   = (repeater_idx > 0) ? layer.repeater.absolute_position.xyz * CM_TO_METER_SCALE : float3(0, 0, 0);
-                float3 abs_rot   = (repeater_idx > 0) ? layer.repeater.absolute_rotation.xyz * DEG2_RAD          : float3(0, 0, 0);
-                float3 abs_scale = (repeater_idx > 0) ? layer.repeater.absolute_scale.xyz                        : float3(1, 1, 1);
-
-                float3 copy_offset = layer.repeater.incremental_position.xyz * idx_f * CM_TO_METER_SCALE + abs_pos;
-                float3 copy_rot    = layer.repeater.incremental_rotation.xyz * idx_f * DEG2_RAD          + abs_rot;
-                // max(EPSILON) floors negatives so pow() avoids NaN on user-typed 0/negative scale.
-                // Skip pow() when incremental_scale is the (1,1,1) default — saves 3 pow per vertex per copy.
-                float3 incr_s = max(layer.repeater.incremental_scale.xyz, EPSILON);
-                float3 copy_scale;
-                [branch] if (any(abs(incr_s - 1.0) > EPSILON))
-                    copy_scale = pow(incr_s, idx_f) * abs_scale;
-                else
-                    copy_scale = abs_scale;
-                bool copy_rotated = has_rotation(copy_rot);
-                float3x3 copy_rot_mat = copy_rotated ? rotation_matrix(copy_rot) : IDENTITY_MATRIX3;
-
-                // Repeater Style=Outline forces Stroke on idx≥1 copies, overriding layer.outline.mode.
-                uint effective_outline_mode = (uint)layer.outline.mode;
-                if (layer.repeater.style == 1 && repeater_idx > 0)
-                    effective_outline_mode = 1u;
-
-                float repeater_t = idx_f / max((float)layer.repeater.count - 1.0, 1.0);
-                float alpha_tint = lerp(1.0, layer.repeater.color.a, repeater_t);
-
-                half4 text_color;
-                text_color.rgb = (half3)max(lerp(layer.appearance.color.rgb, layer.repeater.color.rgb, repeater_t), 0.0);
-                text_color.a = (half)saturate(layer.appearance.color.a * alpha_tint);
-
-                half4 outline_color;
-                outline_color.rgb = (half3)max(lerp(layer.outline.color.rgb, layer.repeater.color.rgb, repeater_t), 0.0);
-                outline_color.a = (half)saturate(layer.outline.color.a * alpha_tint);
-
-                // Salt decorrelates Repeater copies for Shake/Scatter randomness.
-                int repeater_salt = repeater_idx * 1009;
-
-                float3 cam_pos = _CameraPosition.xyz * CM_TO_METER_SCALE;
-                float3x3 cam_rot_inv = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
-                float tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
-                #if defined(USING_STEREO_MATRICES)
-                    float aspect = VR_SCREEN_ASPECT;
-                #else
-                    float aspect = get_screen_aspect();
-                #endif
-
-                int unit_pos; uint unit_count;
-                resolve_typewriter_unit(
+                TextGroupUnit typewriter_group = resolve_text_group_unit(
                     layer.typewriter.group_by,
                     char_pos, char_count,
                     word_idx, word_count,
-                    line_idx, line_count,
-                    unit_pos, unit_count);
+                    line_idx, line_count);
 
                 TypewriterResult tw = calculate_typewriter_visibility_full(
-                    unit_pos, unit_count,
+                    typewriter_group.index, typewriter_group.count,
                     layer.typewriter.mode,
                     layer.typewriter.direction,
                     layer.typewriter.in_phase.progress, layer.typewriter.smoothness,
@@ -4854,6 +4644,30 @@ Shader "GekikaraStore/dev/Typography"
                     layer.typewriter.window.hide,
                     layer.typewriter.window.visible, layer.typewriter.window.animating);
                 if (!tw.is_visible) return o;
+
+                float idx_f = (float)repeater_idx;
+                float3 copy_offset = float3(0, 0, 0);
+                float3 copy_scale = float3(1, 1, 1);
+                bool copy_rotated = false;
+                float3x3 copy_rot_mat = IDENTITY_MATRIX3;
+                [branch] if (repeater_idx > 0)
+                {
+                    float3 abs_pos = layer.repeater.absolute_position.xyz * CM_TO_METER_SCALE;
+                    float3 abs_rot = layer.repeater.absolute_rotation.xyz * DEG2_RAD;
+                    float3 abs_scale = layer.repeater.absolute_scale.xyz;
+                    copy_offset = layer.repeater.incremental_position.xyz * idx_f * CM_TO_METER_SCALE + abs_pos;
+                    float3 copy_rot = layer.repeater.incremental_rotation.xyz * idx_f * DEG2_RAD + abs_rot;
+                    float3 incr_s = max(layer.repeater.incremental_scale.xyz, EPSILON);
+                    [branch] if (any(abs(incr_s - 1.0) > EPSILON))
+                        copy_scale = pow(incr_s, idx_f) * abs_scale;
+                    else
+                        copy_scale = abs_scale;
+                    copy_rotated = has_rotation(copy_rot);
+                    [branch] if (copy_rotated)
+                        copy_rot_mat = rotation_matrix(copy_rot);
+                }
+
+                int repeater_salt = repeater_idx * 1009;
 
                 // Bake encodes line-height; runtime applies spacing + anchor.
                 float baked_line_width_em = v.normal.z;
@@ -4870,6 +4684,7 @@ Shader "GekikaraStore/dev/Typography"
 
                 // Centering: shifts visible portion's center to layer center. Layer transform pivot
                 // intentionally stays put (rotation/scale orbit the natural center, not the visible content).
+                float anchor_offset_y = 0.0;
                 [branch] if (layer.typewriter.centering > 0)
                 {
                     bool single_unit_window = (layer.typewriter.mode == TYPEWRITER_MODE_WINDOW)
@@ -4878,19 +4693,21 @@ Shader "GekikaraStore/dev/Typography"
                     {
                         // Pin the sole visible unit's center to the layer origin using baked own-unit
                         // centers. CHAR frame differs: spacing applies to cum advance only, not bearing.
-                        float cum = v.uv4.y;
-                        anchor_offset_x = (layer.typewriter.group_by == TYPEWRITER_GROUP_WORD) ? -v.uv5.x * spacing_mul
-                                        : (layer.typewriter.group_by == TYPEWRITER_GROUP_LINE) ? -v.uv5.y * spacing_mul
-                                        : -(cum * spacing_mul + (v.uv3.x - cum));
+                        float cum = v.uv.x;
+                        anchor_offset_x = (layer.typewriter.group_by == TEXT_GROUP_WORD) ? -v.uv.y * spacing_mul
+                                        : (layer.typewriter.group_by == TEXT_GROUP_LINE) ? -v.uv.z * spacing_mul
+                                        : -(cum * spacing_mul + (v.vertex.z - cum));
+                        if (layer.typewriter.group_by == TEXT_GROUP_LINE)
+                            anchor_offset_y = layer_text_center_y - v.uv.w * TEXT_GLYPH_SCALE;
                     }
-                    else
+                    else if (layer.typewriter.group_by != TEXT_GROUP_LINE)
                     {
                         float vc = compute_typewriter_visible_center(
-                            unit_count, layer.typewriter.mode, layer.typewriter.direction,
+                            typewriter_group.count, layer.typewriter.mode, layer.typewriter.direction,
                             layer.typewriter.in_phase.progress, layer.typewriter.out_phase.progress,
                             layer.typewriter.window.hide, layer.typewriter.window.visible,
                             layer.typewriter.window.animating, layer.typewriter.center_smooth);
-                        float center_norm = ((float)unit_count * 0.5 - vc) / (float)unit_count;
+                        float center_norm = ((float)typewriter_group.count * 0.5 - vc) / (float)typewriter_group.count;
                         anchor_offset_x += center_norm * layer_runtime_line_width_em * TEXT_GLYPH_SCALE;
                     }
                 }
@@ -4900,16 +4717,26 @@ Shader "GekikaraStore/dev/Typography"
                 // cum_x is per-glyph cumulative-advance (no plane bearing). Scaling cum_x by spacing_mul
                 // and re-adding the bearing (= v.uv.x − cum_x) keeps glyph drawing rect intact while
                 // only the inter-glyph spacing scales.
-                float cum_x = v.uv4.y;
-                float3 corner_em = float3(cum_x * spacing_mul + (v.uv.x  - cum_x) + anchor_offset_x, v.uv.y, 0);
-                float3 center_em = float3(cum_x * spacing_mul + (v.uv3.x - cum_x) + anchor_offset_x, v.uv3.y, 0);
+                float cum_x = v.uv.x;
+                float3 corner_em = float3(cum_x * spacing_mul + (v.vertex.x - cum_x) + anchor_offset_x, v.vertex.y + anchor_offset_y, 0);
+                float3 center_em = float3(cum_x * spacing_mul + (v.vertex.z - cum_x) + anchor_offset_x, v.vertex.w + anchor_offset_y, 0);
 
-                float group_pivot_y = v.uv5.z * TEXT_GLYPH_SCALE;
-                float3 word_center_em = float3(v.uv5.x * spacing_mul + anchor_offset_x, group_pivot_y, 0);
-                float3 line_center_em = float3(v.uv5.y * spacing_mul + anchor_offset_x, group_pivot_y, 0);
+                float group_pivot_y = v.uv.w * TEXT_GLYPH_SCALE + anchor_offset_y;
+
+                [branch] if (abs(layer.skew.angle) > EPSILON)
+                {
+                    float skew_tan = tan(layer.skew.angle * DEG2_RAD);
+                    corner_em.x += (corner_em.y - group_pivot_y) * skew_tan;
+                    center_em.x += (center_em.y - group_pivot_y) * skew_tan;
+                }
+
+                float3 word_center_em = float3(v.uv.y * spacing_mul + anchor_offset_x, group_pivot_y, 0);
+                float3 line_center_em = float3(v.uv.z * spacing_mul + anchor_offset_x, group_pivot_y, 0);
 
                 [branch] if (layer.path_shape.mode > 0)
                 {
+                    uint pivot_group_mask = text_group_mask(layer.typewriter.group_by)
+                        | text_group_mask(layer.scatter.group_by);
                     float path_offset_global = layer.path_shape.offset + _Time.y * layer.path_shape.speed;
                     float path_t = (float)char_pos / max((float)char_count, 1.0) + path_offset_global;
                     PathShapeResult ps = evaluate_path_shape(
@@ -4920,30 +4747,45 @@ Shader "GekikaraStore/dev/Typography"
                     // in_plane_up and normal are unit and mutually orthogonal so the result
                     // stays unit and orthogonal to right (=tangent) without renormalize.
                     float3 right_axis = ps.tangent;
-                    float3 in_plane_up = cross(ps.normal, right_axis);
+                    float3 path_normal = float3(0, 0, 1);
+                    float3 in_plane_up = cross(path_normal, right_axis);
                     float standing_s, standing_c;
                     sincos(layer.path_shape.standing * HALF_PI, standing_s, standing_c);
-                    float3 up_axis = standing_c * in_plane_up + standing_s * ps.normal;
+                    float3 up_axis = standing_c * in_plane_up + standing_s * path_normal;
 
                     // r=1 reads along tangent, r=0 sideways, r=-1 opposite tangent. Twist about forward.
                     float ct, st;
                     sincos((1.0 - layer.path_shape.rotation) * HALF_PI, st, ct);
 
-                    float2 cof = corner_em.xy - center_em.xy;
-                    float3 corner_world = right_axis * (cof.x * ct - cof.y * st)
-                                        + up_axis    * (cof.x * st + cof.y * ct);
+                    float baseline_y = group_pivot_y - layer_text_center_y;
+                    float2 corner_from_baseline = float2(
+                        corner_em.x - center_em.x,
+                        corner_em.y - baseline_y);
+                    float2 center_from_baseline = float2(
+                        0.0,
+                        center_em.y - baseline_y);
 
-                    center_em = ps.position * TEXT_GLYPH_SCALE;
-                    corner_em = center_em + corner_world;
+                    float3 path_anchor = ps.position * TEXT_GLYPH_SCALE;
+                    corner_em = path_anchor
+                        + right_axis * (corner_from_baseline.x * ct - corner_from_baseline.y * st)
+                        + up_axis    * (corner_from_baseline.x * st + corner_from_baseline.y * ct);
+                    center_em = path_anchor
+                        + right_axis * (center_from_baseline.x * ct - center_from_baseline.y * st)
+                        + up_axis    * (center_from_baseline.x * st + center_from_baseline.y * ct);
 
                     // Group pivots follow path: word/line placed at evenly-spaced path_t.
-                    float word_path_t = ((float)word_idx + 0.5) / max((float)word_count, 1.0) + path_offset_global;
-                    PathShapeResult ps_word = evaluate_path_shape(layer.path_shape.mode, word_path_t, layer.path_shape.size.xy);
-                    word_center_em = ps_word.position * TEXT_GLYPH_SCALE;
-
-                    float line_path_t = ((float)line_idx + 0.5) / max((float)line_count, 1.0) + path_offset_global;
-                    PathShapeResult ps_line = evaluate_path_shape(layer.path_shape.mode, line_path_t, layer.path_shape.size.xy);
-                    line_center_em = ps_line.position * TEXT_GLYPH_SCALE;
+                    if (text_group_mask_contains(pivot_group_mask, TEXT_GROUP_WORD))
+                    {
+                        float word_path_t = ((float)word_idx + 0.5) / max((float)word_count, 1.0) + path_offset_global;
+                        word_center_em = evaluate_path_position(
+                            layer.path_shape.mode, word_path_t, layer.path_shape.size.xy) * TEXT_GLYPH_SCALE;
+                    }
+                    if (text_group_mask_contains(pivot_group_mask, TEXT_GROUP_LINE))
+                    {
+                        float line_path_t = ((float)line_idx + 0.5) / max((float)line_count, 1.0) + path_offset_global;
+                        line_center_em = evaluate_path_position(
+                            layer.path_shape.mode, line_path_t, layer.path_shape.size.xy) * TEXT_GLYPH_SCALE;
+                    }
                 }
 
                 // Repeater pivot: per-glyph (path-aware) when Path Shape is active, layer center otherwise.
@@ -4966,46 +4808,12 @@ Shader "GekikaraStore/dev/Typography"
                 float3x3 root_mat; float3 root_pos;
                 GET_ROOT_TRANSFORM(layer.transform.root_index, root_mat, root_pos)
 
-                // Per-copy Repeater transform (skip mul when rotation is zero — saves 9 mul/add).
-                float3 base_local = copy_rotated
-                    ? mul(copy_rot_mat, (center_em - repeater_pivot) * copy_scale) + repeater_pivot + copy_offset
-                    : (center_em - repeater_pivot) * copy_scale + repeater_pivot + copy_offset;
-                // Layer transform (skip mul when rotation=0 AND scale=1 — saves 9 mul/add).
-                float3 base_world = layer_rs_identity
-                    ? (base_local - pivot) + t
-                    : mul(rs, base_local - pivot) + t;
-                base_world = apply_root_transform(base_world,
-                    layer.transform.root_index, root_mat, root_pos);
-
                 float fade_max = max(_FadeDistance, 1.0 + EPSILON);
                 float fade_dist = distance(get_camera_position(), mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz);
                 float distance_fade = saturate(1.0 - (fade_dist - 1.0) / (fade_max - 1.0));
 
-                // Coarse cull. Margin includes worst-case effect displacement.
-                {
-                    float scale_factor = max(layer.transform.scale.x, layer.transform.scale.y);
-                    float scatter_scale_max = max(1.0, max(layer.scatter.scale.x, layer.scatter.scale.y));
-                    float tw_scale_max = max(1.0, max(
-                        max(layer.typewriter.in_phase.scale.x, layer.typewriter.in_phase.scale.y),
-                        max(layer.typewriter.out_phase.scale.x, layer.typewriter.out_phase.scale.y)));
-                    float glyph_extent = MARGIN_BASE_TEXT * scale_factor * scatter_scale_max * tw_scale_max * 2.0;
-
-                    float effect_margin =
-                        length(layer.scatter.distance.xy) * layer.scatter.progress * EFFECT_AMP_SCATTER
-                      + layer.curve.intensity * TEXT_GLYPH_SCALE
-                      + layer.shake.intensity * EFFECT_AMP_SHAKE
-                      + length(layer.typewriter.in_phase.position.xyz) * TEXT_GLYPH_SCALE
-                      + length(layer.typewriter.out_phase.position.xyz) * TEXT_GLYPH_SCALE;
-
-                    float copy_scale_max = max(abs(copy_scale.x), max(abs(copy_scale.y), abs(copy_scale.z)));
-                    float coarse_margin = (glyph_extent + effect_margin) * max(1.0, copy_scale_max);
-                    bool coarse_culled = (layer.transform.world_space == 0)
-                        ? frustum_cull_screen(base_world, coarse_margin, cam_pos, cam_rot_inv, tan_half_fov, aspect)
-                        : frustum_cull_world(base_world, coarse_margin);
-                    if (coarse_culled) return o;
-                }
-
-                float normalized_pos = (float)char_pos / max((float)char_count - 1.0, 1.0);
+                float normalized_pos = 0.0;
+                bool curve_active = layer.curve.intensity > EPSILON;
 
                 TypewriterDeform tw_deform;
                 tw_deform.position_offset = float3(0, 0, 0);
@@ -5020,12 +4828,13 @@ Shader "GekikaraStore/dev/Typography"
                 CurveDeform curve_deform;
                 curve_deform.position_offset = float3(0, 0, 0);
                 curve_deform.rotation_z = 0.0;
-                [branch] if (layer.curve.intensity > EPSILON)
+                [branch] if (curve_active)
                 {
+                    normalized_pos = (float)char_pos / max((float)char_count - 1.0, 1.0);
                     curve_deform = calculate_curve_deform(
                         normalized_pos, char_count,
                         layer.curve.intensity, layer.curve.rotation,
-                        layer.curve.speed, layer.curve.offset, layer.curve.center,
+                        layer.curve.speed, layer.curve.offset,
                         _Time.y,
                         layer.curve.x_0, layer.curve.x_1,
                         layer.curve.y_0, layer.curve.y_1,
@@ -5035,9 +4844,12 @@ Shader "GekikaraStore/dev/Typography"
                 float2 shake_off = float2(0, 0);
                 [branch] if (layer.shake.intensity > EPSILON)
                 {
-                    int shake_hash_key = ((layer.shake.group_by == 1) ? word_idx
-                                       : (layer.shake.group_by == 2) ? line_idx
-                                                                     : char_pos) + repeater_salt;
+                    TextGroupUnit shake_group = resolve_text_group_unit(
+                        layer.shake.group_by,
+                        char_pos, char_count,
+                        word_idx, word_count,
+                        line_idx, line_count);
+                    int shake_hash_key = shake_group.index + repeater_salt;
                     shake_off = calculate_shake_deform(
                         shake_hash_key, _Time.y,
                         layer.shake.intensity, layer.shake.frequency);
@@ -5050,31 +4862,32 @@ Shader "GekikaraStore/dev/Typography"
                 scatter.opacity = 1.0;
                 [branch] if (layer.scatter.progress > EPSILON)
                 {
-                    int scatter_hash_key = ((layer.scatter.group_by == 1) ? word_idx
-                                         : (layer.scatter.group_by == 2) ? line_idx
-                                                                         : char_pos) + repeater_salt;
+                    TextGroupUnit scatter_group = resolve_text_group_unit(
+                        layer.scatter.group_by,
+                        char_pos, char_count,
+                        word_idx, word_count,
+                        line_idx, line_count);
+                    int scatter_hash_key = scatter_group.index + repeater_salt;
                     scatter = calculate_scatter(
                         scatter_hash_key,
                         layer.scatter.direction, layer.scatter.progress, layer.scatter.fade,
                         layer.scatter.distance, layer.scatter.rotation, layer.scatter.scale);
                 }
 
-                float3 tw_pivot = (layer.typewriter.group_by == 1) ? word_center_em
-                              : (layer.typewriter.group_by == 2) ? line_center_em
-                                                                  : center_em;
-                float3 sc_pivot = (layer.scatter.group_by == 1) ? word_center_em
-                              : (layer.scatter.group_by == 2) ? line_center_em
-                                                              : center_em;
+                TextGroupPivots group_pivots;
+                group_pivots.character_pivot = center_em;
+                group_pivots.word_pivot = word_center_em;
+                group_pivots.line_pivot = line_center_em;
+                float3 tw_pivot = resolve_text_group_pivot(layer.typewriter.group_by, group_pivots);
+                float3 sc_pivot = resolve_text_group_pivot(layer.scatter.group_by, group_pivots);
 
                 // Track corner and glyph center through rotations so per-glyph scale
                 // pivots at the rotated glyph center, not the layer origin (Bug fix:
                 // `local_pos *= char_scale` previously shrank toward (0,0,0)).
                 float3 corner = corner_em;
                 float3 glyph_center = center_em;
-                apply_pivot_rotation_xyz(corner,       tw_pivot, tw_deform.rotation);
-                apply_pivot_rotation_xyz(glyph_center, tw_pivot, tw_deform.rotation);
-                apply_pivot_rotation_xyz(corner,       sc_pivot, scatter.rotation);
-                apply_pivot_rotation_xyz(glyph_center, sc_pivot, scatter.rotation);
+                apply_pivot_rotation_xyz_pair(corner, glyph_center, tw_pivot, tw_deform.rotation);
+                apply_pivot_rotation_xyz_pair(corner, glyph_center, sc_pivot, scatter.rotation);
                 apply_pivot_rotation_z  (corner, glyph_center, curve_deform.rotation_z);
 
                 // Apply effect translations to glyph center; corner inherits via offset.
@@ -5099,18 +4912,55 @@ Shader "GekikaraStore/dev/Typography"
                     layer.transform.root_index, root_mat, root_pos);
 
                 if (layer.transform.world_space == 1)
+                {
                     o.vertex = project_world_space(mul(unity_ObjectToWorld, float4(world_pos, 1.0)).xyz);
+                }
                 else
-                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv, tan_half_fov, aspect, _VRScreenDistance);
+                {
+                    float3 cam_pos = _CameraPosition.xyz * CM_TO_METER_SCALE;
+                    float3x3 cam_rot_inv = transpose(rotation_matrix(_CameraRotation.xyz * DEG2_RAD));
+                    float tan_half_fov = tan(_CameraFOV * DEG2_RAD * 0.5);
+                    #if defined(USING_STEREO_MATRICES)
+                        float aspect = VR_SCREEN_ASPECT;
+                    #else
+                        float aspect = get_screen_aspect();
+                    #endif
+                    o.vertex = project_custom_camera(world_pos, cam_pos, cam_rot_inv,
+                        tan_half_fov, aspect, _VRScreenDistance);
+                }
 
                 float2 quad_corner = float2((v.vid >> 1) & 1, v.vid & 1);
                 o.glyph_uv = v.tangent.xy + quad_corner * v.tangent.zw;
 
+                [branch] if (layer.noise.intensity > EPSILON && !curve_active)
+                    normalized_pos = (float)char_pos / max((float)char_count - 1.0, 1.0);
+
+                uint effective_outline_mode = (uint)layer.outline.mode;
+                half4 text_color;
+                text_color.rgb = (half3)max(layer.appearance.color.rgb, 0.0);
+                text_color.a = (half)saturate(layer.appearance.color.a);
+                half4 outline_color;
+                outline_color.rgb = (half3)max(layer.outline.color.rgb, 0.0);
+                outline_color.a = (half)saturate(layer.outline.color.a);
+                [branch] if (repeater_idx > 0)
+                {
+                    if (layer.repeater.style == 1)
+                        effective_outline_mode = 1u;
+                    float repeater_t = idx_f / max((float)layer.repeater.count - 1.0, 1.0);
+                    float alpha_tint = lerp(1.0, layer.repeater.color.a, repeater_t);
+                    text_color.rgb = (half3)max(lerp(layer.appearance.color.rgb, layer.repeater.color.rgb, repeater_t), 0.0);
+                    text_color.a = (half)saturate(layer.appearance.color.a * alpha_tint);
+                    outline_color.rgb = (half3)max(lerp(layer.outline.color.rgb, layer.repeater.color.rgb, repeater_t), 0.0);
+                }
+
+                float opacity = (1.0 - tw.in_factor) * (1.0 - tw.out_factor) * scatter.opacity * distance_fade;
+
                 o.char_packed = uint3(
                     PACK_OUTLINE_MODE(effective_outline_mode)
-                        | PACK_WORLD_SPACE(layer.transform.world_space)
                         | PACK_NOISE_MODE(layer.noise.mode)
-                        | PACK_BLEND_MODE(layer.appearance.blend_mode),
+                        | PACK_BLEND_MODE(layer.appearance.blend_mode)
+                        | PACK_NOISE_OCTAVES(layer.noise.octaves)
+                        | PACK_OPACITY(opacity),
                     pack_f16x2(text_color.r, text_color.g),
                     pack_f16x2(text_color.b, text_color.a));
 
@@ -5119,15 +4969,12 @@ Shader "GekikaraStore/dev/Typography"
                     pack_f16x2(outline_color.r, outline_color.g),
                     pack_f16x2(outline_color.b, outline_color.a));
 
-                // .w upper 16b carries octaves (1..4) packed as f16; integer round-trips exactly.
+                // .w lower 16b carries color.b; upper 16b is free.
                 o.noise_packed = uint4(
                     pack_f16x2(layer.noise.intensity, layer.noise.scale),
                     pack_f16x2(layer.noise.speed, normalized_pos),
                     pack_f16x2(layer.noise.color.r, layer.noise.color.g),
-                    pack_f16x2(layer.noise.color.b, (float)layer.noise.octaves));
-
-                float opacity = (1.0 - tw.in_factor) * (1.0 - tw.out_factor) * scatter.opacity * distance_fade;
-                o.opacity_mult = opacity;
+                    f32tof16(layer.noise.color.b));
 
                 o.grabPos = ComputeGrabScreenPos(o.vertex);
 
@@ -5139,7 +4986,7 @@ Shader "GekikaraStore/dev/Typography"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
 
                 uint packed_info = i.char_packed.x;
-                half opacity_mult = (half)i.opacity_mult;
+                half opacity_mult = (half)UNPACK_OPACITY(packed_info);
 
                 float2 glyph_uv = i.glyph_uv;
 
@@ -5161,22 +5008,22 @@ Shader "GekikaraStore/dev/Typography"
                 apply_effects(accum_color, accum_alpha, msdf, glyph_uv,
                     opacity_mult, params, packed_info);
 
+                clip(accum_alpha - _AlphaCutoff);
+
                 float2 noise_params = unpack_f16x2(i.noise_packed.x);
                 [branch] if (noise_params.x > EPSILON)
                 {
                     float2 noise_speed_offset = unpack_f16x2(i.noise_packed.y);
                     half2 noise_rg = (half2)unpack_f16x2(i.noise_packed.z);
-                    half2 noise_ba = (half2)unpack_f16x2(i.noise_packed.w);
+                    half noise_b = (half)f16tof32(i.noise_packed.w);
                     uint noise_mode = UNPACK_NOISE_MODE(packed_info);
 
-                    int noise_octaves = (int)noise_ba.y;
-                    apply_noise_effect(accum_color, msdf.opacity * opacity_mult, glyph_uv,
+                    int noise_octaves = (int)UNPACK_NOISE_OCTAVES(packed_info);
+                    apply_noise_effect(accum_color, accum_alpha, msdf.opacity * opacity_mult, glyph_uv,
                         noise_speed_offset.y, _Time.y, noise_mode, noise_octaves,
                         noise_params.x, noise_params.y, noise_speed_offset.x,
-                        half3(noise_rg.x, noise_rg.y, noise_ba.x));
+                        half3(noise_rg.x, noise_rg.y, noise_b));
                 }
-
-                clip(accum_alpha - _AlphaCutoff);
 
                 // Un-premultiply src before blend; otherwise perceptual modes
                 // show alpha² artifacts on anti-aliased glyph edges.

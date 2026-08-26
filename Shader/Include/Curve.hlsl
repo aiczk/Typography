@@ -1,7 +1,7 @@
 #ifndef TYPOGRAPHY_CURVE_INCLUDED
 #define TYPOGRAPHY_CURVE_INCLUDED
 
-// CurveBakedDrawer bakes 8 uniform samples of an AnimationCurve as DFT
+// TypographyBakedCurveDrawer bakes 8 uniform samples of an AnimationCurve as DFT
 // coefficients laid out as:
 //   data0 = (a0, a1, b1, a2)   data1 = (b2, a3, b3, a4)
 // where curve(t) = a0 + Σₖ₌₁³ (aₖ·cos(2πkt) + bₖ·sin(2πkt)) + a₄·cos(2π·4·t).
@@ -50,11 +50,9 @@ inline float eval_fourier_derivative(float4 data0, float4 data1, FourierBasis fb
     return TWO_PI * dot(k_scale, b_terms * fb.cosines - a_terms * fb.sines);
 }
 
-float3 sample_baked_curve_3d(float normalized_pos, float phase,
+float3 sample_baked_curve_3d(FourierBasis fb,
     float4 dataX0, float4 dataX1, float4 dataY0, float4 dataY1, float4 dataZ0, float4 dataZ1)
 {
-    // Single sincos batch shared across XYZ — 4 sincos calls instead of 12.
-    FourierBasis fb = make_fourier_basis(frac(normalized_pos + phase));
     float3 offset;
     offset.x = eval_fourier(dataX0, dataX1, fb) * 2.0 - 1.0;
     offset.y = eval_fourier(dataY0, dataY1, fb) * 2.0 - 1.0;
@@ -62,10 +60,9 @@ float3 sample_baked_curve_3d(float normalized_pos, float phase,
     return offset;
 }
 
-float3 sample_baked_tangent_3d(float normalized_pos, float phase,
+float3 sample_baked_tangent_3d(FourierBasis fb,
     float4 dataX0, float4 dataX1, float4 dataY0, float4 dataY1, float4 dataZ0, float4 dataZ1)
 {
-    FourierBasis fb = make_fourier_basis(frac(normalized_pos + phase));
     float3 tangent;
     tangent.x = eval_fourier_derivative(dataX0, dataX1, fb) * 2.0;
     tangent.y = eval_fourier_derivative(dataY0, dataY1, fb) * 2.0;
@@ -87,7 +84,6 @@ inline CurveDeform calculate_curve_deform(
     float curve_rotation,
     float curve_speed,
     float curve_offset,
-    float4 curve_center,
     float time,
     float4 curve_x_0, float4 curve_x_1,
     float4 curve_y_0, float4 curve_y_1,
@@ -97,9 +93,11 @@ inline CurveDeform calculate_curve_deform(
     float curve_time = time * curve_speed + curve_offset;
     float curve_delta = rcp(max((float)char_count - 1.0, 1.0));
 
-    float3 curve_sample = sample_baked_curve_3d(normalized_pos, curve_time,
+    FourierBasis basis = make_fourier_basis(frac(normalized_pos + curve_time));
+    float3 curve_sample = sample_baked_curve_3d(basis,
         curve_x_0, curve_x_1, curve_y_0, curve_y_1, curve_z_0, curve_z_1);
-    result.position_offset = (curve_sample - curve_center.xyz) * curve_intensity * TEXT_GLYPH_SCALE;
+    float3 curve_center = float3(curve_x_0.x, curve_y_0.x, curve_z_0.x) * 2.0 - 1.0;
+    result.position_offset = (curve_sample - curve_center) * curve_intensity * TEXT_GLYPH_SCALE;
 
     if (curve_rotation > EPSILON)
     {
@@ -108,7 +106,7 @@ inline CurveDeform calculate_curve_deform(
         // ratio between curve tangent and the horizontal bias.
         // atan(y/x) with clamped positive x stays in [-π/2, +π/2], avoiding
         // atan2's branch cut at the backward direction.
-        float3 analytical_tangent = sample_baked_tangent_3d(normalized_pos, curve_time,
+        float3 analytical_tangent = sample_baked_tangent_3d(basis,
             curve_x_0, curve_x_1, curve_y_0, curve_y_1, curve_z_0, curve_z_1);
         float3 curve_tangent = analytical_tangent * curve_intensity * curve_delta
                              + float3(curve_delta, 0, 0);

@@ -12,15 +12,12 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _IMAGEUSE0_ON
-  - _IMAGEUSE1_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3002
+  m_CustomRenderQueue: 4000
   stringTagMap:
-    OriginalKeywords: _IMAGEUSE0_ON _IMAGEUSE1_ON
     OriginalShader: GekikaraStore/dev/Imagery
     OriginalShaderGUID: ccfc1c4c6d85bad4897148d1756e4a0b
     RenderType: Transparent
@@ -78,7 +75,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ImageTexture2:
-        m_Texture: {fileID: 2800000, guid: c5a1967584791d849b4a9dfe0d5763d6, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ImageTexture20:
@@ -159,14 +156,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - GeometryShader_Enabled: 1
     - _AlphaCutoff: 0.0001
     - _CameraFOV: 60
-    - _Cull: 2
-    - _DFC: 0
+    - _Cull: 0
     - _DestinationBlend: 10
     - _FadeDistance: 2
-    - _FadeMax: 200
-    - _FadeMin: 100
     - _ImageChromaFeathering0: 0
     - _ImageChromaFeathering1: 0.05
     - _ImageChromaFeathering10: 0
@@ -359,38 +354,6 @@ Material:
     - _ImageLabel7: 0
     - _ImageLabel8: 0
     - _ImageLabel9: 0
-    - _ImageLayer0: 0
-    - _ImageLayer1: 0
-    - _ImageLayer10: 0
-    - _ImageLayer11: 0
-    - _ImageLayer12: 0
-    - _ImageLayer13: 0
-    - _ImageLayer14: 0
-    - _ImageLayer15: 0
-    - _ImageLayer16: 0
-    - _ImageLayer17: 0
-    - _ImageLayer18: 0
-    - _ImageLayer19: 0
-    - _ImageLayer2: 0
-    - _ImageLayer20: 0
-    - _ImageLayer21: 0
-    - _ImageLayer22: 0
-    - _ImageLayer23: 0
-    - _ImageLayer24: 0
-    - _ImageLayer25: 0
-    - _ImageLayer26: 0
-    - _ImageLayer27: 0
-    - _ImageLayer28: 0
-    - _ImageLayer29: 0
-    - _ImageLayer3: 0
-    - _ImageLayer30: 0
-    - _ImageLayer31: 0
-    - _ImageLayer4: 0
-    - _ImageLayer5: 0
-    - _ImageLayer6: 0
-    - _ImageLayer7: 0
-    - _ImageLayer8: 0
-    - _ImageLayer9: 0
     - _ImageRootIndex0: 0
     - _ImageRootIndex1: 0
     - _ImageRootIndex10: 0
@@ -423,6 +386,230 @@ Material:
     - _ImageRootIndex7: 0
     - _ImageRootIndex8: 0
     - _ImageRootIndex9: 0
+    - _ImageShatterFade0: 1
+    - _ImageShatterFade1: 1
+    - _ImageShatterFade10: 1
+    - _ImageShatterFade11: 1
+    - _ImageShatterFade12: 1
+    - _ImageShatterFade13: 1
+    - _ImageShatterFade14: 1
+    - _ImageShatterFade15: 1
+    - _ImageShatterFade16: 1
+    - _ImageShatterFade17: 1
+    - _ImageShatterFade18: 1
+    - _ImageShatterFade19: 1
+    - _ImageShatterFade2: 1
+    - _ImageShatterFade20: 1
+    - _ImageShatterFade21: 1
+    - _ImageShatterFade22: 1
+    - _ImageShatterFade23: 1
+    - _ImageShatterFade24: 1
+    - _ImageShatterFade25: 1
+    - _ImageShatterFade26: 1
+    - _ImageShatterFade27: 1
+    - _ImageShatterFade28: 1
+    - _ImageShatterFade29: 1
+    - _ImageShatterFade3: 1
+    - _ImageShatterFade30: 1
+    - _ImageShatterFade31: 1
+    - _ImageShatterFade4: 1
+    - _ImageShatterFade5: 1
+    - _ImageShatterFade6: 1
+    - _ImageShatterFade7: 1
+    - _ImageShatterFade8: 1
+    - _ImageShatterFade9: 1
+    - _ImageShatterGravity0: 0
+    - _ImageShatterGravity1: 0
+    - _ImageShatterGravity10: 0
+    - _ImageShatterGravity11: 0
+    - _ImageShatterGravity12: 0
+    - _ImageShatterGravity13: 0
+    - _ImageShatterGravity14: 0
+    - _ImageShatterGravity15: 0
+    - _ImageShatterGravity16: 0
+    - _ImageShatterGravity17: 0
+    - _ImageShatterGravity18: 0
+    - _ImageShatterGravity19: 0
+    - _ImageShatterGravity2: 0
+    - _ImageShatterGravity20: 0
+    - _ImageShatterGravity21: 0
+    - _ImageShatterGravity22: 0
+    - _ImageShatterGravity23: 0
+    - _ImageShatterGravity24: 0
+    - _ImageShatterGravity25: 0
+    - _ImageShatterGravity26: 0
+    - _ImageShatterGravity27: 0
+    - _ImageShatterGravity28: 0
+    - _ImageShatterGravity29: 0
+    - _ImageShatterGravity3: 0
+    - _ImageShatterGravity30: 0
+    - _ImageShatterGravity31: 0
+    - _ImageShatterGravity4: 0
+    - _ImageShatterGravity5: 0
+    - _ImageShatterGravity6: 0
+    - _ImageShatterGravity7: 0
+    - _ImageShatterGravity8: 0
+    - _ImageShatterGravity9: 0
+    - _ImageShatterProgress0: 0
+    - _ImageShatterProgress1: 0
+    - _ImageShatterProgress10: 0
+    - _ImageShatterProgress11: 0
+    - _ImageShatterProgress12: 0
+    - _ImageShatterProgress13: 0
+    - _ImageShatterProgress14: 0
+    - _ImageShatterProgress15: 0
+    - _ImageShatterProgress16: 0
+    - _ImageShatterProgress17: 0
+    - _ImageShatterProgress18: 0
+    - _ImageShatterProgress19: 0
+    - _ImageShatterProgress2: 0
+    - _ImageShatterProgress20: 0
+    - _ImageShatterProgress21: 0
+    - _ImageShatterProgress22: 0
+    - _ImageShatterProgress23: 0
+    - _ImageShatterProgress24: 0
+    - _ImageShatterProgress25: 0
+    - _ImageShatterProgress26: 0
+    - _ImageShatterProgress27: 0
+    - _ImageShatterProgress28: 0
+    - _ImageShatterProgress29: 0
+    - _ImageShatterProgress3: 0
+    - _ImageShatterProgress30: 0
+    - _ImageShatterProgress31: 0
+    - _ImageShatterProgress4: 0
+    - _ImageShatterProgress5: 0
+    - _ImageShatterProgress6: 0
+    - _ImageShatterProgress7: 0
+    - _ImageShatterProgress8: 0
+    - _ImageShatterProgress9: 0
+    - _ImageShatterRotation0: 360
+    - _ImageShatterRotation1: 360
+    - _ImageShatterRotation10: 360
+    - _ImageShatterRotation11: 360
+    - _ImageShatterRotation12: 360
+    - _ImageShatterRotation13: 360
+    - _ImageShatterRotation14: 360
+    - _ImageShatterRotation15: 360
+    - _ImageShatterRotation16: 360
+    - _ImageShatterRotation17: 360
+    - _ImageShatterRotation18: 360
+    - _ImageShatterRotation19: 360
+    - _ImageShatterRotation2: 360
+    - _ImageShatterRotation20: 360
+    - _ImageShatterRotation21: 360
+    - _ImageShatterRotation22: 360
+    - _ImageShatterRotation23: 360
+    - _ImageShatterRotation24: 360
+    - _ImageShatterRotation25: 360
+    - _ImageShatterRotation26: 360
+    - _ImageShatterRotation27: 360
+    - _ImageShatterRotation28: 360
+    - _ImageShatterRotation29: 360
+    - _ImageShatterRotation3: 360
+    - _ImageShatterRotation30: 360
+    - _ImageShatterRotation31: 360
+    - _ImageShatterRotation4: 360
+    - _ImageShatterRotation5: 360
+    - _ImageShatterRotation6: 360
+    - _ImageShatterRotation7: 360
+    - _ImageShatterRotation8: 360
+    - _ImageShatterRotation9: 360
+    - _ImageShatterSeed0: 0
+    - _ImageShatterSeed1: 0
+    - _ImageShatterSeed10: 0
+    - _ImageShatterSeed11: 0
+    - _ImageShatterSeed12: 0
+    - _ImageShatterSeed13: 0
+    - _ImageShatterSeed14: 0
+    - _ImageShatterSeed15: 0
+    - _ImageShatterSeed16: 0
+    - _ImageShatterSeed17: 0
+    - _ImageShatterSeed18: 0
+    - _ImageShatterSeed19: 0
+    - _ImageShatterSeed2: 0
+    - _ImageShatterSeed20: 0
+    - _ImageShatterSeed21: 0
+    - _ImageShatterSeed22: 0
+    - _ImageShatterSeed23: 0
+    - _ImageShatterSeed24: 0
+    - _ImageShatterSeed25: 0
+    - _ImageShatterSeed26: 0
+    - _ImageShatterSeed27: 0
+    - _ImageShatterSeed28: 0
+    - _ImageShatterSeed29: 0
+    - _ImageShatterSeed3: 0
+    - _ImageShatterSeed30: 0
+    - _ImageShatterSeed31: 0
+    - _ImageShatterSeed4: 0
+    - _ImageShatterSeed5: 0
+    - _ImageShatterSeed6: 0
+    - _ImageShatterSeed7: 0
+    - _ImageShatterSeed8: 0
+    - _ImageShatterSeed9: 0
+    - _ImageShatterShardCount0: 32
+    - _ImageShatterShardCount1: 64
+    - _ImageShatterShardCount10: 64
+    - _ImageShatterShardCount11: 64
+    - _ImageShatterShardCount12: 64
+    - _ImageShatterShardCount13: 64
+    - _ImageShatterShardCount14: 64
+    - _ImageShatterShardCount15: 64
+    - _ImageShatterShardCount16: 64
+    - _ImageShatterShardCount17: 64
+    - _ImageShatterShardCount18: 64
+    - _ImageShatterShardCount19: 64
+    - _ImageShatterShardCount2: 64
+    - _ImageShatterShardCount20: 64
+    - _ImageShatterShardCount21: 64
+    - _ImageShatterShardCount22: 64
+    - _ImageShatterShardCount23: 64
+    - _ImageShatterShardCount24: 64
+    - _ImageShatterShardCount25: 64
+    - _ImageShatterShardCount26: 64
+    - _ImageShatterShardCount27: 64
+    - _ImageShatterShardCount28: 64
+    - _ImageShatterShardCount29: 64
+    - _ImageShatterShardCount3: 64
+    - _ImageShatterShardCount30: 64
+    - _ImageShatterShardCount31: 64
+    - _ImageShatterShardCount4: 64
+    - _ImageShatterShardCount5: 64
+    - _ImageShatterShardCount6: 64
+    - _ImageShatterShardCount7: 64
+    - _ImageShatterShardCount8: 64
+    - _ImageShatterShardCount9: 64
+    - _ImageShatterStagger0: 0
+    - _ImageShatterStagger1: 0
+    - _ImageShatterStagger10: 0
+    - _ImageShatterStagger11: 0
+    - _ImageShatterStagger12: 0
+    - _ImageShatterStagger13: 0
+    - _ImageShatterStagger14: 0
+    - _ImageShatterStagger15: 0
+    - _ImageShatterStagger16: 0
+    - _ImageShatterStagger17: 0
+    - _ImageShatterStagger18: 0
+    - _ImageShatterStagger19: 0
+    - _ImageShatterStagger2: 0
+    - _ImageShatterStagger20: 0
+    - _ImageShatterStagger21: 0
+    - _ImageShatterStagger22: 0
+    - _ImageShatterStagger23: 0
+    - _ImageShatterStagger24: 0
+    - _ImageShatterStagger25: 0
+    - _ImageShatterStagger26: 0
+    - _ImageShatterStagger27: 0
+    - _ImageShatterStagger28: 0
+    - _ImageShatterStagger29: 0
+    - _ImageShatterStagger3: 0
+    - _ImageShatterStagger30: 0
+    - _ImageShatterStagger31: 0
+    - _ImageShatterStagger4: 0
+    - _ImageShatterStagger5: 0
+    - _ImageShatterStagger6: 0
+    - _ImageShatterStagger7: 0
+    - _ImageShatterStagger8: 0
+    - _ImageShatterStagger9: 0
     - _ImageStencilComp: 6
     - _ImageStencilFail: 0
     - _ImageStencilPass: 0
@@ -494,7 +681,6 @@ Material:
     - _ImageWorldSpace7: 0
     - _ImageWorldSpace8: 0
     - _ImageWorldSpace9: 0
-    - _Project: 0
     - _ShaderOptimizerEnabled: 0
     - _SourceBlend: 1
     - _VRScreenDistance: 1.2
@@ -533,7 +719,6 @@ Material:
     - m_end_chromakey7: 0
     - m_end_chromakey8: 0
     - m_end_chromakey9: 0
-    - m_end_fade_settings: 0
     - m_end_flipbook0: 0
     - m_end_flipbook1: 0
     - m_end_flipbook10: 0
@@ -598,7 +783,6 @@ Material:
     - m_end_image_pass7: 0
     - m_end_image_pass8: 0
     - m_end_image_pass9: 0
-    - m_end_render_settings: 0
     - m_end_rendering_settings: 0
     - m_end_root0: 0
     - m_end_root1: 0
@@ -606,6 +790,38 @@ Material:
     - m_end_root3: 0
     - m_end_root4: 0
     - m_end_root_setting: 0
+    - m_end_shatter0: 0
+    - m_end_shatter1: 0
+    - m_end_shatter10: 0
+    - m_end_shatter11: 0
+    - m_end_shatter12: 0
+    - m_end_shatter13: 0
+    - m_end_shatter14: 0
+    - m_end_shatter15: 0
+    - m_end_shatter16: 0
+    - m_end_shatter17: 0
+    - m_end_shatter18: 0
+    - m_end_shatter19: 0
+    - m_end_shatter2: 0
+    - m_end_shatter20: 0
+    - m_end_shatter21: 0
+    - m_end_shatter22: 0
+    - m_end_shatter23: 0
+    - m_end_shatter24: 0
+    - m_end_shatter25: 0
+    - m_end_shatter26: 0
+    - m_end_shatter27: 0
+    - m_end_shatter28: 0
+    - m_end_shatter29: 0
+    - m_end_shatter3: 0
+    - m_end_shatter30: 0
+    - m_end_shatter31: 0
+    - m_end_shatter4: 0
+    - m_end_shatter5: 0
+    - m_end_shatter6: 0
+    - m_end_shatter7: 0
+    - m_end_shatter8: 0
+    - m_end_shatter9: 0
     - m_end_stencil_settings: 0
     - m_end_utility_settings: 0
     - m_start_camera_setting: 0
@@ -641,7 +857,6 @@ Material:
     - m_start_chromakey7: 0
     - m_start_chromakey8: 0
     - m_start_chromakey9: 0
-    - m_start_fade_settings: 0
     - m_start_flipbook0: 0
     - m_start_flipbook1: 0
     - m_start_flipbook10: 0
@@ -706,15 +921,46 @@ Material:
     - m_start_image_pass7: 0
     - m_start_image_pass8: 0
     - m_start_image_pass9: 0
-    - m_start_render_settings: 1
-    - m_start_rendering_settings: 1
+    - m_start_rendering_settings: 0
     - m_start_root0: 0
     - m_start_root1: 0
     - m_start_root2: 0
     - m_start_root3: 0
     - m_start_root4: 0
     - m_start_root_setting: 0
-    - m_start_stencil_settings: 1
+    - m_start_shatter0: 0
+    - m_start_shatter1: 0
+    - m_start_shatter10: 0
+    - m_start_shatter11: 0
+    - m_start_shatter12: 0
+    - m_start_shatter13: 0
+    - m_start_shatter14: 0
+    - m_start_shatter15: 0
+    - m_start_shatter16: 1
+    - m_start_shatter17: 0
+    - m_start_shatter18: 0
+    - m_start_shatter19: 0
+    - m_start_shatter2: 0
+    - m_start_shatter20: 0
+    - m_start_shatter21: 0
+    - m_start_shatter22: 0
+    - m_start_shatter23: 0
+    - m_start_shatter24: 0
+    - m_start_shatter25: 0
+    - m_start_shatter26: 0
+    - m_start_shatter27: 0
+    - m_start_shatter28: 0
+    - m_start_shatter29: 0
+    - m_start_shatter3: 0
+    - m_start_shatter30: 0
+    - m_start_shatter31: 0
+    - m_start_shatter4: 0
+    - m_start_shatter5: 0
+    - m_start_shatter6: 0
+    - m_start_shatter7: 0
+    - m_start_shatter8: 0
+    - m_start_shatter9: 0
+    - m_start_stencil_settings: 0
     - m_start_utility_settings: 0
     - shader_is_using_thry_editor: 0
     - shader_master_label: 0
@@ -913,21 +1159,70 @@ Material:
     - _ImageScale7: {r: 1, g: 1, b: 1, a: 0}
     - _ImageScale8: {r: 1, g: 1, b: 1, a: 0}
     - _ImageScale9: {r: 1, g: 1, b: 1, a: 0}
-    - _RootMatrix0_Row0: {r: 1, g: 0, b: 0, a: 0}
-    - _RootMatrix0_Row1: {r: 0, g: 1, b: 0, a: 0}
-    - _RootMatrix0_Row2: {r: 0, g: 0, b: 1, a: 0}
-    - _RootMatrix1_Row0: {r: 1, g: 0, b: 0, a: 0}
-    - _RootMatrix1_Row1: {r: 0, g: 1, b: 0, a: 0}
-    - _RootMatrix1_Row2: {r: 0, g: 0, b: 1, a: 0}
-    - _RootMatrix2_Row0: {r: 1, g: 0, b: 0, a: 0}
-    - _RootMatrix2_Row1: {r: 0, g: 1, b: 0, a: 0}
-    - _RootMatrix2_Row2: {r: 0, g: 0, b: 1, a: 0}
-    - _RootMatrix3_Row0: {r: 1, g: 0, b: 0, a: 0}
-    - _RootMatrix3_Row1: {r: 0, g: 1, b: 0, a: 0}
-    - _RootMatrix3_Row2: {r: 0, g: 0, b: 1, a: 0}
-    - _RootMatrix4_Row0: {r: 1, g: 0, b: 0, a: 0}
-    - _RootMatrix4_Row1: {r: 0, g: 1, b: 0, a: 0}
-    - _RootMatrix4_Row2: {r: 0, g: 0, b: 1, a: 0}
+    - _ImageShatterDistance0: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance1: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance10: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance11: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance12: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance13: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance14: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance15: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance16: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance17: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance18: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance19: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance2: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance20: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance21: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance22: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance23: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance24: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance25: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance26: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance27: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance28: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance29: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance3: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance30: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance31: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance4: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance5: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance6: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance7: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance8: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterDistance9: {r: 0.75, g: 0.75, b: 0.75, a: 0}
+    - _ImageShatterOrigin0: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin1: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin10: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin11: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin12: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin13: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin14: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin15: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin16: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin17: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin18: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin19: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin2: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin20: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin21: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin22: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin23: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin24: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin25: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin26: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin27: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin28: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin29: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin3: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin30: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin31: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin4: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin5: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin6: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin7: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin8: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ImageShatterOrigin9: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _RootPosition0: {r: 0, g: 0, b: 0, a: 0}
     - _RootPosition1: {r: 0, g: 0, b: 0, a: 0}
     - _RootPosition2: {r: 0, g: 0, b: 0, a: 0}
