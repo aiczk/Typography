@@ -56,6 +56,7 @@ namespace Typography.Editor.Drawers
 
         public override float GetPropertyHeight(MaterialProperty prop, string label, MaterialEditor editor)
         {
+            Thry.ThryEditor.ShaderProperty.RegisterDrawer(this);
             return -2f;
         }
 

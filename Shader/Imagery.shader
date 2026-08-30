@@ -8,14 +8,14 @@ Shader "GekikaraStore/dev/Imagery"
         [HideInInspector] GeometryShader_Enabled ("", Float) = 1
         [ThryShaderOptimizerLockButton] _ShaderOptimizerEnabled ("", Int) = 0
 
-        [HideInInspector] m_start_camera_setting ("Camera Settings", Float) = 0
+        [HideInInspector] m_start_camera_setting ("Camera Settings--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/camera-settings/}}}", Float) = 0
             [Vector3] _CameraPosition ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _CameraRotation ("Rotation", Vector) = (0, 0, 0, 0)
             _CameraFOV ("FOV", Range(10, 120)) = 60.0
             _VRScreenDistance ("VR Screen Distance", Range(0.5, 5)) = 1.2
         [HideInInspector] m_end_camera_setting ("Camera Settings", Float) = 0
 
-        [HideInInspector] m_start_root_setting ("Root Transforms", Float) = 0
+        [HideInInspector] m_start_root_setting ("Root Transforms--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/root-transforms/}}}", Float) = 0
             [HideInInspector] m_start_root0 ("Root 1", Float) = 0
                 [Vector3] _RootPosition0 ("Position", Vector) = (0, 0, 0, 0)
                 [Vector3] _RootRotation0 ("Rotation", Vector) = (0, 0, 0, 0)
@@ -46,7 +46,7 @@ Shader "GekikaraStore/dev/Imagery"
         // <<< AUTOGEN_IMAGE_LAYERS_BEGIN >>>
         //ifex isNotAnimated(_ImageUse0) && _ImageUse0 == 0
         [HideInInspector][ToggleUI] _ImageUse0 ("", Float) = 0
-        [HideInInspector] m_start_image_pass0 (" --{reference_property:_ImageUse0}", Float) = 0
+        [HideInInspector] m_start_image_pass0 (" --{reference_property:_ImageUse0,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace0 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex0 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture0 ("Image", 2D) = "white" {}
@@ -55,20 +55,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation0 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale0 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot0 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook0 ("Flipbook", Float) = 0
-                _ImageFlipbookCols0 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows0 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed0 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook0 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols0 ("Columns", Int) = 1
+                _ImageFlipbookRows0 ("Rows", Int) = 1
+                _ImageFlipbookFrame0 ("Frame", Int) = 0
+                _ImageFlipbookSpeed0 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook0 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey0 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey0 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey0 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold0 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering0 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey0 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter0 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter0 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress0 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount0 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger0 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger0 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade0 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin0 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance0 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -82,7 +83,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse1) && _ImageUse1 == 0
         [HideInInspector][ToggleUI] _ImageUse1 ("", Float) = 0
-        [HideInInspector] m_start_image_pass1 (" --{reference_property:_ImageUse1}", Float) = 0
+        [HideInInspector] m_start_image_pass1 (" --{reference_property:_ImageUse1,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace1 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex1 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture1 ("Image", 2D) = "white" {}
@@ -91,20 +92,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation1 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale1 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot1 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook1 ("Flipbook", Float) = 0
-                _ImageFlipbookCols1 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows1 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed1 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook1 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols1 ("Columns", Int) = 1
+                _ImageFlipbookRows1 ("Rows", Int) = 1
+                _ImageFlipbookFrame1 ("Frame", Int) = 0
+                _ImageFlipbookSpeed1 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook1 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey1 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey1 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey1 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold1 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering1 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey1 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter1 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter1 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress1 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount1 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger1 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger1 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade1 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin1 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance1 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -118,7 +120,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse2) && _ImageUse2 == 0
         [HideInInspector][ToggleUI] _ImageUse2 ("", Float) = 0
-        [HideInInspector] m_start_image_pass2 (" --{reference_property:_ImageUse2}", Float) = 0
+        [HideInInspector] m_start_image_pass2 (" --{reference_property:_ImageUse2,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace2 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex2 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture2 ("Image", 2D) = "white" {}
@@ -127,20 +129,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation2 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale2 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot2 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook2 ("Flipbook", Float) = 0
-                _ImageFlipbookCols2 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows2 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed2 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook2 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols2 ("Columns", Int) = 1
+                _ImageFlipbookRows2 ("Rows", Int) = 1
+                _ImageFlipbookFrame2 ("Frame", Int) = 0
+                _ImageFlipbookSpeed2 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook2 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey2 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey2 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey2 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold2 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering2 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey2 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter2 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter2 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress2 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount2 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger2 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger2 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade2 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin2 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance2 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -154,7 +157,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse3) && _ImageUse3 == 0
         [HideInInspector][ToggleUI] _ImageUse3 ("", Float) = 0
-        [HideInInspector] m_start_image_pass3 (" --{reference_property:_ImageUse3}", Float) = 0
+        [HideInInspector] m_start_image_pass3 (" --{reference_property:_ImageUse3,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace3 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex3 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture3 ("Image", 2D) = "white" {}
@@ -163,20 +166,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation3 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale3 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot3 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook3 ("Flipbook", Float) = 0
-                _ImageFlipbookCols3 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows3 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed3 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook3 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols3 ("Columns", Int) = 1
+                _ImageFlipbookRows3 ("Rows", Int) = 1
+                _ImageFlipbookFrame3 ("Frame", Int) = 0
+                _ImageFlipbookSpeed3 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook3 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey3 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey3 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey3 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold3 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering3 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey3 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter3 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter3 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress3 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount3 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger3 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger3 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade3 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin3 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance3 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -190,7 +194,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse4) && _ImageUse4 == 0
         [HideInInspector][ToggleUI] _ImageUse4 ("", Float) = 0
-        [HideInInspector] m_start_image_pass4 (" --{reference_property:_ImageUse4}", Float) = 0
+        [HideInInspector] m_start_image_pass4 (" --{reference_property:_ImageUse4,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace4 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex4 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture4 ("Image", 2D) = "white" {}
@@ -199,20 +203,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation4 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale4 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot4 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook4 ("Flipbook", Float) = 0
-                _ImageFlipbookCols4 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows4 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed4 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook4 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols4 ("Columns", Int) = 1
+                _ImageFlipbookRows4 ("Rows", Int) = 1
+                _ImageFlipbookFrame4 ("Frame", Int) = 0
+                _ImageFlipbookSpeed4 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook4 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey4 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey4 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey4 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold4 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering4 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey4 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter4 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter4 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress4 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount4 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger4 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger4 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade4 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin4 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance4 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -226,7 +231,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse5) && _ImageUse5 == 0
         [HideInInspector][ToggleUI] _ImageUse5 ("", Float) = 0
-        [HideInInspector] m_start_image_pass5 (" --{reference_property:_ImageUse5}", Float) = 0
+        [HideInInspector] m_start_image_pass5 (" --{reference_property:_ImageUse5,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace5 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex5 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture5 ("Image", 2D) = "white" {}
@@ -235,20 +240,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation5 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale5 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot5 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook5 ("Flipbook", Float) = 0
-                _ImageFlipbookCols5 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows5 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed5 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook5 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols5 ("Columns", Int) = 1
+                _ImageFlipbookRows5 ("Rows", Int) = 1
+                _ImageFlipbookFrame5 ("Frame", Int) = 0
+                _ImageFlipbookSpeed5 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook5 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey5 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey5 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey5 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold5 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering5 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey5 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter5 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter5 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress5 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount5 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger5 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger5 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade5 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin5 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance5 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -262,7 +268,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse6) && _ImageUse6 == 0
         [HideInInspector][ToggleUI] _ImageUse6 ("", Float) = 0
-        [HideInInspector] m_start_image_pass6 (" --{reference_property:_ImageUse6}", Float) = 0
+        [HideInInspector] m_start_image_pass6 (" --{reference_property:_ImageUse6,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace6 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex6 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture6 ("Image", 2D) = "white" {}
@@ -271,20 +277,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation6 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale6 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot6 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook6 ("Flipbook", Float) = 0
-                _ImageFlipbookCols6 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows6 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed6 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook6 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols6 ("Columns", Int) = 1
+                _ImageFlipbookRows6 ("Rows", Int) = 1
+                _ImageFlipbookFrame6 ("Frame", Int) = 0
+                _ImageFlipbookSpeed6 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook6 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey6 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey6 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey6 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold6 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering6 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey6 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter6 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter6 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress6 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount6 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger6 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger6 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade6 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin6 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance6 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -298,7 +305,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse7) && _ImageUse7 == 0
         [HideInInspector][ToggleUI] _ImageUse7 ("", Float) = 0
-        [HideInInspector] m_start_image_pass7 (" --{reference_property:_ImageUse7}", Float) = 0
+        [HideInInspector] m_start_image_pass7 (" --{reference_property:_ImageUse7,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace7 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex7 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture7 ("Image", 2D) = "white" {}
@@ -307,20 +314,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation7 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale7 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot7 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook7 ("Flipbook", Float) = 0
-                _ImageFlipbookCols7 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows7 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed7 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook7 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols7 ("Columns", Int) = 1
+                _ImageFlipbookRows7 ("Rows", Int) = 1
+                _ImageFlipbookFrame7 ("Frame", Int) = 0
+                _ImageFlipbookSpeed7 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook7 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey7 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey7 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey7 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold7 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering7 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey7 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter7 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter7 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress7 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount7 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger7 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger7 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade7 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin7 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance7 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -334,7 +342,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse8) && _ImageUse8 == 0
         [HideInInspector][ToggleUI] _ImageUse8 ("", Float) = 0
-        [HideInInspector] m_start_image_pass8 (" --{reference_property:_ImageUse8}", Float) = 0
+        [HideInInspector] m_start_image_pass8 (" --{reference_property:_ImageUse8,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace8 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex8 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture8 ("Image", 2D) = "white" {}
@@ -343,20 +351,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation8 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale8 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot8 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook8 ("Flipbook", Float) = 0
-                _ImageFlipbookCols8 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows8 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed8 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook8 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols8 ("Columns", Int) = 1
+                _ImageFlipbookRows8 ("Rows", Int) = 1
+                _ImageFlipbookFrame8 ("Frame", Int) = 0
+                _ImageFlipbookSpeed8 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook8 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey8 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey8 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey8 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold8 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering8 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey8 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter8 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter8 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress8 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount8 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger8 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger8 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade8 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin8 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance8 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -370,7 +379,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse9) && _ImageUse9 == 0
         [HideInInspector][ToggleUI] _ImageUse9 ("", Float) = 0
-        [HideInInspector] m_start_image_pass9 (" --{reference_property:_ImageUse9}", Float) = 0
+        [HideInInspector] m_start_image_pass9 (" --{reference_property:_ImageUse9,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace9 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex9 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture9 ("Image", 2D) = "white" {}
@@ -379,20 +388,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation9 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale9 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot9 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook9 ("Flipbook", Float) = 0
-                _ImageFlipbookCols9 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows9 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed9 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook9 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols9 ("Columns", Int) = 1
+                _ImageFlipbookRows9 ("Rows", Int) = 1
+                _ImageFlipbookFrame9 ("Frame", Int) = 0
+                _ImageFlipbookSpeed9 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook9 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey9 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey9 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey9 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold9 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering9 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey9 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter9 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter9 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress9 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount9 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger9 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger9 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade9 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin9 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance9 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -406,7 +416,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse10) && _ImageUse10 == 0
         [HideInInspector][ToggleUI] _ImageUse10 ("", Float) = 0
-        [HideInInspector] m_start_image_pass10 (" --{reference_property:_ImageUse10}", Float) = 0
+        [HideInInspector] m_start_image_pass10 (" --{reference_property:_ImageUse10,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace10 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex10 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture10 ("Image", 2D) = "white" {}
@@ -415,20 +425,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation10 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale10 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot10 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook10 ("Flipbook", Float) = 0
-                _ImageFlipbookCols10 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows10 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed10 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook10 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols10 ("Columns", Int) = 1
+                _ImageFlipbookRows10 ("Rows", Int) = 1
+                _ImageFlipbookFrame10 ("Frame", Int) = 0
+                _ImageFlipbookSpeed10 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook10 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey10 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey10 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey10 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold10 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering10 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey10 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter10 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter10 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress10 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount10 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger10 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger10 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade10 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin10 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance10 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -442,7 +453,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse11) && _ImageUse11 == 0
         [HideInInspector][ToggleUI] _ImageUse11 ("", Float) = 0
-        [HideInInspector] m_start_image_pass11 (" --{reference_property:_ImageUse11}", Float) = 0
+        [HideInInspector] m_start_image_pass11 (" --{reference_property:_ImageUse11,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace11 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex11 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture11 ("Image", 2D) = "white" {}
@@ -451,20 +462,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation11 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale11 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot11 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook11 ("Flipbook", Float) = 0
-                _ImageFlipbookCols11 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows11 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed11 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook11 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols11 ("Columns", Int) = 1
+                _ImageFlipbookRows11 ("Rows", Int) = 1
+                _ImageFlipbookFrame11 ("Frame", Int) = 0
+                _ImageFlipbookSpeed11 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook11 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey11 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey11 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey11 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold11 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering11 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey11 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter11 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter11 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress11 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount11 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger11 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger11 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade11 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin11 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance11 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -478,7 +490,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse12) && _ImageUse12 == 0
         [HideInInspector][ToggleUI] _ImageUse12 ("", Float) = 0
-        [HideInInspector] m_start_image_pass12 (" --{reference_property:_ImageUse12}", Float) = 0
+        [HideInInspector] m_start_image_pass12 (" --{reference_property:_ImageUse12,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace12 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex12 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture12 ("Image", 2D) = "white" {}
@@ -487,20 +499,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation12 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale12 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot12 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook12 ("Flipbook", Float) = 0
-                _ImageFlipbookCols12 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows12 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed12 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook12 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols12 ("Columns", Int) = 1
+                _ImageFlipbookRows12 ("Rows", Int) = 1
+                _ImageFlipbookFrame12 ("Frame", Int) = 0
+                _ImageFlipbookSpeed12 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook12 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey12 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey12 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey12 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold12 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering12 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey12 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter12 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter12 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress12 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount12 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger12 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger12 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade12 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin12 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance12 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -514,7 +527,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse13) && _ImageUse13 == 0
         [HideInInspector][ToggleUI] _ImageUse13 ("", Float) = 0
-        [HideInInspector] m_start_image_pass13 (" --{reference_property:_ImageUse13}", Float) = 0
+        [HideInInspector] m_start_image_pass13 (" --{reference_property:_ImageUse13,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace13 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex13 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture13 ("Image", 2D) = "white" {}
@@ -523,20 +536,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation13 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale13 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot13 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook13 ("Flipbook", Float) = 0
-                _ImageFlipbookCols13 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows13 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed13 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook13 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols13 ("Columns", Int) = 1
+                _ImageFlipbookRows13 ("Rows", Int) = 1
+                _ImageFlipbookFrame13 ("Frame", Int) = 0
+                _ImageFlipbookSpeed13 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook13 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey13 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey13 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey13 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold13 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering13 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey13 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter13 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter13 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress13 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount13 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger13 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger13 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade13 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin13 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance13 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -550,7 +564,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse14) && _ImageUse14 == 0
         [HideInInspector][ToggleUI] _ImageUse14 ("", Float) = 0
-        [HideInInspector] m_start_image_pass14 (" --{reference_property:_ImageUse14}", Float) = 0
+        [HideInInspector] m_start_image_pass14 (" --{reference_property:_ImageUse14,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace14 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex14 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture14 ("Image", 2D) = "white" {}
@@ -559,20 +573,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation14 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale14 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot14 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook14 ("Flipbook", Float) = 0
-                _ImageFlipbookCols14 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows14 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed14 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook14 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols14 ("Columns", Int) = 1
+                _ImageFlipbookRows14 ("Rows", Int) = 1
+                _ImageFlipbookFrame14 ("Frame", Int) = 0
+                _ImageFlipbookSpeed14 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook14 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey14 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey14 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey14 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold14 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering14 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey14 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter14 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter14 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress14 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount14 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger14 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger14 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade14 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin14 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance14 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -586,7 +601,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse15) && _ImageUse15 == 0
         [HideInInspector][ToggleUI] _ImageUse15 ("", Float) = 0
-        [HideInInspector] m_start_image_pass15 (" --{reference_property:_ImageUse15}", Float) = 0
+        [HideInInspector] m_start_image_pass15 (" --{reference_property:_ImageUse15,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace15 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex15 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture15 ("Image", 2D) = "white" {}
@@ -595,20 +610,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation15 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale15 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot15 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook15 ("Flipbook", Float) = 0
-                _ImageFlipbookCols15 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows15 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed15 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook15 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols15 ("Columns", Int) = 1
+                _ImageFlipbookRows15 ("Rows", Int) = 1
+                _ImageFlipbookFrame15 ("Frame", Int) = 0
+                _ImageFlipbookSpeed15 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook15 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey15 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey15 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey15 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold15 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering15 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey15 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter15 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter15 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress15 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount15 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger15 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger15 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade15 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin15 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance15 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -622,7 +638,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse16) && _ImageUse16 == 0
         [HideInInspector][ToggleUI] _ImageUse16 ("", Float) = 0
-        [HideInInspector] m_start_image_pass16 (" --{reference_property:_ImageUse16}", Float) = 0
+        [HideInInspector] m_start_image_pass16 (" --{reference_property:_ImageUse16,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace16 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex16 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture16 ("Image", 2D) = "white" {}
@@ -631,20 +647,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation16 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale16 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot16 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook16 ("Flipbook", Float) = 0
-                _ImageFlipbookCols16 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows16 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed16 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook16 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols16 ("Columns", Int) = 1
+                _ImageFlipbookRows16 ("Rows", Int) = 1
+                _ImageFlipbookFrame16 ("Frame", Int) = 0
+                _ImageFlipbookSpeed16 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook16 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey16 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey16 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey16 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold16 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering16 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey16 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter16 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter16 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress16 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount16 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger16 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger16 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade16 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin16 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance16 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -658,7 +675,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse17) && _ImageUse17 == 0
         [HideInInspector][ToggleUI] _ImageUse17 ("", Float) = 0
-        [HideInInspector] m_start_image_pass17 (" --{reference_property:_ImageUse17}", Float) = 0
+        [HideInInspector] m_start_image_pass17 (" --{reference_property:_ImageUse17,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace17 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex17 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture17 ("Image", 2D) = "white" {}
@@ -667,20 +684,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation17 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale17 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot17 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook17 ("Flipbook", Float) = 0
-                _ImageFlipbookCols17 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows17 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed17 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook17 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols17 ("Columns", Int) = 1
+                _ImageFlipbookRows17 ("Rows", Int) = 1
+                _ImageFlipbookFrame17 ("Frame", Int) = 0
+                _ImageFlipbookSpeed17 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook17 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey17 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey17 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey17 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold17 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering17 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey17 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter17 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter17 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress17 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount17 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger17 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger17 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade17 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin17 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance17 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -694,7 +712,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse18) && _ImageUse18 == 0
         [HideInInspector][ToggleUI] _ImageUse18 ("", Float) = 0
-        [HideInInspector] m_start_image_pass18 (" --{reference_property:_ImageUse18}", Float) = 0
+        [HideInInspector] m_start_image_pass18 (" --{reference_property:_ImageUse18,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace18 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex18 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture18 ("Image", 2D) = "white" {}
@@ -703,20 +721,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation18 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale18 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot18 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook18 ("Flipbook", Float) = 0
-                _ImageFlipbookCols18 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows18 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed18 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook18 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols18 ("Columns", Int) = 1
+                _ImageFlipbookRows18 ("Rows", Int) = 1
+                _ImageFlipbookFrame18 ("Frame", Int) = 0
+                _ImageFlipbookSpeed18 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook18 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey18 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey18 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey18 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold18 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering18 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey18 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter18 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter18 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress18 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount18 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger18 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger18 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade18 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin18 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance18 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -730,7 +749,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse19) && _ImageUse19 == 0
         [HideInInspector][ToggleUI] _ImageUse19 ("", Float) = 0
-        [HideInInspector] m_start_image_pass19 (" --{reference_property:_ImageUse19}", Float) = 0
+        [HideInInspector] m_start_image_pass19 (" --{reference_property:_ImageUse19,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace19 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex19 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture19 ("Image", 2D) = "white" {}
@@ -739,20 +758,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation19 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale19 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot19 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook19 ("Flipbook", Float) = 0
-                _ImageFlipbookCols19 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows19 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed19 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook19 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols19 ("Columns", Int) = 1
+                _ImageFlipbookRows19 ("Rows", Int) = 1
+                _ImageFlipbookFrame19 ("Frame", Int) = 0
+                _ImageFlipbookSpeed19 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook19 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey19 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey19 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey19 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold19 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering19 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey19 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter19 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter19 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress19 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount19 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger19 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger19 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade19 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin19 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance19 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -766,7 +786,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse20) && _ImageUse20 == 0
         [HideInInspector][ToggleUI] _ImageUse20 ("", Float) = 0
-        [HideInInspector] m_start_image_pass20 (" --{reference_property:_ImageUse20}", Float) = 0
+        [HideInInspector] m_start_image_pass20 (" --{reference_property:_ImageUse20,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace20 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex20 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture20 ("Image", 2D) = "white" {}
@@ -775,20 +795,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation20 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale20 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot20 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook20 ("Flipbook", Float) = 0
-                _ImageFlipbookCols20 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows20 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed20 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook20 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols20 ("Columns", Int) = 1
+                _ImageFlipbookRows20 ("Rows", Int) = 1
+                _ImageFlipbookFrame20 ("Frame", Int) = 0
+                _ImageFlipbookSpeed20 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook20 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey20 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey20 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey20 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold20 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering20 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey20 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter20 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter20 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress20 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount20 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger20 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger20 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade20 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin20 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance20 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -802,7 +823,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse21) && _ImageUse21 == 0
         [HideInInspector][ToggleUI] _ImageUse21 ("", Float) = 0
-        [HideInInspector] m_start_image_pass21 (" --{reference_property:_ImageUse21}", Float) = 0
+        [HideInInspector] m_start_image_pass21 (" --{reference_property:_ImageUse21,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace21 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex21 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture21 ("Image", 2D) = "white" {}
@@ -811,20 +832,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation21 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale21 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot21 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook21 ("Flipbook", Float) = 0
-                _ImageFlipbookCols21 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows21 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed21 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook21 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols21 ("Columns", Int) = 1
+                _ImageFlipbookRows21 ("Rows", Int) = 1
+                _ImageFlipbookFrame21 ("Frame", Int) = 0
+                _ImageFlipbookSpeed21 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook21 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey21 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey21 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey21 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold21 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering21 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey21 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter21 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter21 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress21 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount21 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger21 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger21 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade21 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin21 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance21 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -838,7 +860,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse22) && _ImageUse22 == 0
         [HideInInspector][ToggleUI] _ImageUse22 ("", Float) = 0
-        [HideInInspector] m_start_image_pass22 (" --{reference_property:_ImageUse22}", Float) = 0
+        [HideInInspector] m_start_image_pass22 (" --{reference_property:_ImageUse22,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace22 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex22 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture22 ("Image", 2D) = "white" {}
@@ -847,20 +869,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation22 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale22 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot22 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook22 ("Flipbook", Float) = 0
-                _ImageFlipbookCols22 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows22 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed22 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook22 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols22 ("Columns", Int) = 1
+                _ImageFlipbookRows22 ("Rows", Int) = 1
+                _ImageFlipbookFrame22 ("Frame", Int) = 0
+                _ImageFlipbookSpeed22 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook22 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey22 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey22 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey22 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold22 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering22 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey22 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter22 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter22 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress22 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount22 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger22 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger22 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade22 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin22 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance22 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -874,7 +897,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse23) && _ImageUse23 == 0
         [HideInInspector][ToggleUI] _ImageUse23 ("", Float) = 0
-        [HideInInspector] m_start_image_pass23 (" --{reference_property:_ImageUse23}", Float) = 0
+        [HideInInspector] m_start_image_pass23 (" --{reference_property:_ImageUse23,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace23 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex23 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture23 ("Image", 2D) = "white" {}
@@ -883,20 +906,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation23 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale23 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot23 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook23 ("Flipbook", Float) = 0
-                _ImageFlipbookCols23 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows23 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed23 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook23 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols23 ("Columns", Int) = 1
+                _ImageFlipbookRows23 ("Rows", Int) = 1
+                _ImageFlipbookFrame23 ("Frame", Int) = 0
+                _ImageFlipbookSpeed23 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook23 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey23 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey23 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey23 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold23 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering23 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey23 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter23 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter23 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress23 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount23 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger23 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger23 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade23 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin23 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance23 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -910,7 +934,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse24) && _ImageUse24 == 0
         [HideInInspector][ToggleUI] _ImageUse24 ("", Float) = 0
-        [HideInInspector] m_start_image_pass24 (" --{reference_property:_ImageUse24}", Float) = 0
+        [HideInInspector] m_start_image_pass24 (" --{reference_property:_ImageUse24,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace24 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex24 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture24 ("Image", 2D) = "white" {}
@@ -919,20 +943,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation24 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale24 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot24 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook24 ("Flipbook", Float) = 0
-                _ImageFlipbookCols24 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows24 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed24 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook24 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols24 ("Columns", Int) = 1
+                _ImageFlipbookRows24 ("Rows", Int) = 1
+                _ImageFlipbookFrame24 ("Frame", Int) = 0
+                _ImageFlipbookSpeed24 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook24 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey24 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey24 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey24 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold24 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering24 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey24 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter24 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter24 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress24 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount24 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger24 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger24 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade24 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin24 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance24 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -946,7 +971,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse25) && _ImageUse25 == 0
         [HideInInspector][ToggleUI] _ImageUse25 ("", Float) = 0
-        [HideInInspector] m_start_image_pass25 (" --{reference_property:_ImageUse25}", Float) = 0
+        [HideInInspector] m_start_image_pass25 (" --{reference_property:_ImageUse25,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace25 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex25 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture25 ("Image", 2D) = "white" {}
@@ -955,20 +980,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation25 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale25 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot25 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook25 ("Flipbook", Float) = 0
-                _ImageFlipbookCols25 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows25 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed25 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook25 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols25 ("Columns", Int) = 1
+                _ImageFlipbookRows25 ("Rows", Int) = 1
+                _ImageFlipbookFrame25 ("Frame", Int) = 0
+                _ImageFlipbookSpeed25 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook25 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey25 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey25 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey25 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold25 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering25 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey25 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter25 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter25 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress25 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount25 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger25 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger25 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade25 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin25 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance25 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -982,7 +1008,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse26) && _ImageUse26 == 0
         [HideInInspector][ToggleUI] _ImageUse26 ("", Float) = 0
-        [HideInInspector] m_start_image_pass26 (" --{reference_property:_ImageUse26}", Float) = 0
+        [HideInInspector] m_start_image_pass26 (" --{reference_property:_ImageUse26,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace26 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex26 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture26 ("Image", 2D) = "white" {}
@@ -991,20 +1017,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation26 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale26 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot26 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook26 ("Flipbook", Float) = 0
-                _ImageFlipbookCols26 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows26 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed26 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook26 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols26 ("Columns", Int) = 1
+                _ImageFlipbookRows26 ("Rows", Int) = 1
+                _ImageFlipbookFrame26 ("Frame", Int) = 0
+                _ImageFlipbookSpeed26 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook26 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey26 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey26 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey26 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold26 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering26 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey26 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter26 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter26 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress26 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount26 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger26 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger26 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade26 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin26 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance26 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -1018,7 +1045,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse27) && _ImageUse27 == 0
         [HideInInspector][ToggleUI] _ImageUse27 ("", Float) = 0
-        [HideInInspector] m_start_image_pass27 (" --{reference_property:_ImageUse27}", Float) = 0
+        [HideInInspector] m_start_image_pass27 (" --{reference_property:_ImageUse27,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace27 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex27 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture27 ("Image", 2D) = "white" {}
@@ -1027,20 +1054,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation27 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale27 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot27 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook27 ("Flipbook", Float) = 0
-                _ImageFlipbookCols27 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows27 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed27 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook27 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols27 ("Columns", Int) = 1
+                _ImageFlipbookRows27 ("Rows", Int) = 1
+                _ImageFlipbookFrame27 ("Frame", Int) = 0
+                _ImageFlipbookSpeed27 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook27 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey27 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey27 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey27 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold27 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering27 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey27 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter27 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter27 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress27 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount27 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger27 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger27 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade27 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin27 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance27 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -1054,7 +1082,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse28) && _ImageUse28 == 0
         [HideInInspector][ToggleUI] _ImageUse28 ("", Float) = 0
-        [HideInInspector] m_start_image_pass28 (" --{reference_property:_ImageUse28}", Float) = 0
+        [HideInInspector] m_start_image_pass28 (" --{reference_property:_ImageUse28,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace28 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex28 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture28 ("Image", 2D) = "white" {}
@@ -1063,20 +1091,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation28 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale28 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot28 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook28 ("Flipbook", Float) = 0
-                _ImageFlipbookCols28 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows28 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed28 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook28 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols28 ("Columns", Int) = 1
+                _ImageFlipbookRows28 ("Rows", Int) = 1
+                _ImageFlipbookFrame28 ("Frame", Int) = 0
+                _ImageFlipbookSpeed28 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook28 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey28 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey28 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey28 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold28 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering28 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey28 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter28 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter28 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress28 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount28 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger28 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger28 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade28 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin28 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance28 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -1090,7 +1119,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse29) && _ImageUse29 == 0
         [HideInInspector][ToggleUI] _ImageUse29 ("", Float) = 0
-        [HideInInspector] m_start_image_pass29 (" --{reference_property:_ImageUse29}", Float) = 0
+        [HideInInspector] m_start_image_pass29 (" --{reference_property:_ImageUse29,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace29 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex29 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture29 ("Image", 2D) = "white" {}
@@ -1099,20 +1128,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation29 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale29 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot29 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook29 ("Flipbook", Float) = 0
-                _ImageFlipbookCols29 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows29 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed29 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook29 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols29 ("Columns", Int) = 1
+                _ImageFlipbookRows29 ("Rows", Int) = 1
+                _ImageFlipbookFrame29 ("Frame", Int) = 0
+                _ImageFlipbookSpeed29 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook29 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey29 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey29 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey29 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold29 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering29 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey29 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter29 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter29 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress29 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount29 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger29 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger29 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade29 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin29 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance29 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -1126,7 +1156,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse30) && _ImageUse30 == 0
         [HideInInspector][ToggleUI] _ImageUse30 ("", Float) = 0
-        [HideInInspector] m_start_image_pass30 (" --{reference_property:_ImageUse30}", Float) = 0
+        [HideInInspector] m_start_image_pass30 (" --{reference_property:_ImageUse30,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace30 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex30 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture30 ("Image", 2D) = "white" {}
@@ -1135,20 +1165,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation30 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale30 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot30 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook30 ("Flipbook", Float) = 0
-                _ImageFlipbookCols30 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows30 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed30 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook30 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols30 ("Columns", Int) = 1
+                _ImageFlipbookRows30 ("Rows", Int) = 1
+                _ImageFlipbookFrame30 ("Frame", Int) = 0
+                _ImageFlipbookSpeed30 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook30 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey30 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey30 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey30 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold30 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering30 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey30 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter30 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter30 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress30 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount30 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger30 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger30 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade30 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin30 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance30 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -1162,7 +1193,7 @@ Shader "GekikaraStore/dev/Imagery"
 
         //ifex isNotAnimated(_ImageUse31) && _ImageUse31 == 0
         [HideInInspector][ToggleUI] _ImageUse31 ("", Float) = 0
-        [HideInInspector] m_start_image_pass31 (" --{reference_property:_ImageUse31}", Float) = 0
+        [HideInInspector] m_start_image_pass31 (" --{reference_property:_ImageUse31,button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _ImageWorldSpace31 ("Space", Int) = 0
             [Enum(None, 0, Root 1, 1, Root 2, 2, Root 3, 3, Root 4, 4, Root 5, 5)] _ImageRootIndex31 ("Root", Int) = 0
             [StylizedLargeTexture] _ImageTexture31 ("Image", 2D) = "white" {}
@@ -1171,20 +1202,21 @@ Shader "GekikaraStore/dev/Imagery"
             [Vector3] _ImageRotation31 ("Rotation", Vector) = (0, 0, 0, 0)
             [Vector3] _ImageScale31 ("Scale", Vector) = (1, 1, 1, 0)
             [Vector2] _ImagePivot31 ("Pivot", Vector) = (0, 0, 0, 0)
-            [HideInInspector] m_start_flipbook31 ("Flipbook", Float) = 0
-                _ImageFlipbookCols31 ("Columns", Range(1, 16)) = 1
-                _ImageFlipbookRows31 ("Rows", Range(1, 16)) = 1
-                _ImageFlipbookSpeed31 ("Speed (FPS)", Range(0, 60)) = 0
+            [HideInInspector] m_start_flipbook31 ("Flipbook--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/flipbook/}}}", Float) = 0
+                _ImageFlipbookCols31 ("Columns", Int) = 1
+                _ImageFlipbookRows31 ("Rows", Int) = 1
+                _ImageFlipbookFrame31 ("Frame", Int) = 0
+                _ImageFlipbookSpeed31 ("Speed (FPS)", Float) = 0
             [HideInInspector] m_end_flipbook31 ("Flipbook", Float) = 0
-            [HideInInspector] m_start_chromakey31 ("Chroma Key", Float) = 0
+            [HideInInspector] m_start_chromakey31 ("Chroma Key--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/chroma-key/}}}", Float) = 0
                 _ImageChromaKey31 ("Key Color", Color) = (0, 1, 0, 1)
                 _ImageChromaThreshold31 ("Threshold", Range(0, 1)) = 0
                 _ImageChromaFeathering31 ("Feathering", Range(0, 1)) = 0
             [HideInInspector] m_end_chromakey31 ("Chroma Key", Float) = 0
-            [HideInInspector] m_start_shatter31 ("Shatter", Float) = 0
+            [HideInInspector] m_start_shatter31 ("Shatter--{button_help:{action:{type:URL,data:https://typography.aiczk.com/imagery/shatter/}}}", Float) = 0
                 _ImageShatterProgress31 ("Progress", Range(0, 1)) = 0
                 [IntRange] _ImageShatterShardCount31 ("Shard Count", Range(2, 64)) = 32
-                _ImageShatterStagger31 ("Stagger", Range(0, 0.5)) = 0
+                _ImageShatterStagger31 ("Stagger", Range(0, 1)) = 0
                 _ImageShatterFade31 ("Fade", Range(0, 1)) = 1
                 [Vector2] _ImageShatterOrigin31 ("Origin", Vector) = (0.5, 0.5, 0, 0)
                 [Vector3] _ImageShatterDistance31 ("Distance", Vector) = (0.75, 0.75, 0.75, 0)
@@ -1198,7 +1230,7 @@ Shader "GekikaraStore/dev/Imagery"
         // <<< AUTOGEN_IMAGE_LAYERS_END >>>
 
 
-        [HideInInspector] m_start_rendering_settings ("Rendering Settings", Float) = 0
+        [HideInInspector] m_start_rendering_settings ("Rendering Settings--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/rendering-settings/}}}", Float) = 0
             [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
             [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
             [Enum(UnityEngine.Rendering.BlendMode)] _SourceBlend ("Source Blend", Float) = 1
@@ -1207,7 +1239,7 @@ Shader "GekikaraStore/dev/Imagery"
             _AlphaCutoff ("Alpha Cutoff", Range(0, 1)) = 0.0001
             _FadeDistance ("Fade Distance", Float) = 200
 
-            [HideInInspector] m_start_stencil_settings ("Stencil", Float) = 0
+            [HideInInspector] m_start_stencil_settings ("Stencil--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/stencil/}}}", Float) = 0
                 [IntRange] _ImageStencilRef ("Reference", Range(0, 255)) = 0
                 [IntRange] _ImageStencilReadMask ("Read Mask", Range(0, 255)) = 255
                 [IntRange] _ImageStencilWriteMask ("Write Mask", Range(0, 255)) = 255
@@ -1217,6 +1249,7 @@ Shader "GekikaraStore/dev/Imagery"
                 [Enum(UnityEngine.Rendering.StencilOp)] _ImageStencilZFail ("ZFail", Float) = 0
             [HideInInspector] m_end_stencil_settings ("Stencil", Float) = 0
         [HideInInspector] m_end_rendering_settings ("Rendering Settings", Float) = 0
+
     }
 
     CustomEditor "Thry.ShaderEditor"
@@ -1431,10 +1464,11 @@ Shader "GekikaraStore/dev/Imagery"
                     ? radial / radial_length
                     : float2(0.0, 1.0);
 
-                float delay = image_shatter_pcg_float(random_state) * settings.stagger;
+                float stagger = saturate(settings.stagger) * SHATTER_STAGGER_MAX;
+                float delay = image_shatter_pcg_float(random_state) * stagger;
                 float progress = saturate(
                     (settings.progress - delay)
-                    / max(1.0 - settings.stagger, 0.0001));
+                    / max(1.0 - stagger, 0.0001));
                 float remaining = 1.0 - progress;
                 float burst = 1.0 - remaining * remaining * remaining;
 
@@ -1471,7 +1505,8 @@ Shader "GekikaraStore/dev/Imagery"
                 float4 color;
                 float4 position, rotation, scale, pivot;
                 int world_space, root_index;
-                float flipbook_cols, flipbook_rows, flipbook_speed;
+                int flipbook_cols, flipbook_rows, flipbook_frame;
+                float flipbook_speed;
                 float4 texture_st;
                 float4 chroma_key;
                 float chroma_threshold, chroma_feathering;
@@ -1510,9 +1545,11 @@ Shader "GekikaraStore/dev/Imagery"
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            inline float2 flipbook_uv(float2 uv, float cols, float rows, float tile)
+            inline float2 flipbook_uv(float2 uv, int cols, int rows, float tile)
             {
-                float total = max(cols * rows, 1.0);
+                cols = max(cols, 1);
+                rows = max(rows, 1);
+                float total = (float)(cols * rows);
                 tile = floor(tile - total * floor(tile / total));
                 float col = tile - cols * floor(tile / cols);
                 float row = rows - 1.0 - floor(tile / cols);
@@ -1657,46 +1694,6 @@ Shader "GekikaraStore/dev/Imagery"
                 return pos;
             }
 
-            inline bool cull_intact_image(
-                ImageLayer L,
-                float3x3 rs,
-                float3 pivot,
-                float3 translation,
-                float3x3 root_mat,
-                float3 root_pos,
-                float3 cam_pos,
-                float3x3 cam_rot_inv,
-                float tan_half_fov,
-                float aspect)
-            {
-                float3 center_world = mul(rs, -pivot) + translation;
-                center_world = apply_root_transform(
-                    center_world,
-                    L.root_index,
-                    root_mat,
-                    root_pos);
-                float scale_xy = max(abs(L.scale.x), abs(L.scale.y));
-                float margin = (MARGIN_BASE_IMAGE * 2.0
-                             + length(float2(IMAGE_QUAD_HALF, IMAGE_QUAD_HALF)))
-                             * scale_xy
-                             * max_axis_scale_3x3(root_mat);
-                if (L.world_space == 0)
-                {
-                    return frustum_cull_screen(
-                        center_world,
-                        margin,
-                        cam_pos,
-                        cam_rot_inv,
-                        tan_half_fov,
-                        aspect);
-                }
-                float3 cull_world = mul(
-                    unity_ObjectToWorld,
-                    float4(center_world, 1.0)).xyz;
-                float world_margin = margin * max_axis_scale_4x4(unity_ObjectToWorld);
-                return frustum_cull_world(cull_world, world_margin);
-            }
-
             image_v2g vert(appdata_image v)
             {
                 image_v2g o = (image_v2g)0;
@@ -1743,27 +1740,15 @@ Shader "GekikaraStore/dev/Imagery"
 
                 float3 translation = L.position.xyz * CM_TO_METER_SCALE;
                 float3 pivot = L.pivot.xyz * PIVOT_SCALE_IMAGE;
-                float3x3 rot = has_rotation(L.rotation.xyz)
-                    ? rotation_matrix(L.rotation.xyz * DEG2_RAD)
+                float3 rotation_radians = L.rotation.xyz * DEG2_RAD;
+                float3x3 rot = has_rotation_radians(rotation_radians)
+                    ? rotation_matrix(rotation_radians)
                     : IDENTITY_MATRIX3;
                 float3x3 rs = build_rotation_scale_matrix(rot, L.scale.xyz);
 
                 float3x3 root_mat;
                 float3 root_pos;
                 GET_ROOT_TRANSFORM(L.root_index, root_mat, root_pos)
-
-                if (intact && cull_intact_image(
-                    L,
-                    rs,
-                    pivot,
-                    translation,
-                    root_mat,
-                    root_pos,
-                    cam_pos,
-                    cam_rot_inv,
-                    tan_half_fov,
-                    aspect))
-                    return;
 
                 float fade_max = max(_FadeDistance, 1.0 + EPSILON);
                 float dist = distance(
@@ -1782,7 +1767,7 @@ Shader "GekikaraStore/dev/Imagery"
                 base_output.chroma_extra = f32tof16(L.chroma_feathering);
                 base_output.shard_meta = IMAGE_SHATTER_INTACT_META;
 
-                float tile = _Time.y * L.flipbook_speed;
+                float tile = _Time.y * L.flipbook_speed + L.flipbook_frame;
                 if (intact)
                 {
                     [unroll]
@@ -2009,7 +1994,7 @@ Shader "GekikaraStore/dev/Imagery"
                     stream.RestartStrip();
                 }
             }
-            half4 frag(v2f i) : SV_Target
+            float4 frag(v2f i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
 
@@ -2190,7 +2175,7 @@ Shader "GekikaraStore/dev/Imagery"
                 final_color.a *= fade * shatter_alpha;
                 clip(final_color.a - _AlphaCutoff);
 
-                return half4(final_color.rgb * final_color.a, final_color.a);
+                return float4(final_color.rgb * final_color.a, final_color.a);
             }
             ENDCG
         }

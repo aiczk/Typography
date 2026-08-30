@@ -12,6 +12,7 @@ struct TextGroupPivots
     float3 character_pivot;
     float3 word_pivot;
     float3 line_pivot;
+    float3 text_pivot;
 };
 
 inline TextGroupUnit resolve_text_group_unit(
@@ -21,7 +22,12 @@ inline TextGroupUnit resolve_text_group_unit(
     int line_index, uint line_count)
 {
     TextGroupUnit unit;
-    if (group_by == TEXT_GROUP_WORD)
+    if (group_by == TEXT_GROUP_TEXT)
+    {
+        unit.index = 0;
+        unit.count = 1u;
+    }
+    else if (group_by == TEXT_GROUP_WORD)
     {
         unit.index = word_index;
         unit.count = max(word_count, 1u);
@@ -45,6 +51,8 @@ inline float3 resolve_text_group_pivot(int group_by, TextGroupPivots pivots)
         return pivots.word_pivot;
     if (group_by == TEXT_GROUP_LINE)
         return pivots.line_pivot;
+    if (group_by == TEXT_GROUP_TEXT)
+        return pivots.text_pivot;
     return pivots.character_pivot;
 }
 
@@ -54,7 +62,9 @@ inline uint text_group_mask(int group_by)
         return 1u << TEXT_GROUP_WORD;
     if (group_by == TEXT_GROUP_LINE)
         return 1u << TEXT_GROUP_LINE;
-    return 1u << TEXT_GROUP_CHAR;
+    if (group_by == TEXT_GROUP_TEXT)
+        return 1u << TEXT_GROUP_TEXT;
+    return 1u << TEXT_GROUP_CHARACTER;
 }
 
 inline bool text_group_mask_contains(uint mask, int group_by)

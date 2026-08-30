@@ -26,6 +26,7 @@ namespace Typography.Editor.Drawers
 
         public override float GetPropertyHeight(MaterialProperty prop, string label, MaterialEditor editor)
         {
+            Thry.ThryEditor.ShaderProperty.RegisterDrawer(this);
             if (prop.targets.Length == 0 || prop.targets[0] is not Material mat)
                 return RowHeight * 2 + 2f;
             var id = GetLayerIndexFromPropertyName(prop.name);

@@ -120,7 +120,7 @@ namespace Typography.Editor.Core
                         Progress.Report(progressId, 0.99f, "Committing assets...");
                         CommitGeneration(textMat, atlasPathSnapshot, prepared.Texture,
                             prepared.Metadata, preparedMesh, baked.lineCounts, baked.wordCounts,
-                            baked.maxLineWidthsEm, baked.textCentersYEm);
+                            baked.maxLineWidthsEm, baked.textBlockCentersYEm);
                         Debug.Log($"[Typography] Atlas {atlasPathSnapshot} ({prepared.Metadata.Width}x{prepared.Metadata.Height})");
                         Progress.Finish(progressId, Progress.Status.Succeeded);
                     }
@@ -238,7 +238,7 @@ namespace Typography.Editor.Core
 
         private static void CommitGeneration(Material mat, string atlasPath,
             Texture2D preparedAtlas, AtlasMetadata metadata, Mesh preparedMesh,
-            int[] lineCounts, int[] wordCounts, float[] maxLineWidthsEm, float[] textCentersYEm)
+            int[] lineCounts, int[] wordCounts, float[] maxLineWidthsEm, float[] textBlockCentersYEm)
         {
             if (preparedAtlas == null || preparedMesh == null)
                 throw new InvalidOperationException("Generation preparation returned a null atlas or mesh");
@@ -278,7 +278,7 @@ namespace Typography.Editor.Core
                     throw new InvalidOperationException("AssetDatabase did not return the committed atlas or mesh");
 
                 ApplyToScene(mat, atlas, metadata, mesh, rendererStates,
-                    lineCounts, wordCounts, maxLineWidthsEm, textCentersYEm);
+                    lineCounts, wordCounts, maxLineWidthsEm, textBlockCentersYEm);
                 AssetDatabase.SaveAssets();
             }
             catch (Exception commitError)
@@ -420,11 +420,11 @@ namespace Typography.Editor.Core
 
         private static void ApplyToScene(Material mat, Texture2D atlas, AtlasMetadata metadata, Mesh mesh,
             List<RendererState> rendererStates, int[] lineCounts, int[] wordCounts,
-            float[] maxLineWidthsEm, float[] textCentersYEm)
+            float[] maxLineWidthsEm, float[] textBlockCentersYEm)
         {
             mat.SetTexture(FontTexture, atlas);
             MSDFAtlasGenerator.BakeAtlasParams(mat, metadata);
-            ApplyLayerTotals(mat, lineCounts, wordCounts, maxLineWidthsEm, textCentersYEm);
+            ApplyLayerTotals(mat, lineCounts, wordCounts, maxLineWidthsEm, textBlockCentersYEm);
             EditorUtility.SetDirty(mat);
 
             foreach (var state in rendererStates)
@@ -456,15 +456,15 @@ namespace Typography.Editor.Core
             return mesh;
         }
 
-        private static void ApplyLayerTotals(Material mat, int[] lineCounts, int[] wordCounts, float[] maxLineWidthsEm, float[] textCentersYEm)
+        private static void ApplyLayerTotals(Material mat, int[] lineCounts, int[] wordCounts, float[] maxLineWidthsEm, float[] textBlockCentersYEm)
         {
             for (var i = 0; i < LayerCount; i++)
             {
                 var lc = i < lineCounts.Length ? lineCounts[i] : 0;
                 var wc = i < wordCounts.Length ? wordCounts[i] : 0;
                 var mlw = i < maxLineWidthsEm.Length ? maxLineWidthsEm[i] : 0f;
-                var tcy = i < textCentersYEm.Length ? textCentersYEm[i] : 0f;
-                mat.SetVector(LayerTotalsIds[i], new Vector4(lc, wc, mlw, tcy));
+                var blockCenterY = i < textBlockCentersYEm.Length ? textBlockCentersYEm[i] : 0f;
+                mat.SetVector(LayerTotalsIds[i], new Vector4(lc, wc, mlw, blockCenterY));
             }
         }
 
@@ -472,13 +472,6 @@ namespace Typography.Editor.Core
         {
             if (state.SkinnedRenderer != null)
             {
-                if (state.SkinnedRenderer.sharedMesh != null && state.SkinnedRenderer.sharedMesh != mesh)
-                {
-                    Debug.LogWarning(
-                        $"[Typography] Skipped mesh assignment on '{state.Renderer.name}': its existing mesh is not the generated Typography mesh.",
-                        state.Renderer);
-                    return;
-                }
                 state.SkinnedRenderer.sharedMesh = mesh;
                 state.SkinnedRenderer.localBounds = mesh.bounds;
                 EditorUtility.SetDirty(state.SkinnedRenderer);
@@ -487,13 +480,6 @@ namespace Typography.Editor.Core
             if (state.MeshFilter == null)
             {
                 Debug.LogWarning($"[Typography] Skipped mesh assignment on unsupported Renderer '{state.Renderer.name}'.", state.Renderer);
-                return;
-            }
-            if (state.MeshFilter.sharedMesh != null && state.MeshFilter.sharedMesh != mesh)
-            {
-                Debug.LogWarning(
-                    $"[Typography] Skipped mesh assignment on '{state.Renderer.name}': its existing mesh is not the generated Typography mesh.",
-                    state.Renderer);
                 return;
             }
             state.MeshFilter.sharedMesh = mesh;

@@ -5,18 +5,10 @@
 // Looser epsilon for cull tests where world-coord precision matters
 // (1e-6 in world space is below f32 precision at ~1000 unit distance).
 #define CULL_EPSILON    1e-4
-// Near-plane skip threshold (5cm). When camera-to-content distance falls below
-// this, the linear frustum bounds (tan_half_fov * depth) collapse to ~margin
-// and any off-axis content is falsely culled. Skipping the bounds check at
-// close range keeps glyphs visible during camera-center proximity (e.g. VR
-// users moving inside the text layer's z-plane).
-#define CULL_NEAR_PLANE 0.05
 #define DEG2_RAD        0.017453292519943295
 #define HALF_PI         1.5707963267948966
 #define PI              3.14159265358979
 #define TWO_PI          6.283185307179586
-// 1/ln(2) — converts exp(x) to exp2(x*INV_LN2) for SFU-friendly evaluation
-#define INV_LN2         1.4426950408889634
 
 // Half of standard gravity (m/s^2 / 2) - used in `pos = v0*t + 0.5*g*t^2`
 
@@ -37,8 +29,6 @@
 #define PIVOT_SCALE_TEXT        TEXT_GLYPH_SCALE
 #define PIVOT_SCALE_IMAGE       0.1
 
-#define MARGIN_BASE_IMAGE       (PIVOT_SCALE_IMAGE * 0.5)
-
 // Image quad half-extent in local space (10cm wide quad before scale/transform)
 #define IMAGE_QUAD_HALF         0.05
 
@@ -50,6 +40,11 @@
 // SDF (≈ slider 1.7 with the legacy *0.5) hits MTSDF saturation and produces a ragged edge,
 // so we cap the slider at the practical limit.
 #define OUTLINE_WIDTH_SCALE     0.85
+// Preserve the pre-aemrange Outline slider: 0.85 centered SDF units at the
+// former 0.15em range, with the legacy half-width conversion.
+#define OUTLINE_WIDTH_EM_MAX    (OUTLINE_WIDTH_SCALE * 0.5 * 0.15)
+#define SHADOW_SOFTNESS_EM_MAX  0.15
+#define SHATTER_STAGGER_MAX     0.5
 
 // Screen space layers occupy [1 - SCREEN_SPACE_DEPTH_MAX, 1] in reversed-Z.
 // World space content is squeezed into [0, 1 - WORLD_SPACE_DEPTH_MIN - DEPTH_SEAM_GAP].
@@ -58,14 +53,55 @@
 #define WORLD_SPACE_DEPTH_MIN   0.05
 #define DEPTH_SEAM_GAP          0.001
 
-#define TYPEWRITER_DIR_LTR          0
-#define TYPEWRITER_DIR_RTL          1
+#define TYPEWRITER_DIR_FORWARD      0
+#define TYPEWRITER_DIR_BACKWARD     1
 #define TYPEWRITER_DIR_CENTER_OUT   2
+#define TYPEWRITER_DIR_CENTER_IN    3
+#define TYPEWRITER_DIR_RANDOM       4
+
+#define TYPEWRITER_MODE_SEQUENTIAL  0
+#define TYPEWRITER_MODE_WINDOW      1
 
 // Shared text group selectors.
-#define TEXT_GROUP_CHAR   0
-#define TEXT_GROUP_WORD   1
-#define TEXT_GROUP_LINE   2
+#define TEXT_GROUP_CHARACTER  0
+#define TEXT_GROUP_WORD       1
+#define TEXT_GROUP_LINE       2
+#define TEXT_GROUP_TEXT       3
+
+#define TEXT_ALIGNMENT_CENTER  0
+#define TEXT_ALIGNMENT_LEFT    1
+#define TEXT_ALIGNMENT_RIGHT   2
+
+#define SCATTER_DIR_RANDOM  0
+#define SCATTER_DIR_UP      1
+#define SCATTER_DIR_DOWN    2
+#define SCATTER_DIR_LEFT    3
+#define SCATTER_DIR_RIGHT   4
+
+#define REPEATER_STYLE_SOLID    0
+#define REPEATER_STYLE_OUTLINE  1
+
+#define OUTLINE_MODE_OUTLINE  0
+#define OUTLINE_MODE_STROKE   1
+
+#define TEXT_BLEND_NORMAL    0
+#define TEXT_BLEND_MULTIPLY  1
+#define TEXT_BLEND_SCREEN    2
+#define TEXT_BLEND_OVERLAY   3
+#define TEXT_BLEND_ADD       4
+#define TEXT_BLEND_INVERT    5
+
+#define PARTICLE_ANIMATION_EXPLOSIVE      0
+#define PARTICLE_ANIMATION_DIRECTION_AXIS 1
+#define PARTICLE_ANIMATION_CONE_AXIS      2
+#define PARTICLE_ANIMATION_VISCOUSE       3
+#define PARTICLE_ANIMATION_TWIRL          4
+#define PARTICLE_ANIMATION_TWIRLY         5
+#define PARTICLE_ANIMATION_VORTEX         6
+#define PARTICLE_ANIMATION_FIRE           7
+#define PARTICLE_ANIMATION_JET_SIDEWAYS   8
+#define PARTICLE_ANIMATION_FRACTAL_OMNI   9
+#define PARTICLE_ANIMATION_FRACTAL_UNI   10
 
 #define NOISE_MODE_SIMPLEX    0
 #define NOISE_MODE_FLOW       1
@@ -93,12 +129,13 @@
 #define UNPACK_NOISE_OCTAVES(p) (((p) >> 7) & 0x7u)
 #define UNPACK_OPACITY(p)       f16tof32(((p) >> 10) & 0xFFFFu)
 
-// SM5.0 provides 16 TEXCOORD slots; text_v2f currently uses TEXCOORD0-4 (11 free).
+// SM5.0 provides 16 TEXCOORD slots; text_v2f currently uses TEXCOORD0-5 (10 free).
 //   TEXCOORD0: glyph_uv (float2, interpolated)
-//   TEXCOORD1: char_packed   (uint3 — packed_info, color.rg, color.ba)
-//   TEXCOORD2: outline_packed (uint3 — width/round, color.rg, color.ba)
+//   TEXCOORD1: char_packed   (uint4 — packed_info, color.rg, color.ba, atlas_min)
+//   TEXCOORD2: outline_packed (uint4 — width/round, color.rg, color.ba, atlas_max)
 //   TEXCOORD3: noise_packed   (uint4 — params + color; .w upper 16 bits free)
-//   TEXCOORD4: grabPos        (float4 GrabPass UV for blend modes)
+//   TEXCOORD4: shadow_packed  (uint4 - offset, softness/intensity, color)
+//   TEXCOORD5: grabPos        (float4 GrabPass UV for blend modes)
 // Compression: pack_f16x2 (2 floats per uint), effect params + color combined,
 // discrete fields and Float16 opacity packed inside packed_info.
 

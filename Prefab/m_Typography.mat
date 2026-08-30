@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: GekikaraStore_Typography
+  m_Name: m_Typography
   m_Shader: {fileID: 4800000, guid: 8e6c48f0338a0da43a4e6e0eeaf99a35, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -16,79 +16,62 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 4001
+  m_CustomRenderQueue: 2000
   stringTagMap:
-    OriginalShader: GekikaraStore/dev/Typography
-    OriginalShaderGUID: 8e6c48f0338a0da43a4e6e0eeaf99a35
-    RenderType: Transparent
-    _Typography_Curve_S2: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.13324181735515595,"outSlope":0.13324181735515595,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.06456044316291809},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":-0.2457614243030548,"outSlope":-0.2457614243030548,"tangentMode":0,"weightedMode":0,"inWeight":0.059065937995910647,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_Curve_X3: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.3333333432674408,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_Curve_X5: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.3333333432674408,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_Curve_Y3: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.5,"inSlope":-5.013530254364014,"outSlope":-5.013530254364014,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.03349420800805092},{"serializedVersion":"3","time":1.0,"value":0.5,"inSlope":-4.976467609405518,"outSlope":-4.976467609405518,"tangentMode":0,"weightedMode":0,"inWeight":0.03154397010803223,"outWeight":0.0}],"m_PreInfinity":0,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_Curve_Y5: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.3333333432674408,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_Curve_Z3: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.3333333432674408,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_Curve_Z5: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.0,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":1.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":34,"weightedMode":0,"inWeight":0.3333333432674408,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
-    _Typography_FontGuid_0: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_1: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_10: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_11: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_12: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_13: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_14: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_15: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_16: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_17: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_18: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_19: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_2: cc0a4676072132a4a8b3d4837c307f98
-    _Typography_FontGuid_20: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_21: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_22: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_23: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_24: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_25: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_26: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_27: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_28: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_29: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_3: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_30: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_31: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_4: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_5: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_6: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_7: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_8: b8caf2200706b2444a17464c2295bbbc
-    _Typography_FontGuid_9: b8caf2200706b2444a17464c2295bbbc
-    _Typography_Fonts: 2:b8caf2200706b2444a17464c2295bbbc,cc0a4676072132a4a8b3d4837c307f98
-    _Typography_Text_0: Test
-    _Typography_Text_1: Invert
-    _Typography_Text_2: "\u3042\u306E\u30A4\u30FC\u30CF\u30C8\u30FC\u30F4\u30A9\u306E\u3059\u304D\u3068\u304A\u3063\u305F\u98A8"
-    _Typography_Text_3: Hi. I'm New Typography Shader (v3)
-    _Typography_Text_4: 'CONTENT WARNING
+    _Typography_Fonts: '0:'
+    _Typography_Text_0: 'Typography
 
-
-      The following video contains
-
-      material
-      that maybe harmful or
-
-      traumatizing to some audiences.'
-    _Typography_Text_5: 'Typography Shader '
+      Sample Text'
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _FontTexture:
-        m_Texture: {fileID: 2800000, guid: 6d3810f9b0ed04446b0fa5c974296aed, type: 2}
+        m_Texture: {fileID: 2800000, guid: 74585f9d67c6a5241a786488ac8ca577, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AlphaCutoff: 0.0001
     - _BlendMode0: 0
-    - _BlendMode1: 5
+    - _BlendMode1: 0
     - _BlendMode10: 0
     - _BlendMode11: 0
     - _BlendMode12: 0
@@ -119,9 +102,10 @@ Material:
     - _BlendMode7: 0
     - _BlendMode8: 0
     - _BlendMode9: 0
+    - _BumpScale: 1
     - _CameraFOV: 60
     - _ColorMask: 15
-    - _Cull: 0
+    - _Cull: 2
     - _CurveIntensity0: 0
     - _CurveIntensity1: 0
     - _CurveIntensity10: 0
@@ -145,7 +129,7 @@ Material:
     - _CurveIntensity27: 0
     - _CurveIntensity28: 0
     - _CurveIntensity29: 0
-    - _CurveIntensity3: 0.347
+    - _CurveIntensity3: 0
     - _CurveIntensity30: 0
     - _CurveIntensity31: 0
     - _CurveIntensity4: 0
@@ -209,7 +193,7 @@ Material:
     - _CurveRotation27: 0
     - _CurveRotation28: 0
     - _CurveRotation29: 0
-    - _CurveRotation3: 0.135
+    - _CurveRotation3: 0
     - _CurveRotation30: 0
     - _CurveRotation31: 0
     - _CurveRotation4: 0
@@ -241,7 +225,7 @@ Material:
     - _CurveSpeed27: 0
     - _CurveSpeed28: 0
     - _CurveSpeed29: 0
-    - _CurveSpeed3: 0.139
+    - _CurveSpeed3: 0
     - _CurveSpeed30: 0
     - _CurveSpeed31: 0
     - _CurveSpeed4: 0
@@ -346,10 +330,47 @@ Material:
     - _CurveZ7: 0
     - _CurveZ8: 0
     - _CurveZ9: 0
+    - _Cutoff: 0.5
     - _DestinationBlend: 10
-    - _FadeDistance: 2
-    - _FontTextureSize: 4096
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
+    - _FadeDistance: 100
     - _Fonts: 0
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _HorizontalAlignment0: 0
+    - _HorizontalAlignment1: 0
+    - _HorizontalAlignment10: 0
+    - _HorizontalAlignment11: 0
+    - _HorizontalAlignment12: 0
+    - _HorizontalAlignment13: 0
+    - _HorizontalAlignment14: 0
+    - _HorizontalAlignment15: 0
+    - _HorizontalAlignment16: 0
+    - _HorizontalAlignment17: 0
+    - _HorizontalAlignment18: 0
+    - _HorizontalAlignment19: 0
+    - _HorizontalAlignment2: 0
+    - _HorizontalAlignment20: 0
+    - _HorizontalAlignment21: 0
+    - _HorizontalAlignment22: 0
+    - _HorizontalAlignment23: 0
+    - _HorizontalAlignment24: 0
+    - _HorizontalAlignment25: 0
+    - _HorizontalAlignment26: 0
+    - _HorizontalAlignment27: 0
+    - _HorizontalAlignment28: 0
+    - _HorizontalAlignment29: 0
+    - _HorizontalAlignment3: 0
+    - _HorizontalAlignment30: 0
+    - _HorizontalAlignment31: 0
+    - _HorizontalAlignment4: 0
+    - _HorizontalAlignment5: 0
+    - _HorizontalAlignment6: 0
+    - _HorizontalAlignment7: 0
+    - _HorizontalAlignment8: 0
+    - _HorizontalAlignment9: 0
     - _InProgress0: 1
     - _InProgress1: 1
     - _InProgress10: 1
@@ -382,7 +403,9 @@ Material:
     - _InProgress7: 1
     - _InProgress8: 1
     - _InProgress9: 1
-    - _NoiseIntensity0: 1
+    - _Metallic: 0
+    - _Mode: 0
+    - _NoiseIntensity0: 0
     - _NoiseIntensity1: 0
     - _NoiseIntensity10: 0
     - _NoiseIntensity11: 0
@@ -394,7 +417,7 @@ Material:
     - _NoiseIntensity17: 0
     - _NoiseIntensity18: 0
     - _NoiseIntensity19: 0
-    - _NoiseIntensity2: 1
+    - _NoiseIntensity2: 0
     - _NoiseIntensity20: 0
     - _NoiseIntensity21: 0
     - _NoiseIntensity22: 0
@@ -405,16 +428,16 @@ Material:
     - _NoiseIntensity27: 0
     - _NoiseIntensity28: 0
     - _NoiseIntensity29: 0
-    - _NoiseIntensity3: 1
+    - _NoiseIntensity3: 0
     - _NoiseIntensity30: 0
     - _NoiseIntensity31: 0
     - _NoiseIntensity4: 0
-    - _NoiseIntensity5: 1
+    - _NoiseIntensity5: 0
     - _NoiseIntensity6: 0
     - _NoiseIntensity7: 0
     - _NoiseIntensity8: 0
     - _NoiseIntensity9: 0
-    - _NoiseMode0: 4
+    - _NoiseMode0: 0
     - _NoiseMode1: 0
     - _NoiseMode10: 0
     - _NoiseMode11: 0
@@ -426,7 +449,7 @@ Material:
     - _NoiseMode17: 0
     - _NoiseMode18: 0
     - _NoiseMode19: 0
-    - _NoiseMode2: 1
+    - _NoiseMode2: 0
     - _NoiseMode20: 0
     - _NoiseMode21: 0
     - _NoiseMode22: 0
@@ -437,7 +460,7 @@ Material:
     - _NoiseMode27: 0
     - _NoiseMode28: 0
     - _NoiseMode29: 0
-    - _NoiseMode3: 4
+    - _NoiseMode3: 0
     - _NoiseMode30: 0
     - _NoiseMode31: 0
     - _NoiseMode4: 0
@@ -469,7 +492,7 @@ Material:
     - _NoiseOctaves27: 1
     - _NoiseOctaves28: 1
     - _NoiseOctaves29: 1
-    - _NoiseOctaves3: 4
+    - _NoiseOctaves3: 1
     - _NoiseOctaves30: 1
     - _NoiseOctaves31: 1
     - _NoiseOctaves4: 1
@@ -478,7 +501,7 @@ Material:
     - _NoiseOctaves7: 1
     - _NoiseOctaves8: 1
     - _NoiseOctaves9: 1
-    - _NoiseScale0: 3
+    - _NoiseScale0: 1
     - _NoiseScale1: 1
     - _NoiseScale10: 1
     - _NoiseScale11: 1
@@ -490,7 +513,7 @@ Material:
     - _NoiseScale17: 1
     - _NoiseScale18: 1
     - _NoiseScale19: 1
-    - _NoiseScale2: 3
+    - _NoiseScale2: 1
     - _NoiseScale20: 1
     - _NoiseScale21: 1
     - _NoiseScale22: 1
@@ -501,16 +524,16 @@ Material:
     - _NoiseScale27: 1
     - _NoiseScale28: 1
     - _NoiseScale29: 1
-    - _NoiseScale3: 3
+    - _NoiseScale3: 1
     - _NoiseScale30: 1
     - _NoiseScale31: 1
     - _NoiseScale4: 1
-    - _NoiseScale5: 3
+    - _NoiseScale5: 1
     - _NoiseScale6: 1
     - _NoiseScale7: 1
     - _NoiseScale8: 1
     - _NoiseScale9: 1
-    - _NoiseSpeed0: 1
+    - _NoiseSpeed0: 0.1
     - _NoiseSpeed1: 0.1
     - _NoiseSpeed10: 0.1
     - _NoiseSpeed11: 0.1
@@ -542,6 +565,7 @@ Material:
     - _NoiseSpeed7: 0.1
     - _NoiseSpeed8: 0.1
     - _NoiseSpeed9: 0.1
+    - _OcclusionStrength: 1
     - _OutProgress0: 0
     - _OutProgress1: 0
     - _OutProgress10: 0
@@ -618,7 +642,7 @@ Material:
     - _OutlineRound17: 0
     - _OutlineRound18: 0
     - _OutlineRound19: 0
-    - _OutlineRound2: 1
+    - _OutlineRound2: 0
     - _OutlineRound20: 0
     - _OutlineRound21: 0
     - _OutlineRound22: 0
@@ -629,11 +653,11 @@ Material:
     - _OutlineRound27: 0
     - _OutlineRound28: 0
     - _OutlineRound29: 0
-    - _OutlineRound3: 1
+    - _OutlineRound3: 0
     - _OutlineRound30: 0
     - _OutlineRound31: 0
     - _OutlineRound4: 0
-    - _OutlineRound5: 1
+    - _OutlineRound5: 0
     - _OutlineRound6: 0
     - _OutlineRound7: 0
     - _OutlineRound8: 0
@@ -650,7 +674,7 @@ Material:
     - _OutlineWidth17: 0
     - _OutlineWidth18: 0
     - _OutlineWidth19: 0
-    - _OutlineWidth2: 0.5
+    - _OutlineWidth2: 0
     - _OutlineWidth20: 0
     - _OutlineWidth21: 0
     - _OutlineWidth22: 0
@@ -661,15 +685,16 @@ Material:
     - _OutlineWidth27: 0
     - _OutlineWidth28: 0
     - _OutlineWidth29: 0
-    - _OutlineWidth3: 0.4
+    - _OutlineWidth3: 0
     - _OutlineWidth30: 0
     - _OutlineWidth31: 0
     - _OutlineWidth4: 0
-    - _OutlineWidth5: 0.411
+    - _OutlineWidth5: 0
     - _OutlineWidth6: 0
     - _OutlineWidth7: 0
     - _OutlineWidth8: 0
     - _OutlineWidth9: 0
+    - _Parallax: 0.02
     - _PathShapeMode0: 0
     - _PathShapeMode1: 0
     - _PathShapeMode10: 0
@@ -697,7 +722,7 @@ Material:
     - _PathShapeMode30: 0
     - _PathShapeMode31: 0
     - _PathShapeMode4: 0
-    - _PathShapeMode5: 1
+    - _PathShapeMode5: 0
     - _PathShapeMode6: 0
     - _PathShapeMode7: 0
     - _PathShapeMode8: 0
@@ -734,19 +759,19 @@ Material:
     - _PathShapeOffset7: 0
     - _PathShapeOffset8: 0
     - _PathShapeOffset9: 0
-    - _PathShapeRotation0: 0
-    - _PathShapeRotation1: 0
+    - _PathShapeRotation0: 1
+    - _PathShapeRotation1: 1
     - _PathShapeRotation10: 1
     - _PathShapeRotation11: 1
     - _PathShapeRotation12: 1
     - _PathShapeRotation13: 1
     - _PathShapeRotation14: 1
-    - _PathShapeRotation15: 0
+    - _PathShapeRotation15: 1
     - _PathShapeRotation16: 1
     - _PathShapeRotation17: 1
     - _PathShapeRotation18: 1
     - _PathShapeRotation19: 1
-    - _PathShapeRotation2: 0
+    - _PathShapeRotation2: 1
     - _PathShapeRotation20: 1
     - _PathShapeRotation21: 1
     - _PathShapeRotation22: 1
@@ -757,7 +782,7 @@ Material:
     - _PathShapeRotation27: 1
     - _PathShapeRotation28: 1
     - _PathShapeRotation29: 1
-    - _PathShapeRotation3: 0
+    - _PathShapeRotation3: 1
     - _PathShapeRotation30: 1
     - _PathShapeRotation31: 1
     - _PathShapeRotation4: 1
@@ -793,7 +818,7 @@ Material:
     - _PathShapeSpeed30: 0
     - _PathShapeSpeed31: 0
     - _PathShapeSpeed4: 0
-    - _PathShapeSpeed5: -0.1
+    - _PathShapeSpeed5: 0
     - _PathShapeSpeed6: 0
     - _PathShapeSpeed7: 0
     - _PathShapeSpeed8: 0
@@ -825,12 +850,11 @@ Material:
     - _PathShapeStanding30: 0
     - _PathShapeStanding31: 0
     - _PathShapeStanding4: 0
-    - _PathShapeStanding5: -1
+    - _PathShapeStanding5: 0
     - _PathShapeStanding6: 0
     - _PathShapeStanding7: 0
     - _PathShapeStanding8: 0
     - _PathShapeStanding9: 0
-    - _PxRange: 98.7
     - _RepeaterCount0: 1
     - _RepeaterCount1: 1
     - _RepeaterCount10: 1
@@ -843,7 +867,7 @@ Material:
     - _RepeaterCount17: 1
     - _RepeaterCount18: 1
     - _RepeaterCount19: 1
-    - _RepeaterCount2: 5
+    - _RepeaterCount2: 1
     - _RepeaterCount20: 1
     - _RepeaterCount21: 1
     - _RepeaterCount22: 1
@@ -857,7 +881,7 @@ Material:
     - _RepeaterCount3: 1
     - _RepeaterCount30: 1
     - _RepeaterCount31: 1
-    - _RepeaterCount4: 2
+    - _RepeaterCount4: 1
     - _RepeaterCount5: 1
     - _RepeaterCount6: 1
     - _RepeaterCount7: 1
@@ -922,7 +946,7 @@ Material:
     - _RepeaterStyle30: 0
     - _RepeaterStyle31: 0
     - _RepeaterStyle4: 0
-    - _RepeaterStyle5: 1
+    - _RepeaterStyle5: 0
     - _RepeaterStyle6: 0
     - _RepeaterStyle7: 0
     - _RepeaterStyle8: 0
@@ -998,7 +1022,7 @@ Material:
     - _ScatterFade12: 1
     - _ScatterFade13: 1
     - _ScatterFade14: 1
-    - _ScatterFade15: 0
+    - _ScatterFade15: 1
     - _ScatterFade16: 1
     - _ScatterFade17: 1
     - _ScatterFade18: 1
@@ -1088,6 +1112,70 @@ Material:
     - _ScatterProgress8: 0
     - _ScatterProgress9: 0
     - _ShaderOptimizerEnabled: 0
+    - _ShadowIntensity0: 0
+    - _ShadowIntensity1: 0
+    - _ShadowIntensity10: 0
+    - _ShadowIntensity11: 0
+    - _ShadowIntensity12: 0
+    - _ShadowIntensity13: 0
+    - _ShadowIntensity14: 0
+    - _ShadowIntensity15: 0
+    - _ShadowIntensity16: 0
+    - _ShadowIntensity17: 0
+    - _ShadowIntensity18: 0
+    - _ShadowIntensity19: 0
+    - _ShadowIntensity2: 0
+    - _ShadowIntensity20: 0
+    - _ShadowIntensity21: 0
+    - _ShadowIntensity22: 0
+    - _ShadowIntensity23: 0
+    - _ShadowIntensity24: 0
+    - _ShadowIntensity25: 0
+    - _ShadowIntensity26: 0
+    - _ShadowIntensity27: 0
+    - _ShadowIntensity28: 0
+    - _ShadowIntensity29: 0
+    - _ShadowIntensity3: 0
+    - _ShadowIntensity30: 0
+    - _ShadowIntensity31: 0
+    - _ShadowIntensity4: 0
+    - _ShadowIntensity5: 0
+    - _ShadowIntensity6: 0
+    - _ShadowIntensity7: 0
+    - _ShadowIntensity8: 0
+    - _ShadowIntensity9: 0
+    - _ShadowSoftness0: 0.2
+    - _ShadowSoftness1: 0.2
+    - _ShadowSoftness10: 0.2
+    - _ShadowSoftness11: 0.2
+    - _ShadowSoftness12: 0.2
+    - _ShadowSoftness13: 0.2
+    - _ShadowSoftness14: 0.2
+    - _ShadowSoftness15: 0.2
+    - _ShadowSoftness16: 0.2
+    - _ShadowSoftness17: 0.2
+    - _ShadowSoftness18: 0.2
+    - _ShadowSoftness19: 0.2
+    - _ShadowSoftness2: 0.2
+    - _ShadowSoftness20: 0.2
+    - _ShadowSoftness21: 0.2
+    - _ShadowSoftness22: 0.2
+    - _ShadowSoftness23: 0.2
+    - _ShadowSoftness24: 0.2
+    - _ShadowSoftness25: 0.2
+    - _ShadowSoftness26: 0.2
+    - _ShadowSoftness27: 0.2
+    - _ShadowSoftness28: 0.2
+    - _ShadowSoftness29: 0.2
+    - _ShadowSoftness3: 0.2
+    - _ShadowSoftness30: 0.2
+    - _ShadowSoftness31: 0.2
+    - _ShadowSoftness4: 0.2
+    - _ShadowSoftness5: 0.2
+    - _ShadowSoftness6: 0.2
+    - _ShadowSoftness7: 0.2
+    - _ShadowSoftness8: 0.2
+    - _ShadowSoftness9: 0.2
     - _ShakeFrequency0: 20
     - _ShakeFrequency1: 20
     - _ShakeFrequency10: 20
@@ -1153,7 +1241,7 @@ Material:
     - _ShakeGroupBy8: 0
     - _ShakeGroupBy9: 0
     - _ShakeIntensity0: 0
-    - _ShakeIntensity1: 0.193
+    - _ShakeIntensity1: 0
     - _ShakeIntensity10: 0
     - _ShakeIntensity11: 0
     - _ShakeIntensity12: 0
@@ -1210,12 +1298,13 @@ Material:
     - _Skew3: 0
     - _Skew30: 0
     - _Skew31: 0
-    - _Skew4: 20
+    - _Skew4: 0
     - _Skew5: 0
     - _Skew6: 0
     - _Skew7: 0
     - _Skew8: 0
     - _Skew9: 0
+    - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
     - _Spacing0: 0
     - _Spacing1: 0
@@ -1281,6 +1370,8 @@ Material:
     - _SpacingAnchor7: 0
     - _SpacingAnchor8: 0
     - _SpacingAnchor9: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
     - _TextInput0: 0
     - _TextInput1: 0
     - _TextInput10: 0
@@ -1375,7 +1466,7 @@ Material:
     - _TypewriterCenterSmooth27: 1
     - _TypewriterCenterSmooth28: 1
     - _TypewriterCenterSmooth29: 1
-    - _TypewriterCenterSmooth3: 0
+    - _TypewriterCenterSmooth3: 1
     - _TypewriterCenterSmooth30: 1
     - _TypewriterCenterSmooth31: 1
     - _TypewriterCenterSmooth4: 1
@@ -1544,8 +1635,41 @@ Material:
     - _TypewriterSmoothness7: 4
     - _TypewriterSmoothness8: 4
     - _TypewriterSmoothness9: 4
+    - _TypewriterTransformOrigin0: 0
+    - _TypewriterTransformOrigin1: 0
+    - _TypewriterTransformOrigin10: 0
+    - _TypewriterTransformOrigin11: 0
+    - _TypewriterTransformOrigin12: 0
+    - _TypewriterTransformOrigin13: 0
+    - _TypewriterTransformOrigin14: 0
+    - _TypewriterTransformOrigin15: 0
+    - _TypewriterTransformOrigin16: 0
+    - _TypewriterTransformOrigin17: 0
+    - _TypewriterTransformOrigin18: 0
+    - _TypewriterTransformOrigin19: 0
+    - _TypewriterTransformOrigin2: 0
+    - _TypewriterTransformOrigin20: 0
+    - _TypewriterTransformOrigin21: 0
+    - _TypewriterTransformOrigin22: 0
+    - _TypewriterTransformOrigin23: 0
+    - _TypewriterTransformOrigin24: 0
+    - _TypewriterTransformOrigin25: 0
+    - _TypewriterTransformOrigin26: 0
+    - _TypewriterTransformOrigin27: 0
+    - _TypewriterTransformOrigin28: 0
+    - _TypewriterTransformOrigin29: 0
+    - _TypewriterTransformOrigin3: 0
+    - _TypewriterTransformOrigin30: 0
+    - _TypewriterTransformOrigin31: 0
+    - _TypewriterTransformOrigin4: 0
+    - _TypewriterTransformOrigin5: 0
+    - _TypewriterTransformOrigin6: 0
+    - _TypewriterTransformOrigin7: 0
+    - _TypewriterTransformOrigin8: 0
+    - _TypewriterTransformOrigin9: 0
+    - _UVSec: 0
     - _Use0: 1
-    - _Use1: 1
+    - _Use1: 0
     - _Use10: 0
     - _Use11: 0
     - _Use12: 0
@@ -1556,7 +1680,7 @@ Material:
     - _Use17: 0
     - _Use18: 0
     - _Use19: 0
-    - _Use2: 1
+    - _Use2: 0
     - _Use20: 0
     - _Use21: 0
     - _Use22: 0
@@ -1567,11 +1691,11 @@ Material:
     - _Use27: 0
     - _Use28: 0
     - _Use29: 0
-    - _Use3: 1
+    - _Use3: 0
     - _Use30: 0
     - _Use31: 0
-    - _Use4: 1
-    - _Use5: 1
+    - _Use4: 0
+    - _Use5: 0
     - _Use6: 0
     - _Use7: 0
     - _Use8: 0
@@ -1831,7 +1955,7 @@ Material:
     - m_end_fractal_noise30: 0
     - m_end_fractal_noise31: 0
     - m_end_fractal_noise4: 0
-    - m_end_fractal_noise5: 1
+    - m_end_fractal_noise5: 0
     - m_end_fractal_noise6: 0
     - m_end_fractal_noise7: 0
     - m_end_fractal_noise8: 0
@@ -2100,6 +2224,38 @@ Material:
     - m_end_scatter7: 0
     - m_end_scatter8: 0
     - m_end_scatter9: 0
+    - m_end_shadow0: 0
+    - m_end_shadow1: 0
+    - m_end_shadow10: 0
+    - m_end_shadow11: 0
+    - m_end_shadow12: 0
+    - m_end_shadow13: 0
+    - m_end_shadow14: 0
+    - m_end_shadow15: 0
+    - m_end_shadow16: 0
+    - m_end_shadow17: 0
+    - m_end_shadow18: 0
+    - m_end_shadow19: 0
+    - m_end_shadow2: 0
+    - m_end_shadow20: 0
+    - m_end_shadow21: 0
+    - m_end_shadow22: 0
+    - m_end_shadow23: 0
+    - m_end_shadow24: 0
+    - m_end_shadow25: 0
+    - m_end_shadow26: 0
+    - m_end_shadow27: 0
+    - m_end_shadow28: 0
+    - m_end_shadow29: 0
+    - m_end_shadow3: 0
+    - m_end_shadow30: 0
+    - m_end_shadow31: 0
+    - m_end_shadow4: 0
+    - m_end_shadow5: 0
+    - m_end_shadow6: 0
+    - m_end_shadow7: 0
+    - m_end_shadow8: 0
+    - m_end_shadow9: 0
     - m_end_shake0: 0
     - m_end_shake1: 0
     - m_end_shake10: 0
@@ -2349,11 +2505,11 @@ Material:
     - m_start_effect27: 0
     - m_start_effect28: 0
     - m_start_effect29: 0
-    - m_start_effect3: 1
+    - m_start_effect3: 0
     - m_start_effect30: 0
     - m_start_effect31: 0
     - m_start_effect4: 0
-    - m_start_effect5: 1
+    - m_start_effect5: 0
     - m_start_effect6: 0
     - m_start_effect7: 0
     - m_start_effect8: 0
@@ -2416,9 +2572,9 @@ Material:
     - m_start_in3: 0
     - m_start_in30: 0
     - m_start_in31: 0
-    - m_start_in4: 1
+    - m_start_in4: 0
     - m_start_in5: 0
-    - m_start_in6: 1
+    - m_start_in6: 0
     - m_start_in7: 0
     - m_start_in8: 0
     - m_start_in9: 0
@@ -2446,7 +2602,7 @@ Material:
     - m_start_out27: 0
     - m_start_out28: 0
     - m_start_out29: 0
-    - m_start_out3: 1
+    - m_start_out3: 0
     - m_start_out30: 0
     - m_start_out31: 0
     - m_start_out4: 0
@@ -2564,7 +2720,7 @@ Material:
     - m_start_repeater_absolute17: 0
     - m_start_repeater_absolute18: 0
     - m_start_repeater_absolute19: 0
-    - m_start_repeater_absolute2: 1
+    - m_start_repeater_absolute2: 0
     - m_start_repeater_absolute20: 0
     - m_start_repeater_absolute21: 0
     - m_start_repeater_absolute22: 0
@@ -2596,7 +2752,7 @@ Material:
     - m_start_repeater_incremental17: 0
     - m_start_repeater_incremental18: 0
     - m_start_repeater_incremental19: 0
-    - m_start_repeater_incremental2: 1
+    - m_start_repeater_incremental2: 0
     - m_start_repeater_incremental20: 0
     - m_start_repeater_incremental21: 0
     - m_start_repeater_incremental22: 0
@@ -2649,11 +2805,43 @@ Material:
     - m_start_scatter30: 0
     - m_start_scatter31: 0
     - m_start_scatter4: 0
-    - m_start_scatter5: 1
+    - m_start_scatter5: 0
     - m_start_scatter6: 0
     - m_start_scatter7: 0
     - m_start_scatter8: 0
     - m_start_scatter9: 0
+    - m_start_shadow0: 0
+    - m_start_shadow1: 0
+    - m_start_shadow10: 0
+    - m_start_shadow11: 0
+    - m_start_shadow12: 0
+    - m_start_shadow13: 0
+    - m_start_shadow14: 0
+    - m_start_shadow15: 0
+    - m_start_shadow16: 0
+    - m_start_shadow17: 0
+    - m_start_shadow18: 0
+    - m_start_shadow19: 0
+    - m_start_shadow2: 0
+    - m_start_shadow20: 0
+    - m_start_shadow21: 0
+    - m_start_shadow22: 0
+    - m_start_shadow23: 0
+    - m_start_shadow24: 0
+    - m_start_shadow25: 0
+    - m_start_shadow26: 0
+    - m_start_shadow27: 0
+    - m_start_shadow28: 0
+    - m_start_shadow29: 0
+    - m_start_shadow3: 0
+    - m_start_shadow30: 0
+    - m_start_shadow31: 0
+    - m_start_shadow4: 0
+    - m_start_shadow5: 0
+    - m_start_shadow6: 0
+    - m_start_shadow7: 0
+    - m_start_shadow8: 0
+    - m_start_shadow9: 0
     - m_start_shake0: 0
     - m_start_shake1: 0
     - m_start_shake10: 0
@@ -2698,7 +2886,7 @@ Material:
     - m_start_skew17: 0
     - m_start_skew18: 0
     - m_start_skew19: 0
-    - m_start_skew2: 1
+    - m_start_skew2: 0
     - m_start_skew20: 0
     - m_start_skew21: 0
     - m_start_skew22: 0
@@ -2709,11 +2897,11 @@ Material:
     - m_start_skew27: 0
     - m_start_skew28: 0
     - m_start_skew29: 0
-    - m_start_skew3: 1
+    - m_start_skew3: 0
     - m_start_skew30: 0
     - m_start_skew31: 0
     - m_start_skew4: 0
-    - m_start_skew5: 1
+    - m_start_skew5: 0
     - m_start_skew6: 0
     - m_start_skew7: 0
     - m_start_skew8: 0
@@ -2745,13 +2933,13 @@ Material:
     - m_start_spacing30: 0
     - m_start_spacing31: 0
     - m_start_spacing4: 0
-    - m_start_spacing5: 1
+    - m_start_spacing5: 0
     - m_start_spacing6: 0
     - m_start_spacing7: 0
     - m_start_spacing8: 0
     - m_start_spacing9: 0
     - m_start_stencil_settings: 0
-    - m_start_text_pass0: 0
+    - m_start_text_pass0: 1
     - m_start_text_pass1: 0
     - m_start_text_pass10: 0
     - m_start_text_pass11: 0
@@ -2778,7 +2966,7 @@ Material:
     - m_start_text_pass30: 0
     - m_start_text_pass31: 0
     - m_start_text_pass4: 0
-    - m_start_text_pass5: 1
+    - m_start_text_pass5: 0
     - m_start_text_pass6: 0
     - m_start_text_pass7: 0
     - m_start_text_pass8: 0
@@ -2820,6 +3008,7 @@ Material:
     m_Colors:
     - _CameraPosition: {r: 0, g: 0, b: -50, a: 0}
     - _CameraRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _CurveDataX0_0: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataX0_1: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataX10_0: {r: 0, g: 0, b: 0, a: 0}
@@ -2934,8 +3123,8 @@ Material:
     - _CurveDataY30_1: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataY31_0: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataY31_1: {r: 0, g: 0, b: 0, a: 0}
-    - _CurveDataY3_0: {r: 0.49695987, g: 0.0019772542, b: -0.4824843, a: 0.0005791501}
-    - _CurveDataY3_1: {r: -0.05853519, g: 0.00033946708, b: -0.014203095, a: 0.00014472008}
+    - _CurveDataY3_0: {r: 0, g: 0, b: 0, a: 0}
+    - _CurveDataY3_1: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataY4_0: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataY4_1: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataY5_0: {r: 0, g: 0, b: 0, a: 0}
@@ -3012,6 +3201,7 @@ Material:
     - _CurveDataZ8_1: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataZ9_0: {r: 0, g: 0, b: 0, a: 0}
     - _CurveDataZ9_1: {r: 0, g: 0, b: 0, a: 0}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _InPosition0: {r: 0, g: 0, b: 0, a: 0}
     - _InPosition1: {r: 0, g: 0, b: 0, a: 0}
     - _InPosition10: {r: 0, g: 0, b: 0, a: 0}
@@ -3108,8 +3298,8 @@ Material:
     - _InScale7: {r: 1, g: 1, b: 1, a: 0}
     - _InScale8: {r: 1, g: 1, b: 1, a: 0}
     - _InScale9: {r: 1, g: 1, b: 1, a: 0}
-    - _LayerTotals0: {r: 1, g: 1, b: 2.3520508, a: 0.28857422}
-    - _LayerTotals1: {r: 1, g: 1, b: 3.40625, a: 0.28857422}
+    - _LayerTotals0: {r: 2, g: 3, b: 4.70166, a: -0.29492188}
+    - _LayerTotals1: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals10: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals11: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals12: {r: 0, g: 0, b: 0, a: 0}
@@ -3120,7 +3310,7 @@ Material:
     - _LayerTotals17: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals18: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals19: {r: 0, g: 0, b: 0, a: 0}
-    - _LayerTotals2: {r: 1, g: 1, b: 17, a: 0.436}
+    - _LayerTotals2: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals20: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals21: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals22: {r: 0, g: 0, b: 0, a: 0}
@@ -3131,16 +3321,17 @@ Material:
     - _LayerTotals27: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals28: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals29: {r: 0, g: 0, b: 0, a: 0}
-    - _LayerTotals3: {r: 1, g: 6, b: 19.44043, a: 0.28857422}
+    - _LayerTotals3: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals30: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals31: {r: 0, g: 0, b: 0, a: 0}
-    - _LayerTotals4: {r: 5, g: 15, b: 17.773438, a: 0.28857422}
-    - _LayerTotals5: {r: 1, g: 2, b: 10.875488, a: 0.28857422}
+    - _LayerTotals4: {r: 0, g: 0, b: 0, a: 0}
+    - _LayerTotals5: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals6: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals7: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals8: {r: 0, g: 0, b: 0, a: 0}
     - _LayerTotals9: {r: 0, g: 0, b: 0, a: 0}
-    - _NoiseColor0: {r: 0, g: 1, b: 0.45081186, a: 1}
+    - _MTSDFParams: {r: 0.25, g: -0.075, b: 0.21936035, a: 0.054840088}
+    - _NoiseColor0: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor1: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor10: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor11: {r: 1, g: 1, b: 1, a: 1}
@@ -3152,7 +3343,7 @@ Material:
     - _NoiseColor17: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor18: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor19: {r: 1, g: 1, b: 1, a: 1}
-    - _NoiseColor2: {r: 0, g: 0, b: 0, a: 1}
+    - _NoiseColor2: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor20: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor21: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor22: {r: 1, g: 1, b: 1, a: 1}
@@ -3163,11 +3354,11 @@ Material:
     - _NoiseColor27: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor28: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor29: {r: 1, g: 1, b: 1, a: 1}
-    - _NoiseColor3: {r: 0, g: 1, b: 0.95434403, a: 1}
+    - _NoiseColor3: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor30: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor31: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor4: {r: 1, g: 1, b: 1, a: 1}
-    - _NoiseColor5: {r: 0, g: 0.2024517, b: 1, a: 1}
+    - _NoiseColor5: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor6: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor7: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseColor8: {r: 1, g: 1, b: 1, a: 1}
@@ -3280,7 +3471,7 @@ Material:
     - _OutlineColor17: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor18: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor19: {r: 0, g: 0, b: 0, a: 1}
-    - _OutlineColor2: {r: 1, g: 0.9039522, b: 0, a: 1}
+    - _OutlineColor2: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor20: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor21: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor22: {r: 0, g: 0, b: 0, a: 1}
@@ -3291,11 +3482,11 @@ Material:
     - _OutlineColor27: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor28: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor29: {r: 0, g: 0, b: 0, a: 1}
-    - _OutlineColor3: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor3: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor30: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor31: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor4: {r: 0, g: 0, b: 0, a: 1}
-    - _OutlineColor5: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor5: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor6: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor7: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor8: {r: 0, g: 0, b: 0, a: 1}
@@ -3327,7 +3518,7 @@ Material:
     - _PathShapeSize30: {r: 5, g: 5, b: 0, a: 0}
     - _PathShapeSize31: {r: 5, g: 5, b: 0, a: 0}
     - _PathShapeSize4: {r: 5, g: 5, b: 0, a: 0}
-    - _PathShapeSize5: {r: 4, g: 4, b: 0, a: 0}
+    - _PathShapeSize5: {r: 5, g: 5, b: 0, a: 0}
     - _PathShapeSize6: {r: 5, g: 5, b: 0, a: 0}
     - _PathShapeSize7: {r: 5, g: 5, b: 0, a: 0}
     - _PathShapeSize8: {r: 5, g: 5, b: 0, a: 0}
@@ -3364,19 +3555,19 @@ Material:
     - _Pivot7: {r: 0, g: 0, b: 0, a: 0}
     - _Pivot8: {r: 0, g: 0, b: 0, a: 0}
     - _Pivot9: {r: 0, g: 0, b: 0, a: 0}
-    - _Position0: {r: -38.75, g: 0, b: 0, a: 0}
-    - _Position1: {r: -28.7, g: 21.29, b: 0, a: 0}
+    - _Position0: {r: 0, g: 0, b: 0, a: 0}
+    - _Position1: {r: 0, g: 0, b: 0, a: 0}
     - _Position10: {r: 0, g: 0, b: 0, a: 0}
     - _Position11: {r: 0, g: 0, b: 0, a: 0}
     - _Position12: {r: 0, g: 0, b: 0, a: 0}
     - _Position13: {r: 0, g: 0, b: 0, a: 0}
     - _Position14: {r: 0, g: 0, b: 0, a: 0}
-    - _Position15: {r: 0, g: 0, b: 50, a: 0}
+    - _Position15: {r: 0, g: 0, b: 0, a: 0}
     - _Position16: {r: 0, g: 0, b: 0, a: 0}
     - _Position17: {r: 0, g: 0, b: 0, a: 0}
     - _Position18: {r: 0, g: 0, b: 0, a: 0}
     - _Position19: {r: 0, g: 0, b: 0, a: 0}
-    - _Position2: {r: 0, g: -12.43, b: 0, a: 0}
+    - _Position2: {r: 0, g: 0, b: 0, a: 0}
     - _Position20: {r: 0, g: 0, b: 0, a: 0}
     - _Position21: {r: 0, g: 0, b: 0, a: 0}
     - _Position22: {r: 0, g: 0, b: 0, a: 0}
@@ -3387,11 +3578,11 @@ Material:
     - _Position27: {r: 0, g: 0, b: 0, a: 0}
     - _Position28: {r: 0, g: 0, b: 0, a: 0}
     - _Position29: {r: 0, g: 0, b: 0, a: 0}
-    - _Position3: {r: 0, g: -56.59, b: 70, a: 0}
+    - _Position3: {r: 0, g: 0, b: 0, a: 0}
     - _Position30: {r: 0, g: 0, b: 0, a: 0}
     - _Position31: {r: 0, g: 0, b: 0, a: 0}
-    - _Position4: {r: 0, g: 11.67, b: -2, a: 0}
-    - _Position5: {r: 100, g: 52.89, b: 96.37, a: 0}
+    - _Position4: {r: 0, g: 0, b: 0, a: 0}
+    - _Position5: {r: 0, g: 0, b: 0, a: 0}
     - _Position6: {r: 0, g: 0, b: 0, a: 0}
     - _Position7: {r: 0, g: 0, b: 0, a: 0}
     - _Position8: {r: 0, g: 0, b: 0, a: 0}
@@ -3422,7 +3613,7 @@ Material:
     - _RepeaterAbsolutePosition3: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterAbsolutePosition30: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterAbsolutePosition31: {r: 0, g: 0, b: 0, a: 0}
-    - _RepeaterAbsolutePosition4: {r: 0.5, g: -0.5, b: 0.1, a: 0}
+    - _RepeaterAbsolutePosition4: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterAbsolutePosition5: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterAbsolutePosition6: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterAbsolutePosition7: {r: 0, g: 0, b: 0, a: 0}
@@ -3492,19 +3683,19 @@ Material:
     - _RepeaterAbsoluteScale7: {r: 1, g: 1, b: 1, a: 0}
     - _RepeaterAbsoluteScale8: {r: 1, g: 1, b: 1, a: 0}
     - _RepeaterAbsoluteScale9: {r: 1, g: 1, b: 1, a: 0}
-    - _RepeaterColor0: {r: 0, g: 0, b: 0, a: 0}
-    - _RepeaterColor1: {r: 0, g: 0, b: 0, a: 0}
+    - _RepeaterColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _RepeaterColor1: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor10: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor11: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor12: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor13: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor14: {r: 1, g: 1, b: 1, a: 1}
-    - _RepeaterColor15: {r: 0, g: 0, b: 0, a: 0}
+    - _RepeaterColor15: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor16: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor17: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor18: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor19: {r: 1, g: 1, b: 1, a: 1}
-    - _RepeaterColor2: {r: 0, g: 0, b: 0, a: 0.23529412}
+    - _RepeaterColor2: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor20: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor21: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor22: {r: 1, g: 1, b: 1, a: 1}
@@ -3515,10 +3706,10 @@ Material:
     - _RepeaterColor27: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor28: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor29: {r: 1, g: 1, b: 1, a: 1}
-    - _RepeaterColor3: {r: 0, g: 0, b: 0, a: 1}
+    - _RepeaterColor3: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor30: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor31: {r: 1, g: 1, b: 1, a: 1}
-    - _RepeaterColor4: {r: 0, g: 0, b: 0, a: 1}
+    - _RepeaterColor4: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor5: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor6: {r: 1, g: 1, b: 1, a: 1}
     - _RepeaterColor7: {r: 1, g: 1, b: 1, a: 1}
@@ -3536,7 +3727,7 @@ Material:
     - _RepeaterIncrementalPosition17: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterIncrementalPosition18: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterIncrementalPosition19: {r: 0, g: 0, b: 0, a: 0}
-    - _RepeaterIncrementalPosition2: {r: 0, g: 0, b: 1.5, a: 0}
+    - _RepeaterIncrementalPosition2: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterIncrementalPosition20: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterIncrementalPosition21: {r: 0, g: 0, b: 0, a: 0}
     - _RepeaterIncrementalPosition22: {r: 0, g: 0, b: 0, a: 0}
@@ -3667,8 +3858,8 @@ Material:
     - _RootScale2: {r: 1, g: 1, b: 1, a: 0}
     - _RootScale3: {r: 1, g: 1, b: 1, a: 0}
     - _RootScale4: {r: 1, g: 1, b: 1, a: 0}
-    - _Rotation0: {r: 20, g: -45, b: 0, a: 0}
-    - _Rotation1: {r: 33.71, g: -36.13, b: 26.12, a: 0}
+    - _Rotation0: {r: 0, g: 0, b: 0, a: 0}
+    - _Rotation1: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation10: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation11: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation12: {r: 0, g: 0, b: 0, a: 0}
@@ -3694,12 +3885,12 @@ Material:
     - _Rotation30: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation31: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation4: {r: 0, g: 0, b: 0, a: 0}
-    - _Rotation5: {r: 35, g: 55, b: 0, a: 0}
+    - _Rotation5: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation6: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation7: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation8: {r: 0, g: 0, b: 0, a: 0}
     - _Rotation9: {r: 0, g: 0, b: 0, a: 0}
-    - _Scale0: {r: 0.8, g: 0.8, b: 1, a: 0}
+    - _Scale0: {r: 1, g: 1, b: 1, a: 0}
     - _Scale1: {r: 1, g: 1, b: 1, a: 0}
     - _Scale10: {r: 1, g: 1, b: 1, a: 0}
     - _Scale11: {r: 1, g: 1, b: 1, a: 0}
@@ -3711,7 +3902,7 @@ Material:
     - _Scale17: {r: 1, g: 1, b: 1, a: 0}
     - _Scale18: {r: 1, g: 1, b: 1, a: 0}
     - _Scale19: {r: 1, g: 1, b: 1, a: 0}
-    - _Scale2: {r: 0.5, g: 0.5, b: 1, a: 0}
+    - _Scale2: {r: 1, g: 1, b: 1, a: 0}
     - _Scale20: {r: 1, g: 1, b: 1, a: 0}
     - _Scale21: {r: 1, g: 1, b: 1, a: 0}
     - _Scale22: {r: 1, g: 1, b: 1, a: 0}
@@ -3725,7 +3916,7 @@ Material:
     - _Scale3: {r: 1, g: 1, b: 1, a: 0}
     - _Scale30: {r: 1, g: 1, b: 1, a: 0}
     - _Scale31: {r: 1, g: 1, b: 1, a: 0}
-    - _Scale4: {r: 0.3, g: 0.3, b: 1, a: 0}
+    - _Scale4: {r: 1, g: 1, b: 1, a: 0}
     - _Scale5: {r: 1, g: 1, b: 1, a: 0}
     - _Scale6: {r: 1, g: 1, b: 1, a: 0}
     - _Scale7: {r: 1, g: 1, b: 1, a: 0}
@@ -3754,7 +3945,7 @@ Material:
     - _ScatterDistance27: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance28: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance29: {r: 3, g: 3, b: 0, a: 0}
-    - _ScatterDistance3: {r: 3, g: 3, b: 3, a: 0}
+    - _ScatterDistance3: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance30: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance31: {r: 3, g: 3, b: 0, a: 0}
     - _ScatterDistance4: {r: 3, g: 3, b: 0, a: 0}
@@ -3827,6 +4018,70 @@ Material:
     - _ScatterScale7: {r: 1, g: 1, b: 1, a: 0}
     - _ScatterScale8: {r: 1, g: 1, b: 1, a: 0}
     - _ScatterScale9: {r: 1, g: 1, b: 1, a: 0}
+    - _ShadowColor0: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor1: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor10: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor11: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor12: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor13: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor14: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor15: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor16: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor17: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor18: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor19: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor2: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor20: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor21: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor22: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor23: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor24: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor25: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor26: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor27: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor28: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor29: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor3: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor30: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor31: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor4: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor5: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor6: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor7: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor8: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor9: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowOffset0: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset1: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset10: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset11: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset12: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset13: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset14: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset15: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset16: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset17: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset18: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset19: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset2: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset20: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset21: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset22: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset23: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset24: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset25: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset26: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset27: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset28: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset29: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset3: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset30: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset31: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset4: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset5: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset6: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset7: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset8: {r: 0.05, g: -0.05, b: 0, a: 0}
+    - _ShadowOffset9: {r: 0.05, g: -0.05, b: 0, a: 0}
     - _TextColor0: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor1: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor10: {r: 1, g: 1, b: 1, a: 1}
@@ -3839,7 +4094,7 @@ Material:
     - _TextColor17: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor18: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor19: {r: 1, g: 1, b: 1, a: 1}
-    - _TextColor2: {r: 0.601861, g: 0, b: 2, a: 1}
+    - _TextColor2: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor20: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor21: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor22: {r: 1, g: 1, b: 1, a: 1}
@@ -3850,11 +4105,11 @@ Material:
     - _TextColor27: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor28: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor29: {r: 1, g: 1, b: 1, a: 1}
-    - _TextColor3: {r: 0, g: 0, b: 0, a: 1}
+    - _TextColor3: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor30: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor31: {r: 1, g: 1, b: 1, a: 1}
-    - _TextColor4: {r: 0, g: 0.44793797, b: 1, a: 1}
-    - _TextColor5: {r: 0.2924528, g: 0.2924528, b: 0.2924528, a: 1}
+    - _TextColor4: {r: 1, g: 1, b: 1, a: 1}
+    - _TextColor5: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor6: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor7: {r: 1, g: 1, b: 1, a: 1}
     - _TextColor8: {r: 1, g: 1, b: 1, a: 1}

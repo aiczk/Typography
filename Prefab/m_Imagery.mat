@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: GekikaraStore_Imagery
+  m_Name: m_Imagery
   m_Shader: {fileID: 4800000, guid: ccfc1c4c6d85bad4897148d1756e4a0b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -16,22 +16,39 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 4000
-  stringTagMap:
-    OriginalShader: GekikaraStore/dev/Imagery
-    OriginalShaderGUID: ccfc1c4c6d85bad4897148d1756e4a0b
-    RenderType: Transparent
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _ImageTexture0:
-        m_Texture: {fileID: 2800000, guid: a22324fb9d022624aa7ad70c11c85c0d, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ImageTexture1:
-        m_Texture: {fileID: 2800000, guid: 4f9a9d13df8d0c942a535b5dcae1cb29, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ImageTexture10:
@@ -154,16 +171,39 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - GeometryShader_Enabled: 1
     - _AlphaCutoff: 0.0001
+    - _BumpScale: 1
     - _CameraFOV: 60
-    - _Cull: 0
+    - _Cull: 2
+    - _Cutoff: 0.5
     - _DestinationBlend: 10
-    - _FadeDistance: 2
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
+    - _FadeDistance: 200
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
     - _ImageChromaFeathering0: 0
-    - _ImageChromaFeathering1: 0.05
+    - _ImageChromaFeathering1: 0
     - _ImageChromaFeathering10: 0
     - _ImageChromaFeathering11: 0
     - _ImageChromaFeathering12: 0
@@ -195,7 +235,7 @@ Material:
     - _ImageChromaFeathering8: 0
     - _ImageChromaFeathering9: 0
     - _ImageChromaThreshold0: 0
-    - _ImageChromaThreshold1: 0.005
+    - _ImageChromaThreshold1: 0
     - _ImageChromaThreshold10: 0
     - _ImageChromaThreshold11: 0
     - _ImageChromaThreshold12: 0
@@ -227,7 +267,7 @@ Material:
     - _ImageChromaThreshold8: 0
     - _ImageChromaThreshold9: 0
     - _ImageFlipbookCols0: 1
-    - _ImageFlipbookCols1: 8
+    - _ImageFlipbookCols1: 1
     - _ImageFlipbookCols10: 1
     - _ImageFlipbookCols11: 1
     - _ImageFlipbookCols12: 1
@@ -259,7 +299,7 @@ Material:
     - _ImageFlipbookCols8: 1
     - _ImageFlipbookCols9: 1
     - _ImageFlipbookRows0: 1
-    - _ImageFlipbookRows1: 8
+    - _ImageFlipbookRows1: 1
     - _ImageFlipbookRows10: 1
     - _ImageFlipbookRows11: 1
     - _ImageFlipbookRows12: 1
@@ -291,7 +331,7 @@ Material:
     - _ImageFlipbookRows8: 1
     - _ImageFlipbookRows9: 1
     - _ImageFlipbookSpeed0: 0
-    - _ImageFlipbookSpeed1: 60
+    - _ImageFlipbookSpeed1: 0
     - _ImageFlipbookSpeed10: 0
     - _ImageFlipbookSpeed11: 0
     - _ImageFlipbookSpeed12: 0
@@ -547,37 +587,37 @@ Material:
     - _ImageShatterSeed8: 0
     - _ImageShatterSeed9: 0
     - _ImageShatterShardCount0: 32
-    - _ImageShatterShardCount1: 64
-    - _ImageShatterShardCount10: 64
-    - _ImageShatterShardCount11: 64
-    - _ImageShatterShardCount12: 64
-    - _ImageShatterShardCount13: 64
-    - _ImageShatterShardCount14: 64
-    - _ImageShatterShardCount15: 64
-    - _ImageShatterShardCount16: 64
-    - _ImageShatterShardCount17: 64
-    - _ImageShatterShardCount18: 64
-    - _ImageShatterShardCount19: 64
-    - _ImageShatterShardCount2: 64
-    - _ImageShatterShardCount20: 64
-    - _ImageShatterShardCount21: 64
-    - _ImageShatterShardCount22: 64
-    - _ImageShatterShardCount23: 64
-    - _ImageShatterShardCount24: 64
-    - _ImageShatterShardCount25: 64
-    - _ImageShatterShardCount26: 64
-    - _ImageShatterShardCount27: 64
-    - _ImageShatterShardCount28: 64
-    - _ImageShatterShardCount29: 64
-    - _ImageShatterShardCount3: 64
-    - _ImageShatterShardCount30: 64
-    - _ImageShatterShardCount31: 64
-    - _ImageShatterShardCount4: 64
-    - _ImageShatterShardCount5: 64
-    - _ImageShatterShardCount6: 64
-    - _ImageShatterShardCount7: 64
-    - _ImageShatterShardCount8: 64
-    - _ImageShatterShardCount9: 64
+    - _ImageShatterShardCount1: 32
+    - _ImageShatterShardCount10: 32
+    - _ImageShatterShardCount11: 32
+    - _ImageShatterShardCount12: 32
+    - _ImageShatterShardCount13: 32
+    - _ImageShatterShardCount14: 32
+    - _ImageShatterShardCount15: 32
+    - _ImageShatterShardCount16: 32
+    - _ImageShatterShardCount17: 32
+    - _ImageShatterShardCount18: 32
+    - _ImageShatterShardCount19: 32
+    - _ImageShatterShardCount2: 32
+    - _ImageShatterShardCount20: 32
+    - _ImageShatterShardCount21: 32
+    - _ImageShatterShardCount22: 32
+    - _ImageShatterShardCount23: 32
+    - _ImageShatterShardCount24: 32
+    - _ImageShatterShardCount25: 32
+    - _ImageShatterShardCount26: 32
+    - _ImageShatterShardCount27: 32
+    - _ImageShatterShardCount28: 32
+    - _ImageShatterShardCount29: 32
+    - _ImageShatterShardCount3: 32
+    - _ImageShatterShardCount30: 32
+    - _ImageShatterShardCount31: 32
+    - _ImageShatterShardCount4: 32
+    - _ImageShatterShardCount5: 32
+    - _ImageShatterShardCount6: 32
+    - _ImageShatterShardCount7: 32
+    - _ImageShatterShardCount8: 32
+    - _ImageShatterShardCount9: 32
     - _ImageShatterStagger0: 0
     - _ImageShatterStagger1: 0
     - _ImageShatterStagger10: 0
@@ -610,15 +650,15 @@ Material:
     - _ImageShatterStagger7: 0
     - _ImageShatterStagger8: 0
     - _ImageShatterStagger9: 0
-    - _ImageStencilComp: 6
+    - _ImageStencilComp: 8
     - _ImageStencilFail: 0
     - _ImageStencilPass: 0
     - _ImageStencilReadMask: 255
-    - _ImageStencilRef: 1
+    - _ImageStencilRef: 0
     - _ImageStencilWriteMask: 255
     - _ImageStencilZFail: 0
-    - _ImageUse0: 1
-    - _ImageUse1: 1
+    - _ImageUse0: 0
+    - _ImageUse1: 0
     - _ImageUse10: 0
     - _ImageUse11: 0
     - _ImageUse12: 0
@@ -681,11 +721,19 @@ Material:
     - _ImageWorldSpace7: 0
     - _ImageWorldSpace8: 0
     - _ImageWorldSpace9: 0
+    - _Metallic: 0
+    - _Mode: 0
+    - _OcclusionStrength: 1
+    - _Parallax: 0.02
     - _ShaderOptimizerEnabled: 0
+    - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _UVSec: 0
     - _VRScreenDistance: 1.2
     - _ZTest: 4
-    - _ZWrite: 0
+    - _ZWrite: 1
     - m_end_camera_setting: 0
     - m_end_chromakey0: 0
     - m_end_chromakey1: 0
@@ -823,7 +871,6 @@ Material:
     - m_end_shatter8: 0
     - m_end_shatter9: 0
     - m_end_stencil_settings: 0
-    - m_end_utility_settings: 0
     - m_start_camera_setting: 0
     - m_start_chromakey0: 0
     - m_start_chromakey1: 0
@@ -936,7 +983,7 @@ Material:
     - m_start_shatter13: 0
     - m_start_shatter14: 0
     - m_start_shatter15: 0
-    - m_start_shatter16: 1
+    - m_start_shatter16: 0
     - m_start_shatter17: 0
     - m_start_shatter18: 0
     - m_start_shatter19: 0
@@ -961,14 +1008,15 @@ Material:
     - m_start_shatter8: 0
     - m_start_shatter9: 0
     - m_start_stencil_settings: 0
-    - m_start_utility_settings: 0
     - shader_is_using_thry_editor: 0
     - shader_master_label: 0
     m_Colors:
     - _CameraPosition: {r: 0, g: 0, b: 0, a: 0}
     - _CameraRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _ImageChromaKey0: {r: 0, g: 1, b: 0, a: 1}
-    - _ImageChromaKey1: {r: 0, g: 0, b: 0, a: 1}
+    - _ImageChromaKey1: {r: 0, g: 1, b: 0, a: 1}
     - _ImageChromaKey10: {r: 0, g: 1, b: 0, a: 1}
     - _ImageChromaKey11: {r: 0, g: 1, b: 0, a: 1}
     - _ImageChromaKey12: {r: 0, g: 1, b: 0, a: 1}
@@ -1063,8 +1111,8 @@ Material:
     - _ImagePivot7: {r: 0, g: 0, b: 0, a: 0}
     - _ImagePivot8: {r: 0, g: 0, b: 0, a: 0}
     - _ImagePivot9: {r: 0, g: 0, b: 0, a: 0}
-    - _ImagePosition0: {r: -60, g: 20, b: 100, a: 0}
-    - _ImagePosition1: {r: -60, g: 20, b: 99.5, a: 0}
+    - _ImagePosition0: {r: 0, g: 0, b: 50, a: 0}
+    - _ImagePosition1: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition10: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition11: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition12: {r: 0, g: 0, b: 50, a: 0}
@@ -1075,7 +1123,7 @@ Material:
     - _ImagePosition17: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition18: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition19: {r: 0, g: 0, b: 50, a: 0}
-    - _ImagePosition2: {r: 0, g: 0, b: 31, a: 0}
+    - _ImagePosition2: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition20: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition21: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition22: {r: 0, g: 0, b: 50, a: 0}
@@ -1095,8 +1143,8 @@ Material:
     - _ImagePosition7: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition8: {r: 0, g: 0, b: 50, a: 0}
     - _ImagePosition9: {r: 0, g: 0, b: 50, a: 0}
-    - _ImageRotation0: {r: 0, g: -20, b: 0, a: 0}
-    - _ImageRotation1: {r: 0, g: -20, b: 0, a: 0}
+    - _ImageRotation0: {r: 0, g: 0, b: 0, a: 0}
+    - _ImageRotation1: {r: 0, g: 0, b: 0, a: 0}
     - _ImageRotation10: {r: 0, g: 0, b: 0, a: 0}
     - _ImageRotation11: {r: 0, g: 0, b: 0, a: 0}
     - _ImageRotation12: {r: 0, g: 0, b: 0, a: 0}
@@ -1127,8 +1175,8 @@ Material:
     - _ImageRotation7: {r: 0, g: 0, b: 0, a: 0}
     - _ImageRotation8: {r: 0, g: 0, b: 0, a: 0}
     - _ImageRotation9: {r: 0, g: 0, b: 0, a: 0}
-    - _ImageScale0: {r: 2, g: 2, b: 1, a: 0}
-    - _ImageScale1: {r: 5, g: 5, b: 1, a: 0}
+    - _ImageScale0: {r: 1, g: 1, b: 1, a: 0}
+    - _ImageScale1: {r: 1, g: 1, b: 1, a: 0}
     - _ImageScale10: {r: 1, g: 1, b: 1, a: 0}
     - _ImageScale11: {r: 1, g: 1, b: 1, a: 0}
     - _ImageScale12: {r: 1, g: 1, b: 1, a: 0}

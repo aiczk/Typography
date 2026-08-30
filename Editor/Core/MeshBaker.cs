@@ -24,6 +24,7 @@ namespace Typography.Editor.Core
             new(VertexAttribute.Tangent, VertexAttributeFormat.Float32, 4),
             new(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4),
             new(VertexAttribute.TexCoord0, VertexAttributeFormat.Float16, 4),
+            new(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 2),
         };
 
         [StructLayout(LayoutKind.Sequential)]
@@ -34,6 +35,7 @@ namespace Typography.Editor.Core
             public float tanX, tanY, tanZ, tanW;
             public uint color;
             public ushort uvX, uvY, uvZ, uvW;
+            public float lineCharUnits, lineWordUnits;
         }
 
         private struct BakedGlyph
@@ -43,12 +45,19 @@ namespace Typography.Editor.Core
             public float EmY;
             public float LineWidth;
             public float WordCenterX;
+            public float WordPathCenterT;
             public float LineCenterX;
             public float LineCenterY;
+            public float LinePathCenterT;
+            public float FontCenterY;
             public int LineIndex;
             public int WordIndex;
             public int CharPosition;
             public int CharCount;
+            public int LocalCharIndex;
+            public int LocalCharCount;
+            public int LocalWordIndex;
+            public int LocalWordCount;
         }
 
         private struct ResolvedElement
@@ -65,7 +74,7 @@ namespace Typography.Editor.Core
             public int LineCount;
             public int WordCount;
             public float MaxLineWidth;
-            public float TextCenterY;
+            public float TextBlockCenterY;
 
             public BakedLayer(int capacity)
             {
@@ -78,14 +87,24 @@ namespace Typography.Editor.Core
         private static uint PackColor(byte r, byte g, byte b, byte a)
             => r | ((uint)g << 8) | ((uint)b << 16) | ((uint)a << 24);
 
-        public static (Mesh mesh, int[] lineCounts, int[] wordCounts, float[] maxLineWidthsEm, float[] textCentersYEm)
+        // Float32 represents every 24-bit integer exactly, so the third byte can
+        // carry a quantized path center without adding another vertex attribute.
+        private static float PackByteTriplet(int low, int middle, int high)
+            => Mathf.Min(low, 255)
+             + Mathf.Min(middle, 255) * 256f
+             + Mathf.Min(high, 255) * 65536f;
+
+        private static int QuantizeUnit(float value)
+            => Mathf.RoundToInt(Mathf.Clamp01(value) * 255f);
+
+        public static (Mesh mesh, int[] lineCounts, int[] wordCounts, float[] maxLineWidthsEm, float[] textBlockCentersYEm)
             BakeText(List<Pipeline.LayerGenerationInput> inputs, AtlasMetadata atlas)
         {
             var layers = new BakedLayer[inputs.Count];
             var lineCounts = new int[inputs.Count];
             var wordCounts = new int[inputs.Count];
             var maxLineWidthsEm = new float[inputs.Count];
-            var textCentersYEm = new float[inputs.Count];
+            var textBlockCentersYEm = new float[inputs.Count];
             var totalQuads = 0;
 
             for (var i = 0; i < inputs.Count; i++)
@@ -95,12 +114,12 @@ namespace Typography.Editor.Core
                 lineCounts[i] = layer.LineCount;
                 wordCounts[i] = layer.WordCount;
                 maxLineWidthsEm[i] = layer.MaxLineWidth;
-                textCentersYEm[i] = layer.TextCenterY;
+                textBlockCentersYEm[i] = layer.TextBlockCenterY;
                 totalQuads += layer.Glyphs.Count * layer.RepeaterCount;
             }
 
             var mesh = BuildMesh(layers, totalQuads, atlas.Width, atlas.Height);
-            return (mesh, lineCounts, wordCounts, maxLineWidthsEm, textCentersYEm);
+            return (mesh, lineCounts, wordCounts, maxLineWidthsEm, textBlockCentersYEm);
         }
 
         private static BakedLayer BuildLayer(Pipeline.LayerGenerationInput input, AtlasMetadata atlas)
@@ -108,7 +127,12 @@ namespace Typography.Editor.Core
             var result = new BakedLayer(input.Text.ElementCount) { RepeaterCount = input.RepeaterCount };
             var metrics = ResolveFontMetrics(atlas, input.FontIndex);
             var lineHeight = metrics.LineHeight > 0f ? metrics.LineHeight : DefaultLineHeightEm;
-            result.TextCenterY = (metrics.Ascender + metrics.Descender) * 0.5f;
+            var fontCenterY = (metrics.Ascender + metrics.Descender) * 0.5f;
+            if (input.Text.LineCount > 0)
+            {
+                var lastBaselineY = -(input.Text.LineCount - 1) * lineHeight;
+                result.TextBlockCenterY = (metrics.Ascender + lastBaselineY + metrics.Descender) * 0.5f;
+            }
             var resolvedElements = new ResolvedElement[input.Text.ElementCount];
 
             var emY = 0f;
@@ -167,6 +191,11 @@ namespace Typography.Editor.Core
                             WordIndex = globalWordIndex + element.WordIdx,
                             CharPosition = globalCharPosition,
                             CharCount = input.Text.ElementCount,
+                            LocalCharIndex = elementIndex,
+                            LocalCharCount = line.Elements.Count,
+                            LocalWordIndex = element.WordIdx,
+                            LocalWordCount = line.WordCount,
+                            FontCenterY = fontCenterY,
                         });
                     }
                     else if (element.Codepoint != ' ')
@@ -181,11 +210,13 @@ namespace Typography.Editor.Core
                 AssignWordCenter(result.Glyphs, wordStart, result.Glyphs.Count, wordMin, wordMax);
                 var lineCenterX = lineMin <= lineMax ? (lineMin + lineMax) * 0.5f : 0f;
                 var lineCenterY = emY + (metrics.Ascender + metrics.Descender) * 0.5f;
+                var linePathCenterT = CalculatePathCenter(result.Glyphs, lineStart, result.Glyphs.Count);
                 for (var i = lineStart; i < result.Glyphs.Count; i++)
                 {
                     var glyph = result.Glyphs[i];
                     glyph.LineCenterX = lineCenterX;
                     glyph.LineCenterY = lineCenterY;
+                    glyph.LinePathCenterT = linePathCenterT;
                     result.Glyphs[i] = glyph;
                 }
 
@@ -202,16 +233,25 @@ namespace Typography.Editor.Core
         {
             if (start >= end || min > max) return;
             var center = (min + max) * 0.5f;
+            var pathCenterT = CalculatePathCenter(glyphs, start, end);
             for (var i = start; i < end; i++)
             {
                 var glyph = glyphs[i];
                 glyph.WordCenterX = center;
+                glyph.WordPathCenterT = pathCenterT;
                 glyphs[i] = glyph;
             }
         }
 
-        private static void EmitGlyphCopies(NativeArray<PackedVertex> vertices,
-            ref int quadIndex, BakedGlyph baked, int layerIndex, int repeaterCount, int atlasWidth, int atlasHeight)
+        private static float CalculatePathCenter(List<BakedGlyph> glyphs, int start, int end)
+        {
+            if (start >= end) return 0f;
+            var charCount = Mathf.Max(glyphs[start].CharCount, 1);
+            return (glyphs[start].CharPosition + glyphs[end - 1].CharPosition) * 0.5f / charCount;
+        }
+
+        private static void EmitGlyphCopy(NativeArray<PackedVertex> vertices,
+            ref int quadIndex, BakedGlyph baked, int layerIndex, int copyIndex, int atlasWidth, int atlasHeight)
         {
             var glyph = baked.Metrics;
             var atlasU = glyph.AtlasLeft / atlasWidth;
@@ -233,6 +273,7 @@ namespace Typography.Editor.Core
             var normalX = F16((baked.LineIndex + 0.5f) / LineIdxRange);
             var normalY = F16((baked.WordIndex + 0.5f) / WordIdxRange);
             var normalZ = F16(baked.LineWidth);
+            var normalW = F16(baked.FontCenterY);
             var cumulativeHalf = F16(baked.CumAdvance * TextGlyphScale);
             var wordCenterHalf = F16(baked.WordCenterX);
             var lineCenterXHalf = F16(baked.LineCenterX);
@@ -240,10 +281,14 @@ namespace Typography.Editor.Core
             var baseV0 = new PackedVertex
             {
                 posX = xLeftHalf, posY = yBottomHalf, posZ = centerXHalf, posW = centerYHalf,
-                nrmX = normalX, nrmY = normalY, nrmZ = normalZ, nrmW = 0,
+                nrmX = normalX, nrmY = normalY, nrmZ = normalZ, nrmW = normalW,
                 tanX = atlasU, tanY = atlasV,
                 tanZ = atlasWidthUv, tanW = atlasHeightUv,
                 uvX = cumulativeHalf, uvY = wordCenterHalf, uvZ = lineCenterXHalf, uvW = lineCenterYHalf,
+                lineCharUnits = PackByteTriplet(
+                    baked.LocalCharIndex, baked.LocalCharCount, QuantizeUnit(baked.LinePathCenterT)),
+                lineWordUnits = PackByteTriplet(
+                    baked.LocalWordIndex, baked.LocalWordCount, QuantizeUnit(baked.WordPathCenterT)),
             };
             var baseV1 = baseV0;
             baseV1.posY = yTopHalf;
@@ -252,28 +297,25 @@ namespace Typography.Editor.Core
             var baseV3 = baseV2;
             baseV3.posY = yTopHalf;
 
-            for (var copyIndex = 0; copyIndex < repeaterCount; copyIndex++)
-            {
-                var vertexIndex = quadIndex * 4;
-                var color = PackColor(
-                    (byte)Mathf.Min(baked.CharPosition, 255),
-                    (byte)Mathf.Min(layerIndex, 255),
-                    (byte)Mathf.Min(baked.CharCount, 255),
-                    (byte)copyIndex);
-                var v0 = baseV0;
-                var v1 = baseV1;
-                var v2 = baseV2;
-                var v3 = baseV3;
-                v0.color = color;
-                v1.color = color;
-                v2.color = color;
-                v3.color = color;
-                vertices[vertexIndex] = v0;
-                vertices[vertexIndex + 1] = v1;
-                vertices[vertexIndex + 2] = v2;
-                vertices[vertexIndex + 3] = v3;
-                quadIndex++;
-            }
+            var vertexIndex = quadIndex * 4;
+            var color = PackColor(
+                (byte)Mathf.Min(baked.CharPosition, 255),
+                (byte)Mathf.Min(layerIndex, 255),
+                (byte)Mathf.Min(baked.CharCount, 255),
+                (byte)copyIndex);
+            var v0 = baseV0;
+            var v1 = baseV1;
+            var v2 = baseV2;
+            var v3 = baseV3;
+            v0.color = color;
+            v1.color = color;
+            v2.color = color;
+            v3.color = color;
+            vertices[vertexIndex] = v0;
+            vertices[vertexIndex + 1] = v1;
+            vertices[vertexIndex + 2] = v2;
+            vertices[vertexIndex + 3] = v3;
+            quadIndex++;
         }
 
         private static Mesh BuildMesh(BakedLayer[] layers, int totalQuads, int atlasWidth, int atlasHeight)
@@ -295,9 +337,10 @@ namespace Typography.Editor.Core
                 for (var layerIndex = 0; layerIndex < layers.Length; layerIndex++)
                 {
                     var layer = layers[layerIndex];
-                    foreach (var glyph in layer.Glyphs)
-                        EmitGlyphCopies(vertices, ref quadIndex, glyph, layerIndex,
-                            layer.RepeaterCount, atlasWidth, atlasHeight);
+                    for (var copyIndex = layer.RepeaterCount - 1; copyIndex >= 0; copyIndex--)
+                        foreach (var glyph in layer.Glyphs)
+                            EmitGlyphCopy(vertices, ref quadIndex, glyph, layerIndex,
+                                copyIndex, atlasWidth, atlasHeight);
                 }
 
                 if (indexFormat == IndexFormat.UInt32)
@@ -313,7 +356,7 @@ namespace Typography.Editor.Core
                 disposeMeshData = false;
                 Mesh.ApplyAndDisposeWritableMeshData(meshDataArray, mesh, MeshUpdateFlags.DontRecalculateBounds);
                 mesh.bounds = new Bounds(Vector3.zero, Vector3.one * CullingBoundsSize);
-                Debug.Log($"[Typography] Text mesh: {totalQuads} quads, {totalVertices} verts (44 byte/vertex)");
+                Debug.Log($"[Typography] Text mesh: {totalQuads} quads, {totalVertices} verts ({Marshal.SizeOf<PackedVertex>()} byte/vertex)");
                 return mesh;
             }
             catch

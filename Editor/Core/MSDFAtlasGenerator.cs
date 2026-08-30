@@ -29,6 +29,8 @@ namespace Typography.Editor.Core
     {
         public int Width, Height;
         public float DistanceRange;
+        public float DistanceRangeMiddle;
+        public float EmSize;
         public Dictionary<int, FontMetrics> PerFontMetrics;
         public Dictionary<(int codepoint, int fontIdx), GlyphMetrics> Glyphs;
     }
@@ -36,8 +38,7 @@ namespace Typography.Editor.Core
     [InitializeOnLoad]
     public static class MSDFAtlasGenerator
     {
-        private static readonly int PxRangeId = Shader.PropertyToID("_PxRange");
-        private static readonly int FontTextureSizeId = Shader.PropertyToID("_FontTextureSize");
+        private static readonly int MtsdfParamsId = Shader.PropertyToID("_MTSDFParams");
         
         private const double AtlasGenTimeoutSeconds = 180.0;
         private const double ProgressEstimateSeconds = 10.0;
@@ -116,7 +117,9 @@ namespace Typography.Editor.Core
 
                         var metadata = ParseAtlasJson(jsonPath, plan.UsedFontIndices);
                         Debug.Log($"[Typography] Atlas: {metadata.Width}x{metadata.Height}, " +
-                                  $"distanceRange={metadata.DistanceRange}, {metadata.Glyphs.Count} glyphs");
+                                  $"size={metadata.EmSize}, distanceRange={metadata.DistanceRange}, " +
+                                  $"distanceRangeMiddle={metadata.DistanceRangeMiddle}, " +
+                                  $"{metadata.Glyphs.Count} glyphs");
 
                         var texture = BuildAtlasTexture(pngPath, progressId);
                         Complete(texture == null
@@ -187,8 +190,16 @@ namespace Typography.Editor.Core
         public static void BakeAtlasParams(Material mat, AtlasMetadata metadata)
         {
             if (mat == null) return;
-            mat.SetFloat(PxRangeId, metadata.DistanceRange);
-            mat.SetFloat(FontTextureSizeId, metadata.Width);
+            if (metadata.EmSize <= 0f || metadata.Width <= 0)
+                throw new InvalidOperationException("Atlas metadata has an invalid em size or texture width");
+
+            var inverseEmSize = 1f / metadata.EmSize;
+            var inverseTextureWidth = 1f / metadata.Width;
+            mat.SetVector(MtsdfParamsId, new Vector4(
+                metadata.DistanceRange * inverseEmSize,
+                metadata.DistanceRangeMiddle * inverseEmSize,
+                metadata.EmSize * inverseTextureWidth,
+                metadata.DistanceRange * inverseTextureWidth));
         }
         
         private static string ThisFilePath([CallerFilePath] string path = null) => path;
@@ -224,7 +235,9 @@ namespace Typography.Editor.Core
                 args.Append($" -font \"{fontPath}\" -charset \"{charsetPath}\"");
             }
 
-            args.Append(" -type mtsdf -format png -dimensions 4096 4096 -minsize 32 -emrange 0.15 -nokerning -coloringstrategy inktrap -threads 0");
+            args.Append(" -type mtsdf -format png -dimensions 4096 4096 -minsize 32");
+            args.Append(" -aemrange -0.2 0.05 -empadding 0.1");
+            args.Append(" -nokerning -coloringstrategy inktrap -threads 0");
             args.Append($" -imageout \"{pngPath}\" -json \"{jsonPath}\"");
             return args.ToString().TrimStart();
         }
@@ -481,6 +494,8 @@ namespace Typography.Editor.Core
                 metadata.Width = dto.atlas.width;
                 metadata.Height = dto.atlas.height;
                 metadata.DistanceRange = dto.atlas.distanceRange;
+                metadata.DistanceRangeMiddle = dto.atlas.distanceRangeMiddle;
+                metadata.EmSize = dto.atlas.size;
             }
 
             if (dto?.variants is { Length: > 0 })
@@ -569,6 +584,7 @@ namespace Typography.Editor.Core
         {
             public string type;
             public float distanceRange;
+            public float distanceRangeMiddle;
             public float size;
             public int width;
             public int height;

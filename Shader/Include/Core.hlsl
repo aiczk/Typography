@@ -2,7 +2,6 @@
 #define TYPOGRAPHY_CORE_INCLUDED
 
 #include "Constants.hlsl"
-#include "Noise.hlsl"
 
 static const float3x3 IDENTITY_MATRIX3 = float3x3(1,0,0, 0,1,0, 0,0,1);
 
@@ -14,6 +13,17 @@ inline uint pack_f16x2(float a, float b)
 inline float2 unpack_f16x2(uint packed)
 {
     return float2(f16tof32(packed), f16tof32(packed >> 16));
+}
+
+inline uint pack_unorm16x2(float2 value)
+{
+    uint2 encoded = (uint2)round(saturate(value) * 65535.0);
+    return encoded.x | (encoded.y << 16);
+}
+
+inline float2 unpack_unorm16x2(uint packed)
+{
+    return float2(packed & 0xFFFFu, packed >> 16) / 65535.0;
 }
 
 inline uint2 pack_f16x4(float4 v)
@@ -32,7 +42,7 @@ inline float4 unpack_f16x4(uint2 packed)
     );
 }
 
-inline half median(half3 rgb)
+inline float median(float3 rgb)
 {
     return max(min(rgb.r, rgb.g), min(max(rgb.r, rgb.g), rgb.b));
 }
@@ -64,9 +74,9 @@ float3x3 rotation_matrix(float3 rotation)
     );
 }
 
-inline bool has_rotation(float3 rotation_vector)
+inline bool has_rotation_radians(float3 rotation_radians)
 {
-    return dot(rotation_vector, rotation_vector) > EPSILON;
+    return dot(rotation_radians, rotation_radians) > EPSILON;
 }
 
 inline float2 rotate2d(float2 v, float angle)
@@ -81,29 +91,6 @@ inline float3x3 build_rotation_scale_matrix(float3x3 rot, float3 scale)
         rot._m00 * scale.x, rot._m01 * scale.y, rot._m02 * scale.z,
         rot._m10 * scale.x, rot._m11 * scale.y, rot._m12 * scale.z,
         rot._m20 * scale.x, rot._m21 * scale.y, rot._m22 * scale.z);
-}
-
-inline float max_axis_scale_3x3(float3x3 m)
-{
-    float sx = length(float3(m._m00, m._m10, m._m20));
-    float sy = length(float3(m._m01, m._m11, m._m21));
-    float sz = length(float3(m._m02, m._m12, m._m22));
-    return max(sx, max(sy, sz));
-}
-
-inline float max_axis_scale_4x4(float4x4 m)
-{
-    // sqrt(||A||_1 * ||A||_inf) bounds the spectral norm. Unlike the
-    // largest-column shortcut, it remains conservative when ObjectToWorld
-    // contains shear from a rotated child under a non-uniformly scaled parent.
-    float3 c0 = abs(float3(m._m00, m._m10, m._m20));
-    float3 c1 = abs(float3(m._m01, m._m11, m._m21));
-    float3 c2 = abs(float3(m._m02, m._m12, m._m22));
-    float norm1 = max(c0.x + c0.y + c0.z,
-                  max(c1.x + c1.y + c1.z, c2.x + c2.y + c2.z));
-    float3 row_sums = c0 + c1 + c2;
-    float norm_inf = max(row_sums.x, max(row_sums.y, row_sums.z));
-    return sqrt(norm1 * norm_inf);
 }
 
 inline float3 get_camera_position()
@@ -142,51 +129,6 @@ inline float get_screen_aspect()
 inline float3 apply_root_transform(float3 local_pos, int root_index, float3x3 root_matrix, float3 root_pos)
 {
     return mul(root_matrix, local_pos) + root_pos * CM_TO_METER_SCALE;
-}
-
-// cam_rot_inv: pre-transposed camera rotation matrix.
-inline bool frustum_cull_screen(float3 world_pos, float margin,
-    float3 cam_pos, float3x3 cam_rot_inv, float tan_half_fov, float aspect)
-{
-    float3 relative = world_pos - cam_pos;
-    float3 view = mul(cam_rot_inv, relative);
-    view.yz = -view.yz;
-
-    if (view.z >= -CULL_EPSILON) return true;
-
-    // Skip bounds check at close range: tan_half_fov*depth collapses to near-zero
-    // and false-culls off-axis glyphs when camera sits inside the text z-plane.
-    float depth = -view.z;
-    if (depth < CULL_NEAR_PLANE) return false;
-
-    float frustum_w = tan_half_fov * aspect * depth + margin;
-    float frustum_h = tan_half_fov * depth + margin;
-
-    return abs(view.x) > frustum_w || abs(view.y) > frustum_h;
-}
-
-inline bool frustum_cull_world(float3 world_pos, float margin)
-{
-    // Test a world-space bounding sphere against the four side planes. Plane
-    // equations are derived directly from VP rows, so the radius stays
-    // dimensionally correct under perspective projection. Near/far tests are
-    // deliberately omitted: clip-space Z conventions differ by backend and
-    // this is only a coarse optimization, where false negatives are preferable
-    // to incorrectly disappearing geometry.
-    float4 p = float4(world_pos, 1.0);
-    float4 row0 = float4(UNITY_MATRIX_VP._m00, UNITY_MATRIX_VP._m01, UNITY_MATRIX_VP._m02, UNITY_MATRIX_VP._m03);
-    float4 row1 = float4(UNITY_MATRIX_VP._m10, UNITY_MATRIX_VP._m11, UNITY_MATRIX_VP._m12, UNITY_MATRIX_VP._m13);
-    float4 row3 = float4(UNITY_MATRIX_VP._m30, UNITY_MATRIX_VP._m31, UNITY_MATRIX_VP._m32, UNITY_MATRIX_VP._m33);
-    float4 plane;
-
-    plane = row3 + row0;
-    if (dot(plane, p) < -margin * length(plane.xyz)) return true;
-    plane = row3 - row0;
-    if (dot(plane, p) < -margin * length(plane.xyz)) return true;
-    plane = row3 + row1;
-    if (dot(plane, p) < -margin * length(plane.xyz)) return true;
-    plane = row3 - row1;
-    return dot(plane, p) < -margin * length(plane.xyz);
 }
 
 // Remaps world-space depth behind the screen-space front range.

@@ -7,7 +7,7 @@ Shader "GekikaraStore/dev/Particler"
         [HideInInspector] shader_master_label("<b><i><color=#858585>P</color><color=#A2A2A2>a</color><color=#BFBFBF>r</color><color=#DCDCDC>t</color><color=#FAFAFA>i</color><color=#DCDCDC>c</color><color=#BFBFBF>l</color><color=#A2A2A2>e</color><color=#858585>r</color></i></b>", Float) = 0
         [ThryShaderOptimizerLockButton] _ShaderOptimizerEnabled ("", Int) = 0
 
-        [HideInInspector] m_start_camera_setting ("Camera Settings", Float) = 0
+        [HideInInspector] m_start_camera_setting ("Camera Settings--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/camera-settings/}}}", Float) = 0
             [Vector3] _CameraPosition ("Position", Vector) = (0, 0, 0, 0)
             [Vector3] _CameraRotation ("Rotation", Vector) = (0, 0, 0, 0)
             _CameraFOV ("FOV", Range(10, 120)) = 60.0
@@ -15,11 +15,11 @@ Shader "GekikaraStore/dev/Particler"
         [HideInInspector] m_end_camera_setting ("Camera Settings", Float) = 0
 
         [HideInInspector][ToggleUI] _Use ("", Float) = 0
-        [HideInInspector] m_start_particle ("Particle--{reference_property:_Use}", Float) = 0
+        [HideInInspector] m_start_particle ("Particle--{reference_property:_Use,button_help:{action:{type:URL,data:https://typography.aiczk.com/particler/}}}", Float) = 0
             [Enum(Screen, 0, World, 1)] _Space ("Space", Int) = 0
             [StylizedLargeTexture][NoScaleOffset] _MainTex ("Main Tex", 2D) = "white" {}
 
-            [HideInInspector] m_start_emission ("Emission", Float) = 0
+            [HideInInspector] m_start_emission ("Emission--{button_help:{action:{type:URL,data:https://typography.aiczk.com/particler/emission/}}}", Float) = 0
                 _BirthRate ("Birth Rate", Float) = 2
                 _Longevity ("Longevity (sec)", Float) = 1
                 [Enum(Continuous, 0, Burst, 1)] _EmissionMode ("Mode", Int) = 0
@@ -29,15 +29,16 @@ Shader "GekikaraStore/dev/Particler"
                 _SimulationSpeed ("Simulation Speed", Float) = 1
             [HideInInspector] m_end_emission ("Emission", Float) = 0
 
-            [HideInInspector] m_start_producer ("Producer", Float) = 0
+            [HideInInspector] m_start_producer ("Producer--{button_help:{action:{type:URL,data:https://typography.aiczk.com/particler/producer/}}}", Float) = 0
                 [Vector3] _ProducerPosition ("Position", Vector) = (0, 0, 0, 0)
                 [Vector3] _Radius ("Radius", Vector) = (0.5, 0.5, 0.5, 0)
             [HideInInspector] m_end_producer ("Producer", Float) = 0
 
-            [HideInInspector] m_start_physics ("Physics", Float) = 0
-                [TypographyAnimationMode] _Animation ("Animation", Int) = 0
+            [HideInInspector] m_start_physics ("Physics--{button_help:{action:{type:URL,data:https://typography.aiczk.com/particler/physics/}}}", Float) = 0
+                [ThryWideEnum(Explosive, 0, Direction Axis, 1, Cone Axis, 2, Viscouse, 3, Twirl, 4, Twirly, 5, Vortex, 6, Fire, 7, Jet Sideways, 8, Fractal Omni, 9, Fractal Uni, 10)] _Animation ("Animation", Int) = 0
                 _Velocity ("Velocity", Float) = 1
                 [Vector3] _ProducerVelocity ("Producer Velocity", Vector) = (0, 0, 0, 0)
+                _InheritVelocity ("Inherit Velocity (%)", Float) = 0
                 _Gravity ("Gravity", Float) = 1
                 _Resistance ("Resistance", Range(0, 8)) = 0
                 _Extra ("Extra", Float) = 0.5
@@ -46,7 +47,7 @@ Shader "GekikaraStore/dev/Particler"
                 [Vector3] _GravityVector ("Gravity Vector", Vector) = (0, -1, 0, 0)
             [HideInInspector] m_end_physics ("Physics", Float) = 0
 
-            [HideInInspector] m_start_particle_appearance ("Particle", Float) = 0
+            [HideInInspector] m_start_particle_appearance ("Particle--{button_help:{action:{type:URL,data:https://typography.aiczk.com/particler/particle/}}}", Float) = 0
                 [Min(0)] _Size ("Size", Float) = 0.1
                 [TypographyBakedCurve] _CurveSize ("Size Curve", Int) = 0
                 [HideInInspector] _CurveDataSize_0 ("", Vector) = (1, 0, 0, 0)
@@ -57,7 +58,7 @@ Shader "GekikaraStore/dev/Particler"
                 [HDR] _Tint ("Tint", Color) = (1, 1, 1, 1)
             [HideInInspector] m_end_particle_appearance ("Particle", Float) = 0
 
-            [HideInInspector] m_start_extras ("Extras", Float) = 0
+            [HideInInspector] m_start_extras ("Extras--{button_help:{action:{type:URL,data:https://typography.aiczk.com/particler/extras/}}}", Float) = 0
                 [HideInInspector] m_start_depth_cue ("Depth Cue", Float) = 0
                     [Enum(None, 0, Fade, 1, Fog, 2)] _DepthCueMode ("Mode", Int) = 0
                     _DepthCueStart ("Start Distance", Float) = 5
@@ -69,7 +70,7 @@ Shader "GekikaraStore/dev/Particler"
             [HideInInspector] m_end_extras ("Extras", Float) = 0
         [HideInInspector] m_end_particle ("", Float) = 0
 
-        [HideInInspector] m_start_rendering_settings ("Rendering Settings", Float) = 0
+        [HideInInspector] m_start_rendering_settings ("Rendering Settings--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/rendering-settings/}}}", Float) = 0
             [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
             [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
             [Enum(UnityEngine.Rendering.BlendMode)] _SourceBlend ("Source Blend", Float) = 1
@@ -79,7 +80,7 @@ Shader "GekikaraStore/dev/Particler"
             _AlphaCutoff ("Alpha Cutoff", Range(0, 1)) = 0.01
             _FadeDistance ("Fade Distance", Float) = 200
 
-            [HideInInspector] m_start_stencil_settings ("Stencil", Float) = 0
+            [HideInInspector] m_start_stencil_settings ("Stencil--{button_help:{action:{type:URL,data:https://typography.aiczk.com/common/stencil/}}}", Float) = 0
                 [IntRange] _ParticleStencilRef ("Reference", Range(0, 255)) = 0
                 [IntRange] _ParticleStencilReadMask ("Read Mask", Range(0, 255)) = 255
                 [IntRange] _ParticleStencilWriteMask ("Write Mask", Range(0, 255)) = 255
@@ -89,6 +90,7 @@ Shader "GekikaraStore/dev/Particler"
                 [Enum(UnityEngine.Rendering.StencilOp)] _ParticleStencilZFail ("ZFail", Float) = 0
             [HideInInspector] m_end_stencil_settings ("Stencil", Float) = 0
         [HideInInspector] m_end_rendering_settings ("Rendering Settings", Float) = 0
+
     }
 
     CustomEditor "Thry.ShaderEditor"
@@ -158,7 +160,7 @@ Shader "GekikaraStore/dev/Particler"
                 int   random_seed;
                 float birth_rate, longevity, emit_progress, spawn_spread, sim_speed;
                 float3 producer_position, radius;
-                float velocity, gravity, resistance, extra, extra_angle, hold_release;
+                float velocity, inherit_velocity, gravity, resistance, extra, extra_angle, hold_release;
                 float3 direction_axis, gravity_vector, producer_velocity;
                 float size, size_variation, stretch;
             };
@@ -178,6 +180,7 @@ Shader "GekikaraStore/dev/Particler"
             float4 _ProducerPosition;
             float4 _Radius;
             float  _Velocity;
+            float  _InheritVelocity;
             float  _Gravity;
             float  _Resistance;
             float  _Extra;
@@ -215,6 +218,7 @@ Shader "GekikaraStore/dev/Particler"
                 L.producer_position = _ProducerPosition.xyz;
                 L.radius = _Radius.xyz;
                 L.velocity = _Velocity;
+                L.inherit_velocity = _InheritVelocity;
                 L.gravity = _Gravity;
                 L.resistance = _Resistance;
                 L.extra = _Extra;
@@ -240,7 +244,7 @@ Shader "GekikaraStore/dev/Particler"
                 float4 vertex : SV_POSITION;
                 float2 uv     : TEXCOORD0;
                 nointerpolation uint packed : TEXCOORD1;
-                nointerpolation half  fade   : TEXCOORD2;
+                nointerpolation float fade   : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -330,10 +334,10 @@ Shader "GekikaraStore/dev/Particler"
                 return vinf * t + (v0 - vinf) * ((1.0 - exp(-k * t)) / k);
             }
 
-            // Direction within a cone of half-angle `half_angle` around `axis`; azimuth seeded + rolled.
-            inline float3 cone_jet_dir(float3 axis, float3 t, float3 b, float half_angle, float roll, float r1, float r2)
+            // Direction within a cone of half-angle `half_angle` around `axis`.
+            inline float3 cone_jet_dir(float3 axis, float3 t, float3 b, float half_angle, float r1, float r2)
             {
-                float az = r1 * TWO_PI + roll;
+                float az = r1 * TWO_PI;
                 float polar = half_angle * sqrt(r2);
                 float sp, cp; sincos(polar, sp, cp);
                 float sa, ca; sincos(az, sa, ca);
@@ -350,15 +354,52 @@ Shader "GekikaraStore/dev/Particler"
                 return axis * cp + (t * ca + b * sa) * sp;
             }
 
+            inline float3 safe_direction(float3 value, float3 fallback)
+            {
+                float len_sq = dot(value, value);
+                return (len_sq > 1e-8) ? value * rsqrt(len_sq) : fallback;
+            }
+
+            // Jet Sideways has no useful trajectory while the producer is stationary.
+            inline float3 jet_sideways_v0(float3 producer_velocity, float velocity, float randomness,
+                                           float r1, float r2)
+            {
+                float producer_speed = length(producer_velocity);
+                if (producer_speed < 1e-5)
+                    return float3(0, 0, 0);
+
+                float3 forward = producer_velocity / producer_speed;
+                float3 reference = (abs(forward.y) < 0.99) ? float3(0, 1, 0) : float3(1, 0, 0);
+                float3 sideways = normalize(cross(forward, reference));
+                float3 random_motion = unit_sphere_dir(r1, r2) * max(randomness, 0.0);
+                return (sideways + random_motion) * (producer_speed * velocity);
+            }
+
+            // Extra Angle rotates through repeatable variants of the same fractal field.
+            inline float3 fractal_model_offset(float angle_degrees)
+            {
+                float s, c; sincos(angle_degrees * DEG2_RAD, s, c);
+                return (c - 1.0) * float3(17.0, 11.0, 5.0) + s * float3(7.0, 19.0, 13.0);
+            }
+
+            inline float3 fractal_field(float frequency_control, float model_angle,
+                                        float r1, float r2, float r3)
+            {
+                float frequency = lerp(0.5, 3.0, saturate(frequency_control));
+                float3 domain = float3(r1, r2, r3) * (7.0 * frequency) + fractal_model_offset(model_angle);
+                return fbm3d_vec3(domain, 3, 0.5, 2.0);
+            }
+
             // CCPW Animation dispatch → final pre-camera position. Extra/ExtraAngle are mode-dependent.
             float3 animate_particle(ParticleLayer p, float3 spawn, float3 axis, float3 tangent, float3 bitangent,
-                                    float3 accel, float age, float age_time, float r3, float r5, float r6)
+                                    float3 accel, float3 inherited_velocity, float age, float age_time,
+                                    float r3, float r5, float r6)
             {
                 int m = p.animation;
                 float3 result = spawn;
 
                 [branch]
-                if (m == 4) // Twirl
+                if (m == PARTICLE_ANIMATION_TWIRL)
                 {
                     float3 perp = normalize(tangent * (r3 * 2.0 - 1.0) + bitangent * (r5 * 2.0 - 1.0) + 1e-4);
                     float k = lerp(0.2, 4.0, saturate(p.extra));
@@ -366,7 +407,7 @@ Shader "GekikaraStore/dev/Particler"
                     result = spawn + rotate_around_axis(perp, axis, theta) * p.velocity * age_time
                                  + 0.5 * accel * age_time * age_time;
                 }
-                else if (m == 5) // Twirly
+                else if (m == PARTICLE_ANIMATION_TWIRLY)
                 {
                     float3 perp = normalize(tangent * (r3 * 2.0 - 1.0) + bitangent * (r5 * 2.0 - 1.0) + 1e-4);
                     float omega = p.extra_angle * DEG2_RAD;
@@ -374,17 +415,17 @@ Shader "GekikaraStore/dev/Particler"
                     result = spawn + rotate_around_axis(perp, axis, omega * age_time) * radius
                                  + 0.5 * accel * age_time * age_time;
                 }
-                else if (m == 6) // Vortex
+                else if (m == PARTICLE_ANIMATION_VORTEX)
                 {
                     float3 perp = normalize(tangent * (r3 * 2.0 - 1.0) + bitangent * (r5 * 2.0 - 1.0) + 1e-4);
                     float k = lerp(0.2, 4.0, saturate(p.extra));
-                    float omega = max(p.extra_angle, 1.0) * DEG2_RAD;
+                    float omega = p.extra_angle * DEG2_RAD;
                     float theta = omega * (1.0 - exp(-k * age_time)) / k;
-                    float radius = p.velocity * (0.3 + age_time);
+                    float radius = abs(p.velocity) * age_time * (0.3 + age_time);
                     result = spawn + axis * (p.velocity * age_time)
                                  + rotate_around_axis(perp, axis, theta) * radius;
                 }
-                else if (m == 7) // Fire (positive Gravity drives upward along axis)
+                else if (m == PARTICLE_ANIMATION_FIRE) // Positive Gravity drives upward along axis.
                 {
                     float height = p.velocity * age_time + 0.5 * p.gravity * age_time * age_time;
                     float3 lateral = (tangent * sin(TWO_PI * age * 1.3 + r3 * TWO_PI)
@@ -395,25 +436,40 @@ Shader "GekikaraStore/dev/Particler"
                 {
                     float3 v0;
                     [branch]
-                    if (m == 1)       v0 = cone_jet_dir(axis, tangent, bitangent, saturate(p.extra) * HALF_PI, p.extra_angle * DEG2_RAD, r3, r5) * p.velocity;
-                    else if (m == 2)  v0 = cone_shell_dir(axis, tangent, bitangent, p.extra_angle * DEG2_RAD, saturate(p.extra), r3, r5) * p.velocity;
-                    else if (m == 3)  v0 = unit_sphere_dir(r3, r5) * p.velocity * rand_speed(r6) * (1.0 - saturate(p.extra) * 0.8);
-                    else if (m == 8)  v0 = p.producer_velocity + (float3(r3, r5, r6) - 0.5) * (p.extra * p.velocity);
-                    else if (m == 9)  v0 = unit_sphere_dir(r3, r5) * p.velocity;
-                    else if (m == 10) v0 = axis * p.velocity;
+                    if (m == PARTICLE_ANIMATION_DIRECTION_AXIS)
+                    {
+                        float3 emission_direction = rotate_around_axis(tangent, axis, p.extra_angle * DEG2_RAD);
+                        float3 emission_bitangent = normalize(cross(emission_direction, axis));
+                        v0 = cone_jet_dir(emission_direction, axis, emission_bitangent,
+                                          saturate(p.extra) * HALF_PI, r3, r5) * p.velocity;
+                    }
+                    else if (m == PARTICLE_ANIMATION_CONE_AXIS)  v0 = cone_shell_dir(axis, tangent, bitangent, p.extra_angle * DEG2_RAD, saturate(p.extra), r3, r5) * p.velocity;
+                    else if (m == PARTICLE_ANIMATION_VISCOUSE)  v0 = unit_sphere_dir(r3, r5) * p.velocity * rand_speed(r6) * (1.0 - saturate(p.extra) * 0.8);
+                    else if (m == PARTICLE_ANIMATION_JET_SIDEWAYS)  v0 = jet_sideways_v0(p.producer_velocity, p.velocity, p.extra, r3, r5);
+                    else if (m == PARTICLE_ANIMATION_FRACTAL_OMNI || m == PARTICLE_ANIMATION_FRACTAL_UNI)
+                    {
+                        float3 field = fractal_field(p.extra, p.extra_angle, r3, r5, r6);
+                        float speed = p.velocity * lerp(0.5, 1.5, saturate(length(field)));
+                        if (m == PARTICLE_ANIMATION_FRACTAL_OMNI)
+                            v0 = safe_direction(field, unit_sphere_dir(r3, r5)) * speed;
+                        else
+                        {
+                            float3 direction = axis * (1.0 + field.y * 0.35)
+                                             + tangent * (field.x * 0.75)
+                                             + bitangent * (field.z * 0.75);
+                            v0 = safe_direction(direction, axis) * speed;
+                        }
+                    }
                     else              v0 = explosive_v0(r3, r5, r6, p.velocity);
 
-                    float3 pos = spawn + ballistic_trajectory(v0, accel, p.resistance, age_time);
-
-                    [branch]
-                    if (m == 9 || m == 10)
-                    {
-                        float freq = lerp(0.5, 3.0, saturate(p.extra));
-                        float3 np = spawn * freq + age_time * 0.6 + float3(r3, r5, r6) * 7.0;
-                        pos += fbm3d_vec3(np, 3, 0.5, 2.0) * (p.velocity * age_time);
-                    }
-                    result = pos;
+                    v0 += inherited_velocity;
+                    result = spawn + ballistic_trajectory(v0, accel, p.resistance, age_time);
                 }
+
+                [branch]
+                if (m >= PARTICLE_ANIMATION_TWIRL && m <= PARTICLE_ANIMATION_FIRE
+                    && dot(inherited_velocity, inherited_velocity) > 1e-10)
+                    result += ballistic_trajectory(inherited_velocity, float3(0, 0, 0), p.resistance, age_time);
                 return result;
             }
 
@@ -455,7 +511,10 @@ Shader "GekikaraStore/dev/Particler"
                 }
                 float age_time = age * p.longevity;
 
-                float3 spawn = producer_sample(p.producer_position, p.radius, r0, r1, r2);
+                // Producer Velocity reconstructs where a stateless particle was born.
+                float3 producer_at_birth = p.producer_position - p.producer_velocity * age_time;
+                float3 spawn = producer_sample(producer_at_birth, p.radius, r0, r1, r2);
+                float3 inherited_velocity = p.producer_velocity * (p.inherit_velocity * 0.01);
 
                 float gv_len = length(p.gravity_vector);
                 float3 accel = (gv_len > 1e-5) ? p.gravity_vector * (p.gravity / max(gv_len, 1e-5)) : float3(0, 0, 0);
@@ -465,7 +524,8 @@ Shader "GekikaraStore/dev/Particler"
                 float3 bitangent = cross(axis, tangent);
                 float motion_time = max(0.0, age_time - p.hold_release * p.longevity);
                 float motion_age = motion_time / p.longevity;
-                float3 pos = animate_particle(p, spawn, axis, tangent, bitangent, accel, motion_age, motion_time, r3, r5, r6);
+                float3 pos = animate_particle(p, spawn, axis, tangent, bitangent, accel, inherited_velocity,
+                                              motion_age, motion_time, r3, r5, r6);
 
                 FourierBasis size_fb = make_fourier_basis(age);
                 float size_t = max(0.0, eval_fourier(_CurveDataSize_0, _CurveDataSize_1, size_fb)) * max(p.size, 0.0);
@@ -509,7 +569,8 @@ Shader "GekikaraStore/dev/Particler"
                 {
                     float dt = max(p.longevity * 0.02, 1e-3);
                     float at0 = max(motion_time - dt, 0.0);
-                    float3 pos0 = animate_particle(p, spawn, axis, tangent, bitangent, accel, at0 / p.longevity, at0, r3, r5, r6);
+                    float3 pos0 = animate_particle(p, spawn, axis, tangent, bitangent, accel, inherited_velocity,
+                                                   at0 / p.longevity, at0, r3, r5, r6);
                     float3 wc0;
                     [branch]
                     if (is_screen)
@@ -548,36 +609,36 @@ Shader "GekikaraStore/dev/Particler"
 
                 float fade_max = max(_FadeDistance, 1.0 + EPSILON);
                 float fade_dist = distance(get_camera_position(), mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz);
-                o.fade = (half)saturate(1.0 - (fade_dist - 1.0) / (fade_max - 1.0));
+                o.fade = saturate(1.0 - (fade_dist - 1.0) / (fade_max - 1.0));
                 return o;
             }
 
-            half4 frag(v2f i) : SV_Target
+            float4 frag(v2f i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
 
-                half dist = (half)f16tof32(i.packed & 0xFFFFu);
-                half age = (half)f16tof32((i.packed >> 16) & 0xFFFFu);
+                float dist = f16tof32(i.packed & 0xFFFFu);
+                float age = f16tof32((i.packed >> 16) & 0xFFFFu);
 
-                half4 ramp = tex2D(_LifeRamp, float2(age, 0.5));
-                half gate_a = ramp.a * i.fade * (half)_Tint.a;
-                clip(gate_a - (half)_AlphaCutoff);
+                float4 ramp = tex2D(_LifeRamp, float2(age, 0.5));
+                float gate_a = ramp.a * i.fade * _Tint.a;
+                clip(gate_a - _AlphaCutoff);
 
-                half4 main = tex2D(_MainTex, i.uv);
-                half4 color;
-                color.rgb = main.rgb * ramp.rgb * (half3)_Tint.rgb;
+                float4 main = tex2D(_MainTex, i.uv);
+                float4 color;
+                color.rgb = main.rgb * ramp.rgb * _Tint.rgb;
                 color.a   = main.a * gate_a;
 
                 [branch]
                 if (_DepthCueMode > 0)
                 {
-                    half f = saturate((dist - (half)_DepthCueStart)
-                                      / max((half)(_DepthCueEnd - _DepthCueStart), (half)1e-3));
-                    if (_DepthCueMode == 1) color.a *= (half)(1.0 - f);
-                    else color.rgb = lerp(color.rgb, (half3)_DepthCueColor.rgb, f);
+                    float f = saturate((dist - _DepthCueStart)
+                                     / max(_DepthCueEnd - _DepthCueStart, 1e-3));
+                    if (_DepthCueMode == 1) color.a *= 1.0 - f;
+                    else color.rgb = lerp(color.rgb, _DepthCueColor.rgb, f);
                 }
 
-                clip(color.a - (half)_AlphaCutoff);
+                clip(color.a - _AlphaCutoff);
                 color.rgb *= color.a;
                 return color;
             }

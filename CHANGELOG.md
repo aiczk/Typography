@@ -1,5 +1,47 @@
 # Changelog
 
+## [3.3.0] - 2026-08-30
+
+Typographyの描画品質と複数行レイアウトを改善し、Shadow、ImageryのFlipbook制御、Particlerの軌道制御を追加したアップデートです。
+
+### Breaking Changes
+
+- **Typography mesh・atlasの再生成**: MTSDF atlasの生成方式と文字meshの頂点形式を変更しました。既存のTypography materialをv3.3.0のshaderへ切り替えた後、materialごとにGenを実行してください。旧atlas・meshのままでは正しく表示されません
+- **複数行テキストの基準位置変更**: text layerのRotation・Scaleと、Path ShapeがOffのときのRepeaterは、1行目ではなく複数行全体の中心を基準に動作するようになりました。既存の複数行materialでは、再Gen後にPositionやPivotの調整が必要になる場合があります
+- **Typewriterの変形中心を分離**: RotationとScaleの中心をGroup Byから新しいTransform Originへ分離しました。既存materialでGroup ByをWordまたはLineにしていた場合、従来と同じ見た目にするにはTransform Originへ同じ値を設定してください
+- **Particlerの軌道変更**: Producer Velocityの扱いとDirection Axis・Vortex・Jet Sideways・Fractal系Animationの軌道計算を変更しました。既存プロパティの保存値は引き継がれますが、該当機能を使用する既存materialは軌道が変わります。アップデート後に軌道を確認し、必要に応じてPhysicsを再調整してください
+- **Imagery Shatter Staggerの操作範囲変更**: Staggerを0から1の範囲で設定するように変更しました。既存materialで同じ時間差を保つには、Staggerを従来値の2倍に設定してください
+
+### Added
+
+- **Typography Shadow**: 各text layerにShadowを追加しました。Intensity・Offset・Softness・Colorで、文字の形に沿った柔らかい影を調整できます
+- **複数行のAlignment**: 各text layerにLeft・Center・Rightを追加しました。最も長い行の幅を基準に各行を揃えます
+- **Typewriterの制御を拡張**: DirectionにCenter InとRandomを追加しました。Transform Originを追加し、Character・Word・Line・Textから変形の中心を選べます。Group ByにはTextを追加し、テキスト全体を1つの単位として扱えるようにしました
+- **Scatter・ShakeのGroup By Text**: Scatterでは移動と回転を、Shakeでは揺れをテキスト全体で共有できるようにしました
+- **Particler Inherit Velocity**: Producer Velocityを粒子の移動速度へ引き継ぐ割合を追加しました
+- **Imagery Flipbook Frame**: Speedが0のときの表示コマや、再生位置のオフセットをFrameで指定できるようにしました
+- **セットアップ済みPrefab**: Typography・Imagery・Particlerに、materialとmeshを割り当てたPrefabを追加しました
+- **インスペクターのヘルプリンク**: 各主要グループから対応するドキュメントを直接開けるようにしました
+
+### Changed
+
+- **MTSDFの描画品質を改善**: 小さい文字や斜めの輪郭、Outlineが以前より滑らかに表示されるようになりました
+- **複数行レイアウトを改善**: Typewriter CenteringとPath Shape上のGroup Byが、各行・単語の実際の範囲を基準に動作するようになりました
+- **Typewriter Directionの名称変更**: Left to RightをForward、Right to LeftをBackwardへ変更しました。保存値と進行方向は変わりません
+- **Particlerの軌道計算を改善**: Producer Velocityから各粒子の発生位置を復元し、既存Animationの挙動とパラメーターの対応をCC Particle Worldへ近づけました
+- **Imagery Flipbookの入力を拡張**: Columns・Rowsを整数入力へ変更して16の上限を廃止しました。Speedは上限を廃止し、負の値による逆再生にも対応しました
+- **Gen時のmesh割り当てを変更**: Typography専用Rendererでは、別のmeshが割り当てられている場合も生成したmeshへ差し替えるようにしました
+- **インスペクターの選択UIを整理**: Blend ModeとParticler Animationを横並びの選択UIへ変更しました
+
+### Fixed
+
+- Repeaterのmesh生成順により、ZWriteがOnのときにコピー同士の重なりや文字端が不自然になる問題
+- RepeaterのIncremental Scaleへ負の値を設定しても反転せず、その軸方向へ潰れていた問題
+- 複数行でTypewriter Centeringを使用したとき、表示中の文字が各行の中央へ正しく配置されない問題
+- Path Shape上でWord・Line単位の変形中心が、実際の文字範囲と一致しない問題
+
+---
+
 ## [3.2.0] - 2026-08-26
 
 TypographyとImageryの表現を拡張し、生成処理と描画の安定性を改善したアップデートです。TypographyにSkew、ImageryにShatterを追加し、Transformによって画面内の文字が消える問題や、Typewriter・Path Shapeを組み合わせたときの位置ずれを修正しました。

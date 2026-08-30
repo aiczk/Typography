@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: GekikaraStore_Particler
+  m_Name: m_Particler
   m_Shader: {fileID: 4800000, guid: e20560f9d9402a84fad6523adfeeb6e6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -16,47 +16,87 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 4000
-  stringTagMap:
-    OriginalShader: GekikaraStore/dev/Particler
-    OriginalShaderGUID: e20560f9d9402a84fad6523adfeeb6e6
-    RenderType: Transparent
-    _Typography_Curve_Size: '{"curve":{"serializedVersion":"2","m_Curve":[{"serializedVersion":"3","time":0.0,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":136,"weightedMode":1,"inWeight":0.3333333432674408,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":0.5,"value":1.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":136,"weightedMode":1,"inWeight":0.3333333432674408,"outWeight":0.3333333432674408},{"serializedVersion":"3","time":0.99176025390625,"value":0.0,"inSlope":0.0,"outSlope":0.0,"tangentMode":0,"weightedMode":0,"inWeight":0.0,"outWeight":0.0}],"m_PreInfinity":2,"m_PostInfinity":2,"m_RotationOrder":4}}'
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _LifeRamp:
-        m_Texture: {fileID: 2800000, guid: 45b78c0475bcc2a45b95a9c1218e93d5, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 630a3f4a68ab5c447952208de02137f5, type: 3}
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AlphaCutoff: 0.0001
+    - _AlphaCutoff: 0.01
     - _Animation: 0
-    - _BirthRate: 5000
+    - _BirthRate: 2
+    - _BumpScale: 1
     - _CameraFOV: 60
     - _ColorMask: 15
     - _Cull: 2
     - _CurveSize: 0
+    - _Cutoff: 0.5
     - _DepthCueEnd: 20
     - _DepthCueMode: 0
     - _DepthCueStart: 5
     - _DestinationBlend: 1
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
     - _EmissionMode: 0
     - _EmitProgress: 0
     - _Extra: 0.5
     - _ExtraAngle: 0
-    - _FadeDistance: 2
-    - _Gravity: 0
+    - _FadeDistance: 200
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _Gravity: 1
     - _HoldRelease: 0
-    - _Longevity: 5
-    - _MaxParticles: 65535
+    - _InheritVelocity: 0
+    - _Longevity: 1
+    - _MaxParticles: 1000
+    - _Metallic: 0
+    - _Mode: 0
+    - _OcclusionStrength: 1
+    - _Parallax: 0.02
     - _ParticleStencilComp: 8
     - _ParticleStencilFail: 0
     - _ParticleStencilPass: 0
@@ -67,18 +107,22 @@ Material:
     - _RandomSeed: 12345
     - _Resistance: 0
     - _ShaderOptimizerEnabled: 0
-    - _SimulationSpeed: 0.01
-    - _Size: 2
-    - _SizeVariation: 0.3
+    - _SimulationSpeed: 1
+    - _Size: 0.1
+    - _SizeVariation: 0
+    - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
     - _Space: 0
     - _SpawnSpread: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
     - _Stretch: 0
-    - _Use: 1
+    - _UVSec: 0
+    - _Use: 0
     - _VRScreenDistance: 1.2
     - _Velocity: 1
     - _ZTest: 4
-    - _ZWrite: 0
+    - _ZWrite: 1
     - m_end_camera_setting: 0
     - m_end_depth_cue: 0
     - m_end_emission: 0
@@ -104,13 +148,15 @@ Material:
     m_Colors:
     - _CameraPosition: {r: 0, g: 0, b: 0, a: 0}
     - _CameraRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _CurveDataSize_0: {r: 0.4960999, g: -0.49468684, b: 0.006435618, a: 0.0031413224}
-    - _CurveDataSize_1: {r: 0.0022894852, g: -0.0053129843, b: 0.0001530011, a: 0.000758715}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _CurveDataSize_0: {r: 1, g: 0, b: 0, a: 0}
+    - _CurveDataSize_1: {r: 0, g: 0, b: 0, a: 0}
     - _DepthCueColor: {r: 0, g: 0, b: 0, a: 1}
     - _DirectionAxis: {r: 0, g: 0, b: 0, a: 0}
-    - _GravityVector: {r: 0, g: 0, b: 0, a: 0}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GravityVector: {r: 0, g: -1, b: 0, a: 0}
     - _ProducerPosition: {r: 0, g: 0, b: 0, a: 0}
     - _ProducerVelocity: {r: 0, g: 0, b: 0, a: 0}
-    - _Radius: {r: 1, g: 1, b: 1, a: 0}
+    - _Radius: {r: 0.5, g: 0.5, b: 0.5, a: 0}
     - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
